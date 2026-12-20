@@ -1,14 +1,12 @@
-import { ArchitectureShowcase } from "@/components/lobby/ArchitectureShowcase";
-import { BroadcastStudio } from "@/components/lobby/BroadcastStudio";
-import { ObsChecklist } from "@/components/lobby/ObsChecklist";
+import { LiveDraftPreview } from "@/components/lobby/LiveDraftPreview";
 import { RoomLauncher } from "@/components/lobby/RoomLauncher";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[var(--bg-obsidian)] text-[var(--ink-primary)] studio-spotlight">
-      {/* Glassy Sticky Header */}
+      {/* Header */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#080b10]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 h-16">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-16">
           <a href="#" className="flex items-center gap-3">
             <img
               src="/logo.jpg"
@@ -21,17 +19,14 @@ export default function HomePage() {
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--ink-secondary)]">
-            <a href="#studio" className="transition hover:text-white">
-              Studio Interaktif
+            <a href="#demo" className="transition hover:text-white">
+              Demo Langsung
             </a>
             <a href="#buat-room" className="transition hover:text-white">
               Buat Room
             </a>
-            <a href="#cara-kerja" className="transition hover:text-white">
-              Arsitektur
-            </a>
-            <a href="#obs-setup" className="transition hover:text-white">
-              OBS Studio
+            <a href="#cara-pakai" className="transition hover:text-white">
+              Cara Pakai
             </a>
           </nav>
 
@@ -39,58 +34,40 @@ export default function HomePage() {
             href="#buat-room"
             className="rounded-lg bg-[var(--blue-team)] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-blue-500"
           >
-            Buka Room
-          </a>
-        </div>
-
-        {/* Mobile Quick Jump Bar */}
-        <nav className="flex md:hidden items-center justify-around border-t border-white/[0.06] px-2 py-2 text-xs font-medium text-[var(--ink-secondary)]">
-          <a href="#studio" className="px-2 py-1 hover:text-white">
-            Studio
-          </a>
-          <a href="#buat-room" className="px-2 py-1 hover:text-white">
             Buat Room
           </a>
-          <a href="#cara-kerja" className="px-2 py-1 hover:text-white">
-            Arsitektur
-          </a>
-          <a href="#obs-setup" className="px-2 py-1 hover:text-white">
-            OBS
-          </a>
-        </nav>
+        </div>
       </header>
 
       <main>
-        {/* Asymmetric Opening: Headline + Studio */}
-        <section id="studio" className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-8 sm:mb-10">
-            <div className="lg:col-span-7">
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight leading-[0.98] uppercase text-white">
-                Kontrol Draft Pick &amp; Overlay OBS dalam Satu Studio.
-              </h1>
-            </div>
-            <div className="lg:col-span-5 space-y-4">
-              <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-secondary)]">
-                Ubah nama tim, ganti tema overlay, uji Ban/Pick dengan efek suara, hingga tukar posisi hero (Swap) langsung di studio interaktif di bawah sebelum membuka room siaran Anda.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="#buat-room"
-                  className="rounded-xl bg-[var(--blue-team)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
-                >
-                  Buat Room Siaran
-                </a>
-                <a
-                  href="#obs-setup"
-                  className="rounded-xl border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.07]"
-                >
-                  Panduan OBS
-                </a>
-              </div>
-            </div>
-          </div>
+        {/* Opening: Clear Explanation of What Drafter Does */}
+        <section className="mx-auto max-w-4xl px-4 sm:px-6 pt-16 pb-12 sm:pt-24 sm:pb-16 text-center">
+          <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.03] uppercase text-white mb-5">
+            Overlay Draft Pick Turnamen MOBA untuk OBS Studio.
+          </h1>
+          <p className="mx-auto max-w-[60ch] text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)] mb-8">
+            Drafter membantu streamer dan panitia turnamen menampilkan grafis ban &amp; pick secara real-time di OBS Studio. Operator mengatur draft dari halaman kontrol, sementara penonton hanya melihat layar overlay 1920×1080 transparan.
+          </p>
 
-          <BroadcastStudio />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="#buat-room"
+              className="w-full sm:w-auto rounded-xl bg-[var(--blue-team)] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+            >
+              Mulai Buat Room
+            </a>
+            <a
+              href="#demo"
+              className="w-full sm:w-auto rounded-xl border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-medium text-white transition hover:bg-white/[0.07]"
+            >
+              Coba Demo Interaktif
+            </a>
+          </div>
+        </section>
+
+        {/* 1 Clear Interactive Demo */}
+        <section id="demo" className="mx-auto max-w-5xl px-4 sm:px-6 pb-20 sm:pb-24">
+          <LiveDraftPreview />
         </section>
 
         {/* Room Launcher */}
@@ -98,10 +75,10 @@ export default function HomePage() {
           <div className="mx-auto max-w-2xl px-4 sm:px-6 py-16 sm:py-24">
             <div className="text-center mb-8 sm:mb-10">
               <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white mb-3">
-                Mulai Sesi Draft Baru
+                Buat atau Masuk Room Draft
               </h2>
               <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
-                Buat kode room, pilih game serta mode urutan draft, lalu buka Panel Operator atau salin tautan Overlay OBS.
+                Tentukan kode room, pilih game dan mode draft, lalu buka Panel Operator atau salin URL Overlay untuk ditempel ke OBS Studio.
               </p>
             </div>
 
@@ -109,42 +86,81 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Interactive Architecture Showcase */}
-        <section id="cara-kerja" className="border-t border-white/[0.08]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
-            <div className="max-w-xl mb-10">
+        {/* Clear 3-Step Guide + Key Benefits (No Gimmicks, No Clutter) */}
+        <section id="cara-pakai" className="border-t border-white/[0.08]">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 py-16 sm:py-24 space-y-16">
+            <div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white mb-3">
-                Satu Sesi, Dua Layar Terpisah
+                Cara Menggunakan Drafter
               </h2>
-              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-                Pilih komponen di bawah untuk melihat cara kerja Panel Operator, Overlay OBS, dan jalur sinkronisasinya.
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)] max-w-2xl mb-10">
+                Cukup 3 langkah untuk menghubungkan kontrol operator dengan siaran live streaming Anda di OBS Studio.
               </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/[0.08] pt-8">
+                <div>
+                  <div className="font-mono-data text-sm font-semibold text-[var(--blue-bright)] mb-2">
+                    1. Buat Room
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    Siapkan Tautan Kontrol &amp; Overlay
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    Masukkan kode room di formulir atas untuk mendapatkan dua tautan terpisah: Panel Operator dan Layar Overlay OBS.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="font-mono-data text-sm font-semibold text-[var(--blue-bright)] mb-2">
+                    2. Pasang di OBS
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    Tempel ke Browser Source
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    Tambahkan Browser Source di OBS dengan ukuran 1920×1080, kosongkan Custom CSS agar latar tetap transparan, lalu centang Control audio via OBS.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="font-mono-data text-sm font-semibold text-[var(--blue-bright)] mb-2">
+                    3. Jalankan Draft
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2">
+                    Klik Hero di Panel Operator
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    Setiap ban, pick, skor, dan timer yang Anda ubah di Panel Operator akan langsung tampil di siaran OBS tanpa perlu refresh halaman.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <ArchitectureShowcase />
-          </div>
-        </section>
-
-        {/* Interactive OBS Studio Inspector */}
-        <section id="obs-setup" className="border-t border-white/[0.08] bg-[#0a0e16]">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
-            <div className="max-w-xl mb-10">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white mb-3">
-                Integrasi OBS Studio
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-                Uji pengaturan Browser Source OBS langsung di bawah—centang langkah setup, salin URL, dan tes meteran Audio Mixer.
-              </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-white/[0.08] pt-10">
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  Layar Operator &amp; Siaran Terpisah
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  Operator bisa mencari hero, melakukan Undo jika salah klik, menukar posisi hero (Swap), dan mengatur skor tim dari laptop atau HP tanpa terlihat oleh penonton.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  Bisa Online Multi-Perangkat atau 1 PC Offline
+                </h3>
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  Mendukung sinkronisasi jarak jauh via Supabase Realtime maupun Mode Offline 1 PC menggunakan BroadcastChannel saat tidak ada koneksi internet.
+                </p>
+              </div>
             </div>
-
-            <ObsChecklist />
           </div>
         </section>
       </main>
 
       {/* Footer */}
       <footer className="border-t border-white/[0.08]">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-sm text-[var(--ink-secondary)]">
+        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-8 text-sm text-[var(--ink-secondary)]">
           <div className="flex items-center gap-2.5">
             <img
               src="/logo.jpg"
