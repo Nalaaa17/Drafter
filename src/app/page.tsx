@@ -125,23 +125,19 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Interactive OBS Studio Checklist */}
+        {/* Interactive OBS Studio Inspector */}
         <section id="obs-setup" className="border-t border-white/[0.08] bg-[#0a0e16]">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-5 space-y-4">
-                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white">
-                  Integrasi OBS Studio
-                </h2>
-                <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-                  Tidak memerlukan plugin tambahan. Klik setiap langkah di samping untuk menandai progres setup OBS Anda.
-                </p>
-              </div>
-
-              <div className="lg:col-span-7">
-                <ObsChecklist />
-              </div>
+            <div className="max-w-xl mb-10">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-white mb-3">
+                Integrasi OBS Studio
+              </h2>
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                Uji pengaturan Browser Source OBS langsung di bawah—centang langkah setup, salin URL, dan tes meteran Audio Mixer.
+              </p>
             </div>
+
+            <ObsChecklist />
           </div>
         </section>
       </main>
