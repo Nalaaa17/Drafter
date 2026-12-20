@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #080b10;
+  --bg-rack: #0f141d;
+  --bg-panel: #151c28;
+  --bg-elevated: #1c2536;
+  --border-rack: rgba(255, 255, 255, 0.08);
+  --border-bright: rgba(255, 255, 255, 0.16);
+
+  --ink-primary: #f4f7fb;
+  --ink-secondary: #9fb0c7;
+  --ink-muted: #64748b;
+
+  --blue-team: #2563eb;
+  --blue-bright: #38bdf8;
+  --red-team: #e11d48;
+  --red-bright: #fb7185;
+  --tally-amber: #f59e0b;
+  --signal-green: #10b981;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.42);
+    color: #ffffff;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: var(--blue-bright);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue-bright);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+}
+
+.font-mono-data {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle studio spotlight background */
+.studio-spotlight {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(37, 99, 235, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 80% 10%, rgba(225, 29, 72, 0.08), transparent 70%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

@@ -1,0 +1,22 @@
+[
+  { "id": "fanny", "name": "Fanny", "role": "jungle", "accent": "#38BDF8", "abbr": "FN" },
+  { "id": "ling", "name": "Ling", "role": "jungle", "accent": "#60A5FA", "abbr": "LN" },
+  { "id": "hayabusa", "name": "Hayabusa", "role": "jungle", "accent": "#818CF8", "abbr": "HY" },
+  { "id": "joy", "name": "Joy", "role": "jungle", "accent": "#FBBF24", "abbr": "JY" },
+  { "id": "chou", "name": "Chou", "role": "exp", "accent": "#F59E0B", "abbr": "CH" },
+  { "id": "yu-zhong", "name": "Yu Zhong", "role": "exp", "accent": "#FB7185", "abbr": "YZ" },
+  { "id": "arlott", "name": "Arlott", "role": "exp", "accent": "#F43F5E", "abbr": "AR" },
+  { "id": "edith", "name": "Edith", "role": "exp", "accent": "#38BDF8", "abbr": "ED" },
+  { "id": "valentina", "name": "Valentina", "role": "mid", "accent": "#C084FC", "abbr": "VL" },
+  { "id": "luo-yi", "name": "Luo Yi", "role": "mid", "accent": "#A78BFA", "abbr": "LY" },
+  { "id": "pharsa", "name": "Pharsa", "role": "mid", "accent": "#E879F9", "abbr": "PH" },
+  { "id": "zhuxin", "name": "Zhuxin", "role": "mid", "accent": "#34D399", "abbr": "ZX" },
+  { "id": "claude", "name": "Claude", "role": "gold", "accent": "#FBBF24", "abbr": "CL" },
+  { "id": "beatrix", "name": "Beatrix", "role": "gold", "accent": "#FB923C", "abbr": "BT" },
+  { "id": "harith", "name": "Harith", "role": "gold", "accent": "#60A5FA", "abbr": "HR" },
+  { "id": "natan", "name": "Natan", "role": "gold", "accent": "#38BDF8", "abbr": "NT" },
+  { "id": "tigreal", "name": "Tigreal", "role": "roam", "accent": "#3B82F6", "abbr": "TG" },
+  { "id": "khufra", "name": "Khufra", "role": "roam", "accent": "#F43F5E", "abbr": "KH" },
+  { "id": "mathilda", "name": "Mathilda", "role": "roam", "accent": "#34D399", "abbr": "MT" },
+  { "id": "chip", "name": "Chip", "role": "roam", "accent": "#FBBF24", "abbr": "CP" }
+]
