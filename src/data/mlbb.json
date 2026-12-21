@@ -1,22 +1,940 @@
 [
-  { "id": "fanny", "name": "Fanny", "role": "jungle", "accent": "#38BDF8", "abbr": "FN" },
-  { "id": "ling", "name": "Ling", "role": "jungle", "accent": "#60A5FA", "abbr": "LN" },
-  { "id": "hayabusa", "name": "Hayabusa", "role": "jungle", "accent": "#818CF8", "abbr": "HY" },
-  { "id": "joy", "name": "Joy", "role": "jungle", "accent": "#FBBF24", "abbr": "JY" },
-  { "id": "chou", "name": "Chou", "role": "exp", "accent": "#F59E0B", "abbr": "CH" },
-  { "id": "yu-zhong", "name": "Yu Zhong", "role": "exp", "accent": "#FB7185", "abbr": "YZ" },
-  { "id": "arlott", "name": "Arlott", "role": "exp", "accent": "#F43F5E", "abbr": "AR" },
-  { "id": "edith", "name": "Edith", "role": "exp", "accent": "#38BDF8", "abbr": "ED" },
-  { "id": "valentina", "name": "Valentina", "role": "mid", "accent": "#C084FC", "abbr": "VL" },
-  { "id": "luo-yi", "name": "Luo Yi", "role": "mid", "accent": "#A78BFA", "abbr": "LY" },
-  { "id": "pharsa", "name": "Pharsa", "role": "mid", "accent": "#E879F9", "abbr": "PH" },
-  { "id": "zhuxin", "name": "Zhuxin", "role": "mid", "accent": "#34D399", "abbr": "ZX" },
-  { "id": "claude", "name": "Claude", "role": "gold", "accent": "#FBBF24", "abbr": "CL" },
-  { "id": "beatrix", "name": "Beatrix", "role": "gold", "accent": "#FB923C", "abbr": "BT" },
-  { "id": "harith", "name": "Harith", "role": "gold", "accent": "#60A5FA", "abbr": "HR" },
-  { "id": "natan", "name": "Natan", "role": "gold", "accent": "#38BDF8", "abbr": "NT" },
-  { "id": "tigreal", "name": "Tigreal", "role": "roam", "accent": "#3B82F6", "abbr": "TG" },
-  { "id": "khufra", "name": "Khufra", "role": "roam", "accent": "#F43F5E", "abbr": "KH" },
-  { "id": "mathilda", "name": "Mathilda", "role": "roam", "accent": "#34D399", "abbr": "MT" },
-  { "id": "chip", "name": "Chip", "role": "roam", "accent": "#FBBF24", "abbr": "CP" }
+  {
+    "id": "aamon",
+    "name": "Aamon",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "AA"
+  },
+  {
+    "id": "akai",
+    "name": "Akai",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "AK"
+  },
+  {
+    "id": "aldous",
+    "name": "Aldous",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "AL"
+  },
+  {
+    "id": "alice",
+    "name": "Alice",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "AL"
+  },
+  {
+    "id": "alpha",
+    "name": "Alpha",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "AL"
+  },
+  {
+    "id": "alucard",
+    "name": "Alucard",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "AL"
+  },
+  {
+    "id": "angela",
+    "name": "Angela",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "AN"
+  },
+  {
+    "id": "argus",
+    "name": "Argus",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "AR"
+  },
+  {
+    "id": "arlott",
+    "name": "Arlott",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "AR"
+  },
+  {
+    "id": "atlas",
+    "name": "Atlas",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "AT"
+  },
+  {
+    "id": "aulus",
+    "name": "Aulus",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "AU"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "AU"
+  },
+  {
+    "id": "badang",
+    "name": "Badang",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "BA"
+  },
+  {
+    "id": "balmond",
+    "name": "Balmond",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "BA"
+  },
+  {
+    "id": "bane",
+    "name": "Bane",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "BA"
+  },
+  {
+    "id": "barats",
+    "name": "Barats",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "BA"
+  },
+  {
+    "id": "baxia",
+    "name": "Baxia",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "BA"
+  },
+  {
+    "id": "beatrix",
+    "name": "Beatrix",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "BE"
+  },
+  {
+    "id": "belerick",
+    "name": "Belerick",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "BE"
+  },
+  {
+    "id": "benedetta",
+    "name": "Benedetta",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "BE"
+  },
+  {
+    "id": "brody",
+    "name": "Brody",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "BR"
+  },
+  {
+    "id": "bruno",
+    "name": "Bruno",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "BR"
+  },
+  {
+    "id": "carmilla",
+    "name": "Carmilla",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "CA"
+  },
+  {
+    "id": "cecilion",
+    "name": "Cecilion",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "CE"
+  },
+  {
+    "id": "chang-e",
+    "name": "Chang'e",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "CE"
+  },
+  {
+    "id": "chip",
+    "name": "Chip",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "CH"
+  },
+  {
+    "id": "chou",
+    "name": "Chou",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "CH"
+  },
+  {
+    "id": "cici",
+    "name": "Cici",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "CI"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "role": "gold",
+    "accent": "#FB923C",
+    "abbr": "CL"
+  },
+  {
+    "id": "clint",
+    "name": "Clint",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "CL"
+  },
+  {
+    "id": "cyclops",
+    "name": "Cyclops",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "CY"
+  },
+  {
+    "id": "diggie",
+    "name": "Diggie",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "DI"
+  },
+  {
+    "id": "dori",
+    "name": "Dori",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "DO"
+  },
+  {
+    "id": "dyrroth",
+    "name": "Dyrroth",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "DY"
+  },
+  {
+    "id": "edith",
+    "name": "Edith",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "ED"
+  },
+  {
+    "id": "esmeralda",
+    "name": "Esmeralda",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "ES"
+  },
+  {
+    "id": "estes",
+    "name": "Estes",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "ES"
+  },
+  {
+    "id": "eudora",
+    "name": "Eudora",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "EU"
+  },
+  {
+    "id": "fanny",
+    "name": "Fanny",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "FA"
+  },
+  {
+    "id": "faramis",
+    "name": "Faramis",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "FA"
+  },
+  {
+    "id": "floryn",
+    "name": "Floryn",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "FL"
+  },
+  {
+    "id": "franco",
+    "name": "Franco",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "FR"
+  },
+  {
+    "id": "fredrinn",
+    "name": "Fredrinn",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "FR"
+  },
+  {
+    "id": "freya",
+    "name": "Freya",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "FR"
+  },
+  {
+    "id": "gatotkaca",
+    "name": "Gatotkaca",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "GA"
+  },
+  {
+    "id": "gloo",
+    "name": "Gloo",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "GL"
+  },
+  {
+    "id": "gord",
+    "name": "Gord",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "GO"
+  },
+  {
+    "id": "granger",
+    "name": "Granger",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "GR"
+  },
+  {
+    "id": "grock",
+    "name": "Grock",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "GR"
+  },
+  {
+    "id": "guinevere",
+    "name": "Guinevere",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "GU"
+  },
+  {
+    "id": "gusion",
+    "name": "Gusion",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "GU"
+  },
+  {
+    "id": "hanabi",
+    "name": "Hanabi",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "HA"
+  },
+  {
+    "id": "hanzo",
+    "name": "Hanzo",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "HA"
+  },
+  {
+    "id": "harith",
+    "name": "Harith",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "HA"
+  },
+  {
+    "id": "harley",
+    "name": "Harley",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "HA"
+  },
+  {
+    "id": "hayabusa",
+    "name": "Hayabusa",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "HA"
+  },
+  {
+    "id": "helcurt",
+    "name": "Helcurt",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "HE"
+  },
+  {
+    "id": "hilda",
+    "name": "Hilda",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "HI"
+  },
+  {
+    "id": "hirara",
+    "name": "Hirara",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "HI"
+  },
+  {
+    "id": "hylos",
+    "name": "Hylos",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "HY"
+  },
+  {
+    "id": "irithel",
+    "name": "Irithel",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "IR"
+  },
+  {
+    "id": "ixia",
+    "name": "Ixia",
+    "role": "gold",
+    "accent": "#FB923C",
+    "abbr": "IX"
+  },
+  {
+    "id": "jawhead",
+    "name": "Jawhead",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "JA"
+  },
+  {
+    "id": "johnson",
+    "name": "Johnson",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "JO"
+  },
+  {
+    "id": "joy",
+    "name": "Joy",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "JO"
+  },
+  {
+    "id": "julian",
+    "name": "Julian",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "JU"
+  },
+  {
+    "id": "kadita",
+    "name": "Kadita",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "KA"
+  },
+  {
+    "id": "kagura",
+    "name": "Kagura",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "KA"
+  },
+  {
+    "id": "kaja",
+    "name": "Kaja",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "KA"
+  },
+  {
+    "id": "kalea",
+    "name": "Kalea",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "KA"
+  },
+  {
+    "id": "karina",
+    "name": "Karina",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "KA"
+  },
+  {
+    "id": "karrie",
+    "name": "Karrie",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "KA"
+  },
+  {
+    "id": "khaleed",
+    "name": "Khaleed",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "KH"
+  },
+  {
+    "id": "khufra",
+    "name": "Khufra",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "KH"
+  },
+  {
+    "id": "kimmy",
+    "name": "Kimmy",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "KI"
+  },
+  {
+    "id": "lancelot",
+    "name": "Lancelot",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "LA"
+  },
+  {
+    "id": "lapu-lapu",
+    "name": "Lapu-Lapu",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "LL"
+  },
+  {
+    "id": "layla",
+    "name": "Layla",
+    "role": "gold",
+    "accent": "#34D399",
+    "abbr": "LA"
+  },
+  {
+    "id": "leomord",
+    "name": "Leomord",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "LE"
+  },
+  {
+    "id": "lesley",
+    "name": "Lesley",
+    "role": "gold",
+    "accent": "#FB923C",
+    "abbr": "LE"
+  },
+  {
+    "id": "ling",
+    "name": "Ling",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "LI"
+  },
+  {
+    "id": "lolita",
+    "name": "Lolita",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "LO"
+  },
+  {
+    "id": "lukas",
+    "name": "Lukas",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "LU"
+  },
+  {
+    "id": "lunox",
+    "name": "Lunox",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "LU"
+  },
+  {
+    "id": "luo-yi",
+    "name": "Luo Yi",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "LY"
+  },
+  {
+    "id": "lylia",
+    "name": "Lylia",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "LY"
+  },
+  {
+    "id": "marcel",
+    "name": "Marcel",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "MA"
+  },
+  {
+    "id": "martis",
+    "name": "Martis",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "MA"
+  },
+  {
+    "id": "masha",
+    "name": "Masha",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "MA"
+  },
+  {
+    "id": "mathilda",
+    "name": "Mathilda",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "MA"
+  },
+  {
+    "id": "melissa",
+    "name": "Melissa",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "ME"
+  },
+  {
+    "id": "minotaur",
+    "name": "Minotaur",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "MI"
+  },
+  {
+    "id": "minsitthar",
+    "name": "Minsitthar",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "MI"
+  },
+  {
+    "id": "miya",
+    "name": "Miya",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "MI"
+  },
+  {
+    "id": "moskov",
+    "name": "Moskov",
+    "role": "gold",
+    "accent": "#FB923C",
+    "abbr": "MO"
+  },
+  {
+    "id": "nana",
+    "name": "Nana",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "NA"
+  },
+  {
+    "id": "natalia",
+    "name": "Natalia",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "NA"
+  },
+  {
+    "id": "natan",
+    "name": "Natan",
+    "role": "gold",
+    "accent": "#FB923C",
+    "abbr": "NA"
+  },
+  {
+    "id": "nolan",
+    "name": "Nolan",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "NO"
+  },
+  {
+    "id": "novaria",
+    "name": "Novaria",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "NO"
+  },
+  {
+    "id": "obsidia",
+    "name": "Obsidia",
+    "role": "gold",
+    "accent": "#FB923C",
+    "abbr": "OB"
+  },
+  {
+    "id": "odette",
+    "name": "Odette",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "OD"
+  },
+  {
+    "id": "paquito",
+    "name": "Paquito",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "PA"
+  },
+  {
+    "id": "pharsa",
+    "name": "Pharsa",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "PH"
+  },
+  {
+    "id": "phoveus",
+    "name": "Phoveus",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "PH"
+  },
+  {
+    "id": "popol-and-kupa",
+    "name": "Popol and Kupa",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "PA"
+  },
+  {
+    "id": "rafaela",
+    "name": "Rafaela",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "RA"
+  },
+  {
+    "id": "roger",
+    "name": "Roger",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "RO"
+  },
+  {
+    "id": "ruby",
+    "name": "Ruby",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "RU"
+  },
+  {
+    "id": "saber",
+    "name": "Saber",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "SA"
+  },
+  {
+    "id": "selena",
+    "name": "Selena",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "SE"
+  },
+  {
+    "id": "silvanna",
+    "name": "Silvanna",
+    "role": "exp",
+    "accent": "#F59E0B",
+    "abbr": "SI"
+  },
+  {
+    "id": "sora",
+    "name": "Sora",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "SO"
+  },
+  {
+    "id": "sun",
+    "name": "Sun",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "SU"
+  },
+  {
+    "id": "suyou",
+    "name": "Suyou",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "SU"
+  },
+  {
+    "id": "terizla",
+    "name": "Terizla",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "TE"
+  },
+  {
+    "id": "thamuz",
+    "name": "Thamuz",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "TH"
+  },
+  {
+    "id": "tigreal",
+    "name": "Tigreal",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "TI"
+  },
+  {
+    "id": "uranus",
+    "name": "Uranus",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "UR"
+  },
+  {
+    "id": "vale",
+    "name": "Vale",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "VA"
+  },
+  {
+    "id": "valentina",
+    "name": "Valentina",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "VA"
+  },
+  {
+    "id": "valir",
+    "name": "Valir",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "VA"
+  },
+  {
+    "id": "vexana",
+    "name": "Vexana",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "VE"
+  },
+  {
+    "id": "wanwan",
+    "name": "Wanwan",
+    "role": "gold",
+    "accent": "#FBBF24",
+    "abbr": "WA"
+  },
+  {
+    "id": "x-borg",
+    "name": "X.Borg",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "XB"
+  },
+  {
+    "id": "xavier",
+    "name": "Xavier",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "XA"
+  },
+  {
+    "id": "yi-sun-shin",
+    "name": "Yi Sun-shin",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "YS"
+  },
+  {
+    "id": "yin",
+    "name": "Yin",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "YI"
+  },
+  {
+    "id": "yu-zhong",
+    "name": "Yu Zhong",
+    "role": "exp",
+    "accent": "#F43F5E",
+    "abbr": "YZ"
+  },
+  {
+    "id": "yve",
+    "name": "Yve",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "YV"
+  },
+  {
+    "id": "zetian",
+    "name": "Zetian",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "ZE"
+  },
+  {
+    "id": "zhask",
+    "name": "Zhask",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "ZH"
+  },
+  {
+    "id": "zhuxin",
+    "name": "Zhuxin",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "ZH"
+  },
+  {
+    "id": "zilong",
+    "name": "Zilong",
+    "role": "exp",
+    "accent": "#FB7185",
+    "abbr": "ZI"
+  }
 ]
