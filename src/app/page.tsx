@@ -1,4 +1,5 @@
 import { LiveDraftPreview } from "@/components/lobby/LiveDraftPreview";
+import { RecentRooms } from "@/components/lobby/RecentRooms";
 import { RoomLauncher } from "@/components/lobby/RoomLauncher";
 
 export default function HomePage() {
@@ -59,6 +60,7 @@ export default function HomePage() {
               </div>
 
               <RoomLauncher />
+              <RecentRooms />
             </div>
 
             <div className="lg:col-span-7">

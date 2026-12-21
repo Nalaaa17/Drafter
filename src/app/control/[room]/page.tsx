@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useMemo, useState } from "react";
+import { Suspense, use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -12,49 +12,118 @@ import {
   Search,
   Undo2,
 } from "lucide-react";
-import mlbbHeroes from "@/data/mlbb.json";
 import { CountdownTimer } from "@/components/draft/CountdownTimer";
 import { HeroCard, type HeroItem } from "@/components/draft/HeroCard";
 import { getDraftOrder, type DraftMode, type GameType } from "@/lib/draftOrder";
+import { getHeroesByGame, getRolesByGame } from "@/lib/heroes";
 import {
-  broadcastSession,
   createInitialSession,
-  loadLocalSession,
+  fetchSessionState,
+  publishSession,
+  subscribeSession,
+  type ConnectionStatus,
   type DraftSessionState,
+  type SyncMode,
 } from "@/lib/syncChannel";
 
-const ROLES = ["all", "gold", "mid", "roam", "jungle", "exp"] as const;
+function StatusBadge({ status }: { status: ConnectionStatus }) {
+  const config: Record<
+    ConnectionStatus,
+    { label: string; dotClass: string; textClass: string }
+  > = {
+    connected: {
+      label: "Connected",
+      dotClass: "bg-[var(--signal-green)]",
+      textClass: "text-emerald-300",
+    },
+    reconnecting: {
+      label: "Reconnecting",
+      dotClass: "bg-[var(--tally-amber)]",
+      textClass: "text-amber-300",
+    },
+    offline: {
+      label: "Local Offline Mode",
+      dotClass: "bg-[var(--ink-muted)]",
+      textClass: "text-[var(--ink-secondary)]",
+    },
+    unconfigured: {
+      label: "Supabase Belum Diatur",
+      dotClass: "bg-[var(--red-bright)]",
+      textClass: "text-rose-300",
+    },
+  };
 
-export default function ControlRoomPage({
-  params,
-}: {
-  params: Promise<{ room: string }>;
-}) {
-  const { room } = use(params);
+  const current = config[status];
+
+  return (
+    <span className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-2.5 py-1.5 text-xs font-medium">
+      <span className={`h-2 w-2 rounded-full ${current.dotClass}`} />
+      <span className={current.textClass}>{current.label}</span>
+    </span>
+  );
+}
+
+function ControlRoomInner({ room }: { room: string }) {
   const searchParams = useSearchParams();
-  const game = (searchParams.get("game") as GameType) || "mlbb";
-  const mode = (searchParams.get("mode") as DraftMode) || "tournament";
+  const game: GameType = searchParams.get("game") === "hok" ? "hok" : "mlbb";
+  const mode: DraftMode =
+    searchParams.get("mode") === "ranked" ? "ranked" : "tournament";
+  const syncMode: SyncMode =
+    searchParams.get("sync") === "realtime" ? "realtime" : "offline";
 
   const [session, setSession] = useState<DraftSessionState>(() =>
     createInitialSession(room, game, mode)
   );
+  const [status, setStatus] = useState<ConnectionStatus>(
+    syncMode === "realtime" ? "reconnecting" : "offline"
+  );
   const [search, setSearch] = useState("");
-  const [roleFilter, setRoleFilter] = useState<(typeof ROLES)[number]>("all");
+  const [roleFilter, setRoleFilter] = useState<string>("all");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const saved = loadLocalSession(room);
-    if (saved) {
-      setSession(saved);
-    } else {
-      const initial = createInitialSession(room, game, mode);
-      broadcastSession(initial);
-    }
-  }, [room, game, mode]);
+    let active = true;
+    void fetchSessionState(room, syncMode).then((saved) => {
+      if (!active) return;
+      if (saved) {
+        setSession(saved);
+      } else {
+        const initial = createInitialSession(room, game, mode);
+        setSession(initial);
+        void publishSession(initial, syncMode);
+      }
+    });
 
-  const draftOrder = useMemo(() => getDraftOrder(session.draft_mode), [session.draft_mode]);
+    const unsub = subscribeSession(
+      room,
+      syncMode,
+      (updated) => setSession(updated),
+      (nextStatus) => setStatus(nextStatus)
+    );
+
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, [room, game, mode, syncMode]);
+
+  const heroes = useMemo(
+    () => getHeroesByGame(session.game_type),
+    [session.game_type]
+  );
+  const roles = useMemo(
+    () => getRolesByGame(session.game_type),
+    [session.game_type]
+  );
+
+  const draftOrder = useMemo(
+    () => getDraftOrder(session.draft_mode),
+    [session.draft_mode]
+  );
   const currentStep =
-    session.current_phase < draftOrder.length ? draftOrder[session.current_phase] : null;
+    session.current_phase < draftOrder.length
+      ? draftOrder[session.current_phase]
+      : null;
 
   const bannedSet = useMemo(
     () => new Set([...session.bans.blue, ...session.bans.red]),
@@ -67,17 +136,17 @@ export default function ControlRoomPage({
 
   const filteredHeroes = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return (mlbbHeroes as HeroItem[]).filter((h) => {
+    return heroes.filter((h) => {
       const matchesSearch = !q || h.name.toLowerCase().includes(q);
       const matchesRole = roleFilter === "all" || h.role === roleFilter;
       return matchesSearch && matchesRole;
     });
-  }, [search, roleFilter]);
+  }, [heroes, search, roleFilter]);
 
   function commit(next: DraftSessionState) {
     const stamped = { ...next, updated_at: new Date().toISOString() };
     setSession(stamped);
-    broadcastSession(stamped);
+    void publishSession(stamped, syncMode);
   }
 
   function handleSelectHero(hero: HeroItem) {
@@ -197,8 +266,10 @@ export default function ControlRoomPage({
     });
   }
 
+  const overlayQuery = `game=${session.game_type}&mode=${session.draft_mode}&sync=${syncMode}`;
+
   async function handleCopyOverlay() {
-    const url = `${window.location.origin}/overlay/${room}?game=${session.game_type}&mode=${session.draft_mode}`;
+    const url = `${window.location.origin}/overlay/${room}?${overlayQuery}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -213,7 +284,7 @@ export default function ControlRoomPage({
       <div className="mx-auto max-w-6xl space-y-5">
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] px-4 py-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
               className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-white"
@@ -232,9 +303,13 @@ export default function ControlRoomPage({
               Panel Operator:{" "}
               <span className="font-mono-data text-[var(--blue-bright)]">{room}</span>
             </h1>
+            <span className="font-mono-data text-xs uppercase text-[var(--ink-secondary)]">
+              {session.game_type} / {session.draft_mode}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge status={status} />
             <button
               type="button"
               onClick={handleCopyOverlay}
@@ -248,7 +323,7 @@ export default function ControlRoomPage({
               {copied ? "URL Tersalin" : "Salin URL Overlay"}
             </button>
             <a
-              href={`/overlay/${room}?game=${session.game_type}&mode=${session.draft_mode}`}
+              href={`/overlay/${room}?${overlayQuery}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[36px] items-center rounded-lg bg-[var(--blue-team)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500"
@@ -382,7 +457,7 @@ export default function ControlRoomPage({
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              {ROLES.map((role) => (
+              {roles.map((role) => (
                 <button
                   key={role}
                   type="button"
@@ -401,7 +476,7 @@ export default function ControlRoomPage({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
             {filteredHeroes.map((hero) => {
-              const status = bannedSet.has(hero.id)
+              const statusVal = bannedSet.has(hero.id)
                 ? "banned"
                 : pickedSet.has(hero.id)
                   ? "picked"
@@ -411,7 +486,7 @@ export default function ControlRoomPage({
                   key={hero.id}
                   variant="control"
                   hero={hero}
-                  status={status}
+                  status={statusVal}
                   disabled={!currentStep}
                   onSelect={handleSelectHero}
                 />
@@ -421,5 +496,24 @@ export default function ControlRoomPage({
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ControlRoomPage({
+  params,
+}: {
+  params: Promise<{ room: string }>;
+}) {
+  const { room } = use(params);
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[var(--bg-obsidian)] p-6 text-sm text-[var(--ink-secondary)]">
+          Memuat panel operator...
+        </div>
+      }
+    >
+      <ControlRoomInner room={room} />
+    </Suspense>
   );
 }

@@ -1,48 +1,61 @@
 "use client";
 
-import { use, useEffect, useMemo, useState } from "react";
+import { Suspense, use, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import mlbbHeroes from "@/data/mlbb.json";
 import { CountdownTimer } from "@/components/draft/CountdownTimer";
-import { HeroCard, type HeroItem } from "@/components/draft/HeroCard";
+import { HeroCard } from "@/components/draft/HeroCard";
 import { getDraftOrder, type DraftMode, type GameType } from "@/lib/draftOrder";
+import { getHeroMapByGame } from "@/lib/heroes";
 import {
   createInitialSession,
-  loadLocalSession,
+  fetchSessionState,
   subscribeSession,
   type DraftSessionState,
+  type SyncMode,
 } from "@/lib/syncChannel";
 
-const HERO_MAP = new Map<string, HeroItem>(
-  (mlbbHeroes as HeroItem[]).map((h) => [h.id, h])
-);
-
-export default function OverlayRoomPage({
-  params,
-}: {
-  params: Promise<{ room: string }>;
-}) {
-  const { room } = use(params);
+function OverlayRoomInner({ room }: { room: string }) {
   const searchParams = useSearchParams();
-  const game = (searchParams.get("game") as GameType) || "mlbb";
-  const mode = (searchParams.get("mode") as DraftMode) || "tournament";
+  const game: GameType = searchParams.get("game") === "hok" ? "hok" : "mlbb";
+  const mode: DraftMode =
+    searchParams.get("mode") === "ranked" ? "ranked" : "tournament";
+  const syncMode: SyncMode =
+    searchParams.get("sync") === "realtime" ? "realtime" : "offline";
 
   const [session, setSession] = useState<DraftSessionState>(() =>
     createInitialSession(room, game, mode)
   );
 
   useEffect(() => {
-    const saved = loadLocalSession(room);
-    if (saved) setSession(saved);
-    const unsub = subscribeSession(room, (updated) => {
+    let active = true;
+    void fetchSessionState(room, syncMode).then((saved) => {
+      if (active && saved) {
+        setSession(saved);
+      }
+    });
+
+    const unsub = subscribeSession(room, syncMode, (updated) => {
       setSession(updated);
     });
-    return () => unsub();
-  }, [room]);
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, [room, syncMode]);
 
-  const draftOrder = useMemo(() => getDraftOrder(session.draft_mode), [session.draft_mode]);
+  const heroMap = useMemo(
+    () => getHeroMapByGame(session.game_type),
+    [session.game_type]
+  );
+
+  const draftOrder = useMemo(
+    () => getDraftOrder(session.draft_mode),
+    [session.draft_mode]
+  );
   const currentStep =
-    session.current_phase < draftOrder.length ? draftOrder[session.current_phase] : null;
+    session.current_phase < draftOrder.length
+      ? draftOrder[session.current_phase]
+      : null;
 
   const banSlots = session.draft_mode === "tournament" ? 5 : 3;
 
@@ -89,7 +102,7 @@ export default function OverlayRoomPage({
             <div className="flex items-center gap-2">
               {Array.from({ length: banSlots }).map((_, idx) => {
                 const heroId = session.bans.blue[idx];
-                const hero = heroId ? HERO_MAP.get(heroId) ?? null : null;
+                const hero = heroId ? heroMap.get(heroId) ?? null : null;
                 return (
                   <HeroCard
                     key={`b-ban-${idx}`}
@@ -111,7 +124,7 @@ export default function OverlayRoomPage({
             <div className="grid grid-cols-5 gap-2.5">
               {Array.from({ length: 5 }).map((_, idx) => {
                 const heroId = session.picks.blue[idx];
-                const hero = heroId ? HERO_MAP.get(heroId) ?? null : null;
+                const hero = heroId ? heroMap.get(heroId) ?? null : null;
                 return (
                   <HeroCard
                     key={`b-pick-${idx}`}
@@ -136,7 +149,7 @@ export default function OverlayRoomPage({
             <div className="flex items-center justify-end gap-2">
               {Array.from({ length: banSlots }).map((_, idx) => {
                 const heroId = session.bans.red[idx];
-                const hero = heroId ? HERO_MAP.get(heroId) ?? null : null;
+                const hero = heroId ? heroMap.get(heroId) ?? null : null;
                 return (
                   <HeroCard
                     key={`r-ban-${idx}`}
@@ -158,7 +171,7 @@ export default function OverlayRoomPage({
             <div className="grid grid-cols-5 gap-2.5">
               {Array.from({ length: 5 }).map((_, idx) => {
                 const heroId = session.picks.red[idx];
-                const hero = heroId ? HERO_MAP.get(heroId) ?? null : null;
+                const hero = heroId ? heroMap.get(heroId) ?? null : null;
                 return (
                   <HeroCard
                     key={`r-pick-${idx}`}
@@ -180,5 +193,18 @@ export default function OverlayRoomPage({
         </div>
       </div>
     </div>
+  );
+}
+
+export default function OverlayRoomPage({
+  params,
+}: {
+  params: Promise<{ room: string }>;
+}) {
+  const { room } = use(params);
+  return (
+    <Suspense fallback={null}>
+      <OverlayRoomInner room={room} />
+    </Suspense>
   );
 }
