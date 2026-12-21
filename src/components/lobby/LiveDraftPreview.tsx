@@ -1,52 +1,69 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { RotateCcw, Undo2 } from "lucide-react";
-import mlbbHeroes from "@/data/mlbb.json";
+import { Pause, Play, RotateCcw, Undo2 } from "lucide-react";
 import { CountdownTimer } from "@/components/draft/CountdownTimer";
 import { HeroCard, type HeroItem } from "@/components/draft/HeroCard";
+import { TOURNAMENT_ORDER } from "@/lib/draftOrder";
+import { getHeroesByGame } from "@/lib/heroes";
 
-interface DemoStep {
-  team: "blue" | "red";
-  action: "ban" | "pick";
-  slot: number;
-  label: string;
-}
-
-const DEMO_STEPS: DemoStep[] = [
-  { team: "blue", action: "ban", slot: 0, label: "Blue Ban 1" },
-  { team: "red", action: "ban", slot: 0, label: "Red Ban 1" },
-  { team: "blue", action: "ban", slot: 1, label: "Blue Ban 2" },
-  { team: "red", action: "ban", slot: 1, label: "Red Ban 2" },
-  { team: "blue", action: "pick", slot: 0, label: "Blue Pick 1" },
-  { team: "red", action: "pick", slot: 0, label: "Red Pick 1" },
-  { team: "red", action: "pick", slot: 1, label: "Red Pick 2" },
-  { team: "blue", action: "pick", slot: 1, label: "Blue Pick 2" },
-  { team: "blue", action: "pick", slot: 2, label: "Blue Pick 3" },
-  { team: "red", action: "pick", slot: 2, label: "Red Pick 3" },
-];
-
-const ALL_HEROES = mlbbHeroes as HeroItem[];
+const ALL_HEROES = getHeroesByGame("mlbb");
 const ROLES = ["semua", "jungle", "exp", "mid", "gold", "roam"] as const;
 
 export function LiveDraftPreview() {
-  const [blueBans, setBlueBans] = useState<(HeroItem | null)[]>([ALL_HEROES[0], null]);
-  const [redBans, setRedBans] = useState<(HeroItem | null)[]>([ALL_HEROES[4], null]);
-  const [bluePicks, setBluePicks] = useState<(HeroItem | null)[]>([ALL_HEROES[8], null, null]);
-  const [redPicks, setRedPicks] = useState<(HeroItem | null)[]>([ALL_HEROES[12], null, null]);
-  const [phase, setPhase] = useState<number>(6);
+  const [blueBans, setBlueBans] = useState<(HeroItem | null)[]>([
+    ALL_HEROES[0],
+    ALL_HEROES[1],
+    ALL_HEROES[2],
+    null,
+    null,
+  ]);
+  const [redBans, setRedBans] = useState<(HeroItem | null)[]>([
+    ALL_HEROES[4],
+    ALL_HEROES[5],
+    ALL_HEROES[6],
+    null,
+    null,
+  ]);
+  const [bluePicks, setBluePicks] = useState<(HeroItem | null)[]>([
+    ALL_HEROES[8],
+    null,
+    null,
+    null,
+    null,
+  ]);
+  const [redPicks, setRedPicks] = useState<(HeroItem | null)[]>([
+    null,
+    null,
+    null,
+    null,
+    null,
+  ]);
+  const [phase, setPhase] = useState<number>(7);
   const [history, setHistory] = useState<
     { phase: number; team: "blue" | "red"; action: "ban" | "pick"; slot: number }[]
   >([
     { phase: 0, team: "blue", action: "ban", slot: 0 },
     { phase: 1, team: "red", action: "ban", slot: 0 },
-    { phase: 4, team: "blue", action: "pick", slot: 0 },
-    { phase: 5, team: "red", action: "pick", slot: 0 },
+    { phase: 2, team: "blue", action: "ban", slot: 1 },
+    { phase: 3, team: "red", action: "ban", slot: 1 },
+    { phase: 4, team: "blue", action: "ban", slot: 2 },
+    { phase: 5, team: "red", action: "ban", slot: 2 },
+    { phase: 6, team: "blue", action: "pick", slot: 0 },
   ]);
   const [roleFilter, setRoleFilter] = useState<(typeof ROLES)[number]>("semua");
 
-  const currentStep = phase < DEMO_STEPS.length ? DEMO_STEPS[phase] : null;
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(35);
+  const [timerEndAt, setTimerEndAt] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTimerEndAt(new Date(Date.now() + 35 * 1000).toISOString());
+  }, []);
+
+  const currentStep =
+    phase < TOURNAMENT_ORDER.length ? TOURNAMENT_ORDER[phase] : null;
 
   const bannedIds = useMemo(
     () =>
@@ -74,26 +91,45 @@ export function LiveDraftPreview() {
     return filtered.slice(0, 8);
   }, [roleFilter]);
 
+  function resetPhaseTimer(durationSec: number) {
+    setRemainingSeconds(durationSec);
+    if (!isPaused) {
+      setTimerEndAt(new Date(Date.now() + durationSec * 1000).toISOString());
+    } else {
+      setTimerEndAt(null);
+    }
+  }
+
   function handleSelectHero(hero: HeroItem) {
     if (!currentStep || bannedIds.has(hero.id) || pickedIds.has(hero.id)) return;
 
-    const { team, action, slot } = currentStep;
+    const { team, action, slotIndex } = currentStep;
     if (action === "ban") {
       if (team === "blue") {
-        setBlueBans((prev) => prev.map((item, i) => (i === slot ? hero : item)));
+        setBlueBans((prev) => prev.map((item, i) => (i === slotIndex ? hero : item)));
       } else {
-        setRedBans((prev) => prev.map((item, i) => (i === slot ? hero : item)));
+        setRedBans((prev) => prev.map((item, i) => (i === slotIndex ? hero : item)));
       }
     } else {
       if (team === "blue") {
-        setBluePicks((prev) => prev.map((item, i) => (i === slot ? hero : item)));
+        setBluePicks((prev) => prev.map((item, i) => (i === slotIndex ? hero : item)));
       } else {
-        setRedPicks((prev) => prev.map((item, i) => (i === slot ? hero : item)));
+        setRedPicks((prev) => prev.map((item, i) => (i === slotIndex ? hero : item)));
       }
     }
 
-    setHistory((prev) => [...prev, { phase, team, action, slot }]);
-    setPhase((p) => p + 1);
+    const nextPhase = phase + 1;
+    const nextStep =
+      nextPhase < TOURNAMENT_ORDER.length ? TOURNAMENT_ORDER[nextPhase] : null;
+    setHistory((prev) => [...prev, { phase, team, action, slot: slotIndex }]);
+    setPhase(nextPhase);
+    if (nextStep) {
+      resetPhaseTimer(nextStep.durationSec);
+    } else {
+      setIsPaused(true);
+      setRemainingSeconds(0);
+      setTimerEndAt(null);
+    }
   }
 
   function handleUndo() {
@@ -114,17 +150,41 @@ export function LiveDraftPreview() {
       }
     }
 
+    const prevStep = TOURNAMENT_ORDER[last.phase];
     setHistory((prev) => prev.slice(0, -1));
     setPhase(last.phase);
+    resetPhaseTimer(prevStep?.durationSec ?? 30);
   }
 
   function handleReset() {
-    setBlueBans([null, null]);
-    setRedBans([null, null]);
-    setBluePicks([null, null, null]);
-    setRedPicks([null, null, null]);
+    setBlueBans([null, null, null, null, null]);
+    setRedBans([null, null, null, null, null]);
+    setBluePicks([null, null, null, null, null]);
+    setRedPicks([null, null, null, null, null]);
     setHistory([]);
     setPhase(0);
+    setIsPaused(false);
+    setRemainingSeconds(30);
+    setTimerEndAt(new Date(Date.now() + 30 * 1000).toISOString());
+  }
+
+  function handleTogglePause() {
+    if (!currentStep) return;
+    if (isPaused) {
+      const secs = remainingSeconds > 0 ? remainingSeconds : currentStep.durationSec;
+      setIsPaused(false);
+      setTimerEndAt(new Date(Date.now() + secs * 1000).toISOString());
+    } else {
+      const remaining = timerEndAt
+        ? Math.max(
+            0,
+            Math.ceil((new Date(timerEndAt).getTime() - Date.now()) / 1000)
+          )
+        : remainingSeconds;
+      setIsPaused(true);
+      setRemainingSeconds(remaining);
+      setTimerEndAt(null);
+    }
   }
 
   return (
@@ -132,10 +192,19 @@ export function LiveDraftPreview() {
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-rack)] px-4 sm:px-5 py-3">
         <span className="text-xs sm:text-sm font-semibold text-white">
-          Simulasi Overlay OBS (1920×1080)
+          Simulasi Overlay OBS (5v5 Tournament)
         </span>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleTogglePause}
+            disabled={!currentStep}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white disabled:opacity-35"
+          >
+            {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            {isPaused ? "Lanjut" : "Jeda"}
+          </button>
           <button
             type="button"
             onClick={handleUndo}
@@ -171,10 +240,10 @@ export function LiveDraftPreview() {
 
           <CountdownTimer
             variant="compact"
-            timerEndAt={null}
-            isPaused={true}
-            remainingSeconds={30}
-            phaseLabel={currentStep ? currentStep.label : "Selesai"}
+            timerEndAt={timerEndAt}
+            isPaused={isPaused}
+            remainingSeconds={remainingSeconds}
+            phaseLabel={currentStep ? currentStep.label : "Draft Selesai"}
             team={currentStep?.team ?? null}
           />
 
@@ -188,9 +257,9 @@ export function LiveDraftPreview() {
           </div>
         </div>
 
-        {/* Ban Slots */}
+        {/* Ban Slots (5 per team) */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-medium text-blue-300 mr-1">Ban</span>
             {blueBans.map((hero, idx) => (
               <HeroCard
@@ -203,13 +272,13 @@ export function LiveDraftPreview() {
                 isActive={
                   currentStep?.team === "blue" &&
                   currentStep.action === "ban" &&
-                  currentStep.slot === idx
+                  currentStep.slotIndex === idx
                 }
               />
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {redBans.map((hero, idx) => (
               <HeroCard
                 key={`r-ban-${idx}`}
@@ -221,7 +290,7 @@ export function LiveDraftPreview() {
                 isActive={
                   currentStep?.team === "red" &&
                   currentStep.action === "ban" &&
-                  currentStep.slot === idx
+                  currentStep.slotIndex === idx
                 }
               />
             ))}
@@ -229,7 +298,7 @@ export function LiveDraftPreview() {
           </div>
         </div>
 
-        {/* Pick Slots */}
+        {/* Pick Slots (5 per team) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-2">
             {bluePicks.map((hero, idx) => (
@@ -243,7 +312,7 @@ export function LiveDraftPreview() {
                 isActive={
                   currentStep?.team === "blue" &&
                   currentStep.action === "pick" &&
-                  currentStep.slot === idx
+                  currentStep.slotIndex === idx
                 }
               />
             ))}
@@ -261,7 +330,7 @@ export function LiveDraftPreview() {
                 isActive={
                   currentStep?.team === "red" &&
                   currentStep.action === "pick" &&
-                  currentStep.slot === idx
+                  currentStep.slotIndex === idx
                 }
               />
             ))}

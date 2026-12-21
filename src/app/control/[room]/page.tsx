@@ -81,6 +81,12 @@ function ControlRoomInner({ room }: { room: string }) {
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [copied, setCopied] = useState(false);
 
+  const [swapMode, setSwapMode] = useState(false);
+  const [swapOrigin, setSwapOrigin] = useState<{
+    team: "blue" | "red";
+    slotIndex: number;
+  } | null>(null);
+
   useEffect(() => {
     let active = true;
     void fetchSessionState(room, syncMode).then((saved) => {
@@ -111,6 +117,10 @@ function ControlRoomInner({ room }: { room: string }) {
     () => getHeroesByGame(session.game_type),
     [session.game_type]
   );
+  const heroMap = useMemo(
+    () => new Map(heroes.map((h) => [h.id, h])),
+    [heroes]
+  );
   const roles = useMemo(
     () => getRolesByGame(session.game_type),
     [session.game_type]
@@ -124,6 +134,8 @@ function ControlRoomInner({ room }: { room: string }) {
     session.current_phase < draftOrder.length
       ? draftOrder[session.current_phase]
       : null;
+
+  const banSlots = session.draft_mode === "tournament" ? 5 : 3;
 
   const bannedSet = useMemo(
     () => new Set([...session.bans.blue, ...session.bans.red]),
@@ -151,6 +163,9 @@ function ControlRoomInner({ room }: { room: string }) {
 
   function handleSelectHero(hero: HeroItem) {
     if (!currentStep || bannedSet.has(hero.id) || pickedSet.has(hero.id)) return;
+    setSwapMode(false);
+    setSwapOrigin(null);
+
     const nextBans = {
       blue: [...session.bans.blue],
       red: [...session.bans.red],
@@ -182,8 +197,41 @@ function ControlRoomInner({ room }: { room: string }) {
     });
   }
 
+  function handlePickSlotClick(team: "blue" | "red", slotIndex: number) {
+    if (!swapMode) return;
+    const teamPicks = session.picks[team];
+    if (!teamPicks[slotIndex]) return;
+
+    if (!swapOrigin) {
+      setSwapOrigin({ team, slotIndex });
+      return;
+    }
+
+    if (swapOrigin.team !== team || swapOrigin.slotIndex === slotIndex) {
+      setSwapOrigin(null);
+      return;
+    }
+
+    const updatedTeamPicks = [...teamPicks];
+    const temp = updatedTeamPicks[swapOrigin.slotIndex];
+    updatedTeamPicks[swapOrigin.slotIndex] = updatedTeamPicks[slotIndex];
+    updatedTeamPicks[slotIndex] = temp;
+
+    commit({
+      ...session,
+      picks: {
+        ...session.picks,
+        [team]: updatedTeamPicks,
+      },
+    });
+    setSwapOrigin(null);
+  }
+
   function handleUndo() {
     if (session.current_phase === 0) return;
+    setSwapMode(false);
+    setSwapOrigin(null);
+
     const prevPhase = session.current_phase - 1;
     const prevStep = draftOrder[prevPhase];
     const nextBans = { blue: [...session.bans.blue], red: [...session.bans.red] };
@@ -207,6 +255,8 @@ function ControlRoomInner({ room }: { room: string }) {
   }
 
   function handleResetDraft() {
+    setSwapMode(false);
+    setSwapOrigin(null);
     commit({
       ...session,
       bans: { blue: [], red: [] },
@@ -392,10 +442,24 @@ function ControlRoomInner({ room }: { room: string }) {
               </button>
               <button
                 type="button"
+                onClick={() => {
+                  setSwapMode((prev) => !prev);
+                  setSwapOrigin(null);
+                }}
+                className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  swapMode
+                    ? "border-[var(--tally-amber)] bg-amber-950/40 text-amber-200"
+                    : "border-[var(--border-rack)] bg-[var(--bg-panel)] text-white"
+                }`}
+              >
+                <ArrowLeftRight className="h-3.5 w-3.5" />
+                {swapMode ? "Selesai Swap" : "Swap Hero"}
+              </button>
+              <button
+                type="button"
                 onClick={handleSwitchSides}
                 className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-2.5 py-1 text-xs font-semibold"
               >
-                <ArrowLeftRight className="h-3.5 w-3.5" />
                 Tukar Sisi
               </button>
               <button
@@ -438,6 +502,128 @@ function ControlRoomInner({ room }: { room: string }) {
               >
                 +
               </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Visual Ban & Pick Slots (Supports Swap Hero per FR-06) */}
+        <div className="rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] p-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+              Status Slot Ban &amp; Pick Saat Ini
+            </h2>
+            {swapMode && (
+              <span className="text-xs font-semibold text-[var(--tally-amber)]">
+                Mode Swap aktif: klik 2 slot Pick pada tim yang sama untuk menukar posisi hero
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Blue Slots */}
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-semibold text-blue-300 mr-1">Ban Biru</span>
+                {Array.from({ length: banSlots }).map((_, idx) => {
+                  const heroId = session.bans.blue[idx];
+                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                  return (
+                    <HeroCard
+                      key={`ctrl-b-ban-${idx}`}
+                      variant="overlay-ban"
+                      hero={hero}
+                      team="blue"
+                      slotIndex={idx}
+                      size="sm"
+                      isActive={
+                        currentStep?.team === "blue" &&
+                        currentStep.action === "ban" &&
+                        currentStep.slotIndex === idx
+                      }
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="space-y-1.5">
+                {Array.from({ length: 5 }).map((_, idx) => {
+                  const heroId = session.picks.blue[idx];
+                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                  return (
+                    <HeroCard
+                      key={`ctrl-b-pick-${idx}`}
+                      variant="overlay-pick"
+                      hero={hero}
+                      team="blue"
+                      slotIndex={idx}
+                      size="sm"
+                      interactive={swapMode}
+                      isSwapSelected={
+                        swapOrigin?.team === "blue" && swapOrigin.slotIndex === idx
+                      }
+                      onClick={() => handlePickSlotClick("blue", idx)}
+                      isActive={
+                        currentStep?.team === "blue" &&
+                        currentStep.action === "pick" &&
+                        currentStep.slotIndex === idx
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Red Slots */}
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-end gap-1.5">
+                {Array.from({ length: banSlots }).map((_, idx) => {
+                  const heroId = session.bans.red[idx];
+                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                  return (
+                    <HeroCard
+                      key={`ctrl-r-ban-${idx}`}
+                      variant="overlay-ban"
+                      hero={hero}
+                      team="red"
+                      slotIndex={idx}
+                      size="sm"
+                      isActive={
+                        currentStep?.team === "red" &&
+                        currentStep.action === "ban" &&
+                        currentStep.slotIndex === idx
+                      }
+                    />
+                  );
+                })}
+                <span className="text-xs font-semibold text-rose-300 ml-1">Ban Merah</span>
+              </div>
+
+              <div className="space-y-1.5">
+                {Array.from({ length: 5 }).map((_, idx) => {
+                  const heroId = session.picks.red[idx];
+                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                  return (
+                    <HeroCard
+                      key={`ctrl-r-pick-${idx}`}
+                      variant="overlay-pick"
+                      hero={hero}
+                      team="red"
+                      slotIndex={idx}
+                      size="sm"
+                      interactive={swapMode}
+                      isSwapSelected={
+                        swapOrigin?.team === "red" && swapOrigin.slotIndex === idx
+                      }
+                      onClick={() => handlePickSlotClick("red", idx)}
+                      isActive={
+                        currentStep?.team === "red" &&
+                        currentStep.action === "pick" &&
+                        currentStep.slotIndex === idx
+                      }
+                    />
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
