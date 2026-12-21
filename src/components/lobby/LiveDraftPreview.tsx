@@ -1,17 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { RotateCcw, Undo2, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { RotateCcw, Undo2 } from "lucide-react";
 import mlbbHeroes from "@/data/mlbb.json";
-
-interface Hero {
-  id: string;
-  name: string;
-  role: string;
-  accent: string;
-  abbr: string;
-}
+import { CountdownTimer } from "@/components/draft/CountdownTimer";
+import { HeroCard, type HeroItem } from "@/components/draft/HeroCard";
 
 interface DemoStep {
   team: "blue" | "red";
@@ -33,14 +27,14 @@ const DEMO_STEPS: DemoStep[] = [
   { team: "red", action: "pick", slot: 2, label: "Red Pick 3" },
 ];
 
-const ALL_HEROES = mlbbHeroes as Hero[];
+const ALL_HEROES = mlbbHeroes as HeroItem[];
 const ROLES = ["semua", "jungle", "exp", "mid", "gold", "roam"] as const;
 
 export function LiveDraftPreview() {
-  const [blueBans, setBlueBans] = useState<(Hero | null)[]>([ALL_HEROES[0], null]);
-  const [redBans, setRedBans] = useState<(Hero | null)[]>([ALL_HEROES[4], null]);
-  const [bluePicks, setBluePicks] = useState<(Hero | null)[]>([ALL_HEROES[8], null, null]);
-  const [redPicks, setRedPicks] = useState<(Hero | null)[]>([ALL_HEROES[12], null, null]);
+  const [blueBans, setBlueBans] = useState<(HeroItem | null)[]>([ALL_HEROES[0], null]);
+  const [redBans, setRedBans] = useState<(HeroItem | null)[]>([ALL_HEROES[4], null]);
+  const [bluePicks, setBluePicks] = useState<(HeroItem | null)[]>([ALL_HEROES[8], null, null]);
+  const [redPicks, setRedPicks] = useState<(HeroItem | null)[]>([ALL_HEROES[12], null, null]);
   const [phase, setPhase] = useState<number>(6);
   const [history, setHistory] = useState<
     { phase: number; team: "blue" | "red"; action: "ban" | "pick"; slot: number }[]
@@ -54,15 +48,22 @@ export function LiveDraftPreview() {
 
   const currentStep = phase < DEMO_STEPS.length ? DEMO_STEPS[phase] : null;
 
-  const usedIds = useMemo(
+  const bannedIds = useMemo(
     () =>
       new Set<string>([
         ...blueBans.filter(Boolean).map((h) => h!.id),
         ...redBans.filter(Boolean).map((h) => h!.id),
+      ]),
+    [blueBans, redBans]
+  );
+
+  const pickedIds = useMemo(
+    () =>
+      new Set<string>([
         ...bluePicks.filter(Boolean).map((h) => h!.id),
         ...redPicks.filter(Boolean).map((h) => h!.id),
       ]),
-    [blueBans, redBans, bluePicks, redPicks]
+    [bluePicks, redPicks]
   );
 
   const visibleHeroes = useMemo(() => {
@@ -73,8 +74,8 @@ export function LiveDraftPreview() {
     return filtered.slice(0, 8);
   }, [roleFilter]);
 
-  function handleSelectHero(hero: Hero) {
-    if (!currentStep || usedIds.has(hero.id)) return;
+  function handleSelectHero(hero: HeroItem) {
+    if (!currentStep || bannedIds.has(hero.id) || pickedIds.has(hero.id)) return;
 
     const { team, action, slot } = currentStep;
     if (action === "ban") {
@@ -168,14 +169,14 @@ export function LiveDraftPreview() {
             </span>
           </div>
 
-          <div className="text-center px-2 sm:px-3">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--tally-amber)]">
-              {currentStep ? currentStep.label : "Selesai"}
-            </div>
-            <div className="font-mono-data text-lg sm:text-xl font-bold text-white leading-tight">
-              00:30
-            </div>
-          </div>
+          <CountdownTimer
+            variant="compact"
+            timerEndAt={null}
+            isPaused={true}
+            remainingSeconds={30}
+            phaseLabel={currentStep ? currentStep.label : "Selesai"}
+            team={currentStep?.team ?? null}
+          />
 
           <div className="flex items-center justify-between border-b-2 border-rose-500 pb-2">
             <span className="font-mono-data text-base sm:text-lg font-bold text-rose-300 mr-2">
@@ -191,77 +192,39 @@ export function LiveDraftPreview() {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium text-blue-300 mr-1">Ban</span>
-            {blueBans.map((hero, idx) => {
-              const isActive =
-                currentStep?.team === "blue" &&
-                currentStep.action === "ban" &&
-                currentStep.slot === idx;
-              return (
-                <div
-                  key={`b-ban-${idx}`}
-                  className={`relative flex h-10 w-10 items-center justify-center rounded-lg border transition ${
-                    isActive
-                      ? "border-[var(--blue-bright)] bg-blue-950/45"
-                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
-                  }`}
-                >
-                  {hero ? (
-                    <motion.div
-                      initial={{ scale: 0.85, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="relative flex h-full w-full items-center justify-center"
-                    >
-                      <span className="font-display text-xs font-bold text-slate-400 grayscale">
-                        {hero.abbr}
-                      </span>
-                      <X className="absolute h-5 w-5 text-rose-500 stroke-[2.5]" />
-                    </motion.div>
-                  ) : (
-                    <span className="font-mono-data text-[11px] text-[var(--ink-muted)]">
-                      {idx + 1}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+            {blueBans.map((hero, idx) => (
+              <HeroCard
+                key={`b-ban-${idx}`}
+                variant="overlay-ban"
+                hero={hero}
+                team="blue"
+                slotIndex={idx}
+                size="sm"
+                isActive={
+                  currentStep?.team === "blue" &&
+                  currentStep.action === "ban" &&
+                  currentStep.slot === idx
+                }
+              />
+            ))}
           </div>
 
           <div className="flex items-center gap-2">
-            {redBans.map((hero, idx) => {
-              const isActive =
-                currentStep?.team === "red" &&
-                currentStep.action === "ban" &&
-                currentStep.slot === idx;
-              return (
-                <div
-                  key={`r-ban-${idx}`}
-                  className={`relative flex h-10 w-10 items-center justify-center rounded-lg border transition ${
-                    isActive
-                      ? "border-[var(--red-bright)] bg-rose-950/45"
-                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
-                  }`}
-                >
-                  {hero ? (
-                    <motion.div
-                      initial={{ scale: 0.85, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="relative flex h-full w-full items-center justify-center"
-                    >
-                      <span className="font-display text-xs font-bold text-slate-400 grayscale">
-                        {hero.abbr}
-                      </span>
-                      <X className="absolute h-5 w-5 text-rose-500 stroke-[2.5]" />
-                    </motion.div>
-                  ) : (
-                    <span className="font-mono-data text-[11px] text-[var(--ink-muted)]">
-                      {idx + 1}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+            {redBans.map((hero, idx) => (
+              <HeroCard
+                key={`r-ban-${idx}`}
+                variant="overlay-ban"
+                hero={hero}
+                team="red"
+                slotIndex={idx}
+                size="sm"
+                isActive={
+                  currentStep?.team === "red" &&
+                  currentStep.action === "ban" &&
+                  currentStep.slot === idx
+                }
+              />
+            ))}
             <span className="text-xs font-medium text-rose-300 ml-1">Ban</span>
           </div>
         </div>
@@ -269,99 +232,39 @@ export function LiveDraftPreview() {
         {/* Pick Slots */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-2">
-            {bluePicks.map((hero, idx) => {
-              const isActive =
-                currentStep?.team === "blue" &&
-                currentStep.action === "pick" &&
-                currentStep.slot === idx;
-              return (
-                <div
-                  key={`b-pick-${idx}`}
-                  className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 transition ${
-                    isActive
-                      ? "border-[var(--blue-bright)] bg-blue-950/35"
-                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
-                  }`}
-                >
-                  <AnimatePresence mode="wait">
-                    {hero ? (
-                      <motion.div
-                        key={hero.id}
-                        initial={{ x: -8, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-center gap-2.5"
-                      >
-                        <span className="font-display text-sm font-bold text-[var(--blue-bright)] w-6">
-                          {hero.abbr}
-                        </span>
-                        <span className="text-sm font-semibold text-white">
-                          {hero.name}
-                        </span>
-                      </motion.div>
-                    ) : (
-                      <span className="text-xs text-[var(--ink-muted)]">
-                        {isActive ? "Menunggu pilihan..." : `Pick ${idx + 1}`}
-                      </span>
-                    )}
-                  </AnimatePresence>
-                  {hero && (
-                    <span className="text-xs capitalize text-[var(--ink-secondary)]">
-                      {hero.role}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+            {bluePicks.map((hero, idx) => (
+              <HeroCard
+                key={`b-pick-${idx}`}
+                variant="overlay-pick"
+                hero={hero}
+                team="blue"
+                slotIndex={idx}
+                size="sm"
+                isActive={
+                  currentStep?.team === "blue" &&
+                  currentStep.action === "pick" &&
+                  currentStep.slot === idx
+                }
+              />
+            ))}
           </div>
 
           <div className="space-y-2">
-            {redPicks.map((hero, idx) => {
-              const isActive =
-                currentStep?.team === "red" &&
-                currentStep.action === "pick" &&
-                currentStep.slot === idx;
-              return (
-                <div
-                  key={`r-pick-${idx}`}
-                  className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 transition ${
-                    isActive
-                      ? "border-[var(--red-bright)] bg-rose-950/35"
-                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
-                  }`}
-                >
-                  {hero ? (
-                    <span className="text-xs capitalize text-[var(--ink-secondary)]">
-                      {hero.role}
-                    </span>
-                  ) : (
-                    <span />
-                  )}
-                  <AnimatePresence mode="wait">
-                    {hero ? (
-                      <motion.div
-                        key={hero.id}
-                        initial={{ x: 8, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-center gap-2.5"
-                      >
-                        <span className="text-sm font-semibold text-white">
-                          {hero.name}
-                        </span>
-                        <span className="font-display text-sm font-bold text-[var(--red-bright)] w-6 text-right">
-                          {hero.abbr}
-                        </span>
-                      </motion.div>
-                    ) : (
-                      <span className="text-xs text-[var(--ink-muted)]">
-                        {isActive ? "Menunggu pilihan..." : `Pick ${idx + 1}`}
-                      </span>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
+            {redPicks.map((hero, idx) => (
+              <HeroCard
+                key={`r-pick-${idx}`}
+                variant="overlay-pick"
+                hero={hero}
+                team="red"
+                slotIndex={idx}
+                size="sm"
+                isActive={
+                  currentStep?.team === "red" &&
+                  currentStep.action === "pick" &&
+                  currentStep.slot === idx
+                }
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -414,26 +317,20 @@ export function LiveDraftPreview() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {visibleHeroes.map((hero) => {
-            const isUsed = usedIds.has(hero.id);
+            const status = bannedIds.has(hero.id)
+              ? "banned"
+              : pickedIds.has(hero.id)
+                ? "picked"
+                : "available";
             return (
-              <button
+              <HeroCard
                 key={hero.id}
-                type="button"
-                disabled={isUsed || !currentStep}
-                onClick={() => handleSelectHero(hero)}
-                className={`min-h-[44px] flex items-center justify-between rounded-lg border px-3 py-2 text-left transition ${
-                  isUsed
-                    ? "border-white/5 bg-transparent opacity-35 cursor-not-allowed"
-                    : "border-[var(--border-rack)] bg-[var(--bg-obsidian)] hover:border-[var(--blue-bright)] hover:bg-[var(--bg-panel)]"
-                }`}
-              >
-                <span className="truncate text-xs sm:text-sm font-semibold text-white">
-                  {hero.name}
-                </span>
-                <span className="text-[11px] capitalize text-[var(--ink-muted)] ml-2">
-                  {hero.role}
-                </span>
-              </button>
+                variant="control"
+                hero={hero}
+                status={status}
+                disabled={!currentStep}
+                onSelect={handleSelectHero}
+              />
             );
           })}
         </div>
