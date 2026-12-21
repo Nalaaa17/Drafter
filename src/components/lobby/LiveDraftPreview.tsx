@@ -127,22 +127,19 @@ export function LiveDraftPreview() {
   }
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0d121b] shadow-2xl overflow-hidden">
-      {/* Clear Context Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#121824] px-4 sm:px-6 py-3.5">
-        <div className="text-xs sm:text-sm font-medium text-white">
-          Tampilan Overlay di Siaran OBS{" "}
-          <span className="text-[var(--ink-secondary)] font-normal">
-            (otomatis berubah saat operator memilih hero)
-          </span>
-        </div>
+    <div className="rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] overflow-hidden">
+      {/* Top Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-rack)] px-4 sm:px-5 py-3">
+        <span className="text-xs sm:text-sm font-semibold text-white">
+          Simulasi Overlay OBS (1920×1080)
+        </span>
 
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handleUndo}
             disabled={history.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white disabled:opacity-35 disabled:cursor-not-allowed"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white disabled:opacity-35 disabled:cursor-not-allowed"
           >
             <Undo2 className="h-3.5 w-3.5" />
             Undo
@@ -150,7 +147,7 @@ export function LiveDraftPreview() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
@@ -158,32 +155,33 @@ export function LiveDraftPreview() {
         </div>
       </div>
 
-      {/* Overlay Preview */}
-      <div className="bg-[#090c11] p-4 sm:p-7 border-b border-white/10">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-5 mb-6">
-          <div className="flex items-center justify-between rounded-xl border border-blue-500/25 bg-blue-950/30 px-3 sm:px-5 py-2.5">
-            <span className="font-display text-base sm:text-xl font-bold tracking-wide text-blue-50 truncate">
+      {/* Overlay Screen Area */}
+      <div className="bg-[var(--bg-obsidian)] p-4 sm:p-6 border-b border-[var(--border-rack)]">
+        {/* Match Scoreboard */}
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 mb-5">
+          <div className="flex items-center justify-between border-b-2 border-blue-500 pb-2">
+            <span className="font-display text-base sm:text-lg font-bold tracking-wide text-blue-100 truncate">
               TIM BIRU
             </span>
-            <span className="font-mono-data text-base sm:text-xl font-bold text-blue-300 ml-2">
+            <span className="font-mono-data text-base sm:text-lg font-bold text-blue-300 ml-2">
               1
             </span>
           </div>
 
-          <div className="text-center px-3 sm:px-4">
+          <div className="text-center px-2 sm:px-3">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--tally-amber)]">
               {currentStep ? currentStep.label : "Selesai"}
             </div>
-            <div className="font-mono-data text-xl sm:text-2xl font-bold text-white leading-tight">
+            <div className="font-mono-data text-lg sm:text-xl font-bold text-white leading-tight">
               00:30
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-rose-500/25 bg-rose-950/30 px-3 sm:px-5 py-2.5">
-            <span className="font-mono-data text-base sm:text-xl font-bold text-rose-300 mr-2">
+          <div className="flex items-center justify-between border-b-2 border-rose-500 pb-2">
+            <span className="font-mono-data text-base sm:text-lg font-bold text-rose-300 mr-2">
               0
             </span>
-            <span className="font-display text-base sm:text-xl font-bold tracking-wide text-rose-50 truncate text-right">
+            <span className="font-display text-base sm:text-lg font-bold tracking-wide text-rose-100 truncate text-right">
               TIM MERAH
             </span>
           </div>
@@ -192,7 +190,7 @@ export function LiveDraftPreview() {
         {/* Ban Slots */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-blue-300/80 mr-1">Ban</span>
+            <span className="text-xs font-medium text-blue-300 mr-1">Ban</span>
             {blueBans.map((hero, idx) => {
               const isActive =
                 currentStep?.team === "blue" &&
@@ -201,26 +199,26 @@ export function LiveDraftPreview() {
               return (
                 <div
                   key={`b-ban-${idx}`}
-                  className={`relative flex h-11 w-11 items-center justify-center rounded-lg border transition ${
+                  className={`relative flex h-10 w-10 items-center justify-center rounded-lg border transition ${
                     isActive
-                      ? "border-blue-400 bg-blue-950/50"
-                      : "border-white/10 bg-white/[0.03]"
+                      ? "border-[var(--blue-bright)] bg-blue-950/45"
+                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
                   }`}
                 >
                   {hero ? (
                     <motion.div
                       initial={{ scale: 0.85, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="relative flex h-full w-full items-center justify-center"
                     >
-                      <span className="font-display text-sm font-bold text-slate-400 grayscale">
+                      <span className="font-display text-xs font-bold text-slate-400 grayscale">
                         {hero.abbr}
                       </span>
                       <X className="absolute h-5 w-5 text-rose-500 stroke-[2.5]" />
                     </motion.div>
                   ) : (
-                    <span className="font-mono-data text-[11px] text-white/25">
+                    <span className="font-mono-data text-[11px] text-[var(--ink-muted)]">
                       {idx + 1}
                     </span>
                   )}
@@ -238,38 +236,38 @@ export function LiveDraftPreview() {
               return (
                 <div
                   key={`r-ban-${idx}`}
-                  className={`relative flex h-11 w-11 items-center justify-center rounded-lg border transition ${
+                  className={`relative flex h-10 w-10 items-center justify-center rounded-lg border transition ${
                     isActive
-                      ? "border-rose-400 bg-rose-950/50"
-                      : "border-white/10 bg-white/[0.03]"
+                      ? "border-[var(--red-bright)] bg-rose-950/45"
+                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
                   }`}
                 >
                   {hero ? (
                     <motion.div
                       initial={{ scale: 0.85, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="relative flex h-full w-full items-center justify-center"
                     >
-                      <span className="font-display text-sm font-bold text-slate-400 grayscale">
+                      <span className="font-display text-xs font-bold text-slate-400 grayscale">
                         {hero.abbr}
                       </span>
                       <X className="absolute h-5 w-5 text-rose-500 stroke-[2.5]" />
                     </motion.div>
                   ) : (
-                    <span className="font-mono-data text-[11px] text-white/25">
+                    <span className="font-mono-data text-[11px] text-[var(--ink-muted)]">
                       {idx + 1}
                     </span>
                   )}
                 </div>
               );
             })}
-            <span className="text-xs font-medium text-rose-300/80 ml-1">Ban</span>
+            <span className="text-xs font-medium text-rose-300 ml-1">Ban</span>
           </div>
         </div>
 
         {/* Pick Slots */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-2">
             {bluePicks.map((hero, idx) => {
               const isActive =
@@ -279,25 +277,22 @@ export function LiveDraftPreview() {
               return (
                 <div
                   key={`b-pick-${idx}`}
-                  className={`flex items-center justify-between rounded-xl border px-4 py-2.5 transition ${
+                  className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 transition ${
                     isActive
-                      ? "border-blue-400 bg-blue-950/35"
-                      : "border-white/10 bg-white/[0.02]"
+                      ? "border-[var(--blue-bright)] bg-blue-950/35"
+                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
                   }`}
                 >
                   <AnimatePresence mode="wait">
                     {hero ? (
                       <motion.div
                         key={hero.id}
-                        initial={{ x: -10, opacity: 0 }}
+                        initial={{ x: -8, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-center gap-3"
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        className="flex items-center gap-2.5"
                       >
-                        <span
-                          className="flex h-7 w-7 items-center justify-center rounded-md font-display text-xs font-bold text-slate-950"
-                          style={{ backgroundColor: hero.accent }}
-                        >
+                        <span className="font-display text-sm font-bold text-[var(--blue-bright)] w-6">
                           {hero.abbr}
                         </span>
                         <span className="text-sm font-semibold text-white">
@@ -305,8 +300,8 @@ export function LiveDraftPreview() {
                         </span>
                       </motion.div>
                     ) : (
-                      <span className="text-xs text-white/35">
-                        {isActive ? "Menunggu pilihan..." : `Slot Pick ${idx + 1}`}
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        {isActive ? "Menunggu pilihan..." : `Pick ${idx + 1}`}
                       </span>
                     )}
                   </AnimatePresence>
@@ -329,10 +324,10 @@ export function LiveDraftPreview() {
               return (
                 <div
                   key={`r-pick-${idx}`}
-                  className={`flex items-center justify-between rounded-xl border px-4 py-2.5 transition ${
+                  className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 transition ${
                     isActive
-                      ? "border-rose-400 bg-rose-950/35"
-                      : "border-white/10 bg-white/[0.02]"
+                      ? "border-[var(--red-bright)] bg-rose-950/35"
+                      : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
                   }`}
                 >
                   {hero ? (
@@ -346,24 +341,21 @@ export function LiveDraftPreview() {
                     {hero ? (
                       <motion.div
                         key={hero.id}
-                        initial={{ x: 10, opacity: 0 }}
+                        initial={{ x: 8, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="flex items-center gap-3"
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        className="flex items-center gap-2.5"
                       >
                         <span className="text-sm font-semibold text-white">
                           {hero.name}
                         </span>
-                        <span
-                          className="flex h-7 w-7 items-center justify-center rounded-md font-display text-xs font-bold text-slate-950"
-                          style={{ backgroundColor: hero.accent }}
-                        >
+                        <span className="font-display text-sm font-bold text-[var(--red-bright)] w-6 text-right">
                           {hero.abbr}
                         </span>
                       </motion.div>
                     ) : (
-                      <span className="text-xs text-white/35">
-                        {isActive ? "Menunggu pilihan..." : `Slot Pick ${idx + 1}`}
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        {isActive ? "Menunggu pilihan..." : `Pick ${idx + 1}`}
                       </span>
                     )}
                   </AnimatePresence>
@@ -375,9 +367,9 @@ export function LiveDraftPreview() {
       </div>
 
       {/* Operator Action Strip */}
-      <div className="bg-[#0e141e] p-4 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-[#080b10] p-1">
+      <div className="p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap gap-1">
             {ROLES.map((role) => {
               const active = roleFilter === role;
               return (
@@ -385,16 +377,20 @@ export function LiveDraftPreview() {
                   key={role}
                   type="button"
                   onClick={() => setRoleFilter(role)}
-                  className="relative rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-colors"
+                  className="relative rounded-md px-2.5 py-1.5 text-xs font-semibold capitalize transition-colors"
                 >
                   {active && (
                     <motion.span
-                      layoutId="demo-role-pill"
-                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 rounded-lg bg-[var(--blue-team)]"
+                      layoutId="antislop-role-pill"
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 rounded-md bg-[var(--blue-team)]"
                     />
                   )}
-                  <span className={`relative z-10 ${active ? "text-white" : "text-[var(--ink-secondary)] hover:text-white"}`}>
+                  <span
+                    className={`relative z-10 ${
+                      active ? "text-white" : "text-[var(--ink-secondary)] hover:text-white"
+                    }`}
+                  >
                     {role}
                   </span>
                 </button>
@@ -405,18 +401,18 @@ export function LiveDraftPreview() {
           <span className="text-xs font-medium text-[var(--ink-secondary)]">
             {currentStep ? (
               <>
-                Coba klik hero untuk{" "}
-                <span className="font-semibold text-[var(--blue-bright)]">
+                Giliran:{" "}
+                <span className="font-semibold text-[var(--tally-amber)]">
                   {currentStep.label}
                 </span>
               </>
             ) : (
-              "Simulasi selesai — klik Reset untuk mengulang"
+              "Draft selesai, klik Reset"
             )}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {visibleHeroes.map((hero) => {
             const isUsed = usedIds.has(hero.id);
             return (
@@ -425,26 +421,18 @@ export function LiveDraftPreview() {
                 type="button"
                 disabled={isUsed || !currentStep}
                 onClick={() => handleSelectHero(hero)}
-                className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition ${
+                className={`min-h-[44px] flex items-center justify-between rounded-lg border px-3 py-2 text-left transition ${
                   isUsed
-                    ? "border-white/5 bg-white/[0.01] opacity-35 cursor-not-allowed"
-                    : "border-white/10 bg-white/[0.03] hover:border-blue-400/60 hover:bg-white/[0.07]"
+                    ? "border-white/5 bg-transparent opacity-35 cursor-not-allowed"
+                    : "border-[var(--border-rack)] bg-[var(--bg-obsidian)] hover:border-[var(--blue-bright)] hover:bg-[var(--bg-panel)]"
                 }`}
               >
-                <span
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-display text-xs font-bold text-slate-950"
-                  style={{ backgroundColor: hero.accent }}
-                >
-                  {hero.abbr}
+                <span className="truncate text-xs sm:text-sm font-semibold text-white">
+                  {hero.name}
                 </span>
-                <div className="min-w-0">
-                  <div className="truncate text-xs sm:text-sm font-semibold text-white">
-                    {hero.name}
-                  </div>
-                  <div className="text-[11px] capitalize text-[var(--ink-muted)]">
-                    {hero.role}
-                  </div>
-                </div>
+                <span className="text-[11px] capitalize text-[var(--ink-muted)] ml-2">
+                  {hero.role}
+                </span>
               </button>
             );
           })}

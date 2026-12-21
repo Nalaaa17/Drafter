@@ -51,29 +51,28 @@ export function RoomLauncher() {
   return (
     <form
       onSubmit={handleOpenControl}
-      className="rounded-2xl border border-white/10 bg-[#0d121b] p-5 sm:p-8 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.75)] space-y-6"
+      className="rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] p-5 sm:p-6 space-y-4"
     >
-      {/* Room Code */}
       <div>
         <label
           htmlFor="room-code-input"
-          className="block text-sm font-medium text-[var(--ink-secondary)] mb-2"
+          className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5"
         >
           Kode Room
         </label>
-        <div className="flex gap-2.5">
+        <div className="flex gap-2">
           <input
             id="room-code-input"
             type="text"
             value={roomCode}
             onChange={(e) => setRoomCode(e.target.value)}
             placeholder="mis. mpl-match-01"
-            className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#080b10] px-4 py-2.5 font-mono-data text-sm text-white placeholder:text-[var(--ink-muted)] focus:border-blue-400 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3.5 py-2 font-mono-data text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue-bright)] focus:outline-none"
           />
           <button
             type="button"
             onClick={handleRandomRoom}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[var(--ink-secondary)] transition hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-secondary)] transition hover:border-[var(--border-bright)] hover:text-white"
           >
             <Dices className="h-4 w-4" />
             Acak
@@ -81,12 +80,11 @@ export function RoomLauncher() {
         </div>
       </div>
 
-      {/* Game & Draft Mode */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label
             htmlFor="game-select"
-            className="block text-sm font-medium text-[var(--ink-secondary)] mb-2"
+            className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5"
           >
             Game MOBA
           </label>
@@ -94,7 +92,7 @@ export function RoomLauncher() {
             id="game-select"
             value={gameType}
             onChange={(e) => setGameType(e.target.value as GameType)}
-            className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#080b10] px-4 py-2.5 text-sm text-white focus:border-blue-400 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--blue-bright)] focus:outline-none"
           >
             <option value="mlbb">Mobile Legends (MLBB)</option>
             <option value="hok">Honor of Kings (HoK Preset)</option>
@@ -104,7 +102,7 @@ export function RoomLauncher() {
         <div>
           <label
             htmlFor="mode-select"
-            className="block text-sm font-medium text-[var(--ink-secondary)] mb-2"
+            className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5"
           >
             Mode Draft
           </label>
@@ -112,27 +110,26 @@ export function RoomLauncher() {
             id="mode-select"
             value={draftMode}
             onChange={(e) => setDraftMode(e.target.value as DraftMode)}
-            className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#080b10] px-4 py-2.5 text-sm text-white focus:border-blue-400 focus:outline-none"
+            className="min-h-[44px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-2 text-sm text-[var(--ink-primary)] focus:border-[var(--blue-bright)] focus:outline-none"
           >
-            <option value="tournament">Tournament (10-Ban MPL)</option>
+            <option value="tournament">Tournament (10-Ban)</option>
             <option value="ranked">Ranked (6-Ban)</option>
           </select>
         </div>
       </div>
 
-      {/* Sync Mode */}
       <div>
-        <span className="block text-sm font-medium text-[var(--ink-secondary)] mb-2">
+        <span className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1.5">
           Jalur Sinkronisasi
         </span>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setSyncMode("offline")}
-            className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+            className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-semibold transition ${
               syncMode === "offline"
-                ? "border-blue-400/70 bg-blue-950/40 text-white"
-                : "border-white/10 bg-[#080b10] text-[var(--ink-secondary)] hover:text-white"
+                ? "border-[var(--blue-bright)] bg-blue-950/45 text-white"
+                : "border-[var(--border-rack)] bg-[var(--bg-obsidian)] text-[var(--ink-secondary)] hover:text-white"
             }`}
           >
             Mode 1 PC (Offline)
@@ -140,10 +137,10 @@ export function RoomLauncher() {
           <button
             type="button"
             onClick={() => setSyncMode("realtime")}
-            className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+            className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-semibold transition ${
               syncMode === "realtime"
-                ? "border-blue-400/70 bg-blue-950/40 text-white"
-                : "border-white/10 bg-[#080b10] text-[var(--ink-secondary)] hover:text-white"
+                ? "border-[var(--blue-bright)] bg-blue-950/45 text-white"
+                : "border-[var(--border-rack)] bg-[var(--bg-obsidian)] text-[var(--ink-secondary)] hover:text-white"
             }`}
           >
             Multi-Perangkat (Realtime)
@@ -151,11 +148,10 @@ export function RoomLauncher() {
         </div>
       </div>
 
-      {/* Primary Actions */}
-      <div className="pt-1 flex flex-col sm:flex-row gap-3">
+      <div className="pt-1 flex flex-col sm:flex-row gap-2.5">
         <button
           type="submit"
-          className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--blue-team)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 active:scale-[0.99]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--blue-team)] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
         >
           Buka Panel Operator
           <ArrowRight className="h-4 w-4" />
@@ -164,7 +160,7 @@ export function RoomLauncher() {
         <button
           type="button"
           onClick={handleCopyOverlay}
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition hover:bg-white/[0.08]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--border-bright)] bg-[var(--bg-panel)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#202b3b]"
         >
           {copied ? (
             <>
@@ -174,22 +170,19 @@ export function RoomLauncher() {
           ) : (
             <>
               <Copy className="h-4 w-4" />
-              Salin URL Overlay OBS
+              Salin URL OBS
             </>
           )}
         </button>
       </div>
 
-      {/* Overlay URL Preview */}
-      <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#080b10] px-4 py-3 text-xs">
-        <span className="min-w-0 truncate font-mono-data text-[var(--ink-secondary)]">
-          {overlayPath}
-        </span>
+      <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--border-rack)] text-xs text-[var(--ink-secondary)]">
+        <span className="min-w-0 truncate font-mono-data">{overlayPath}</span>
         <a
           href={overlayPath}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 font-medium text-[var(--blue-bright)] hover:underline"
+          className="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--blue-bright)] hover:underline"
         >
           Pratinjau
           <ExternalLink className="h-3.5 w-3.5" />

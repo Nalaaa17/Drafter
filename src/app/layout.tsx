@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Drafter — MOBA Draft Pick Overlay & Control System",
+  title: "Drafter: MOBA Draft Pick Overlay & Control System",
   description:
     "Aplikasi web real-time untuk menampilkan grafis ban & pick turnamen MOBA langsung ke siaran live streaming OBS Studio Browser Source.",
   icons: {
