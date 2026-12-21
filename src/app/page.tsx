@@ -21,18 +21,18 @@ export default function HomePage() {
             </span>
           </a>
 
-          <nav className="hidden sm:flex items-center gap-7 text-sm font-medium text-[var(--ink-secondary)]">
-            <a href="#workspace" className="transition hover:text-white">
+          <nav className="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-[var(--ink-secondary)]">
+            <a href="#workspace" className="py-2 transition hover:text-white">
               Buat Room
             </a>
-            <a href="#panduan" className="transition hover:text-white">
+            <a href="#panduan" className="py-2 transition hover:text-white">
               Cara Kerja &amp; OBS
             </a>
           </nav>
 
           <a
             href="#room-code-input"
-            className="inline-flex min-h-[40px] items-center rounded-lg bg-[var(--blue-team)] px-4 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-blue-500"
+            className="hidden sm:inline-flex min-h-[40px] items-center rounded-lg bg-[var(--blue-team)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
           >
             Masuk Room
           </a>

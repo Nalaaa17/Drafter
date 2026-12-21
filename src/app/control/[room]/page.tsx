@@ -507,126 +507,174 @@ function ControlRoomInner({ room }: { room: string }) {
         </div>
 
         {/* Visual Ban & Pick Slots (Supports Swap Hero per FR-06) */}
-        <div className="rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] p-4 space-y-4">
+        <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
-              Status Slot Ban &amp; Pick Saat Ini
+              Status Slot Ban &amp; Pick
             </h2>
             {swapMode && (
               <span className="text-xs font-semibold text-[var(--tally-amber)]">
-                Mode Swap aktif: klik 2 slot Pick pada tim yang sama untuk menukar posisi hero
+                Mode Swap aktif: pilih 2 slot Pick di tim yang sama untuk menukar posisi hero
               </span>
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Blue Slots */}
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-semibold text-blue-300 mr-1">Ban Biru</span>
-                {Array.from({ length: banSlots }).map((_, idx) => {
-                  const heroId = session.bans.blue[idx];
-                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
-                  return (
-                    <HeroCard
-                      key={`ctrl-b-ban-${idx}`}
-                      variant="overlay-ban"
-                      hero={hero}
-                      team="blue"
-                      slotIndex={idx}
-                      size="sm"
-                      isActive={
-                        currentStep?.team === "blue" &&
-                        currentStep.action === "ban" &&
-                        currentStep.slotIndex === idx
-                      }
-                    />
-                  );
-                })}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Blue Team Column */}
+            <div className="rounded-xl border border-blue-500/30 bg-[var(--bg-rack)] p-4 space-y-4">
+              <div className="flex items-center justify-between border-b-2 border-blue-500 pb-2">
+                <span className="font-display text-lg font-bold uppercase tracking-wide text-blue-100 truncate">
+                  {session.blue_team_name}
+                </span>
+                <span className="font-mono-data text-xs font-semibold text-blue-300">
+                  SKOR {session.blue_score}
+                </span>
               </div>
 
               <div className="space-y-1.5">
-                {Array.from({ length: 5 }).map((_, idx) => {
-                  const heroId = session.picks.blue[idx];
-                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
-                  return (
-                    <HeroCard
-                      key={`ctrl-b-pick-${idx}`}
-                      variant="overlay-pick"
-                      hero={hero}
-                      team="blue"
-                      slotIndex={idx}
-                      size="sm"
-                      interactive={swapMode}
-                      isSwapSelected={
-                        swapOrigin?.team === "blue" && swapOrigin.slotIndex === idx
-                      }
-                      onClick={() => handlePickSlotClick("blue", idx)}
-                      isActive={
-                        currentStep?.team === "blue" &&
-                        currentStep.action === "pick" &&
-                        currentStep.slotIndex === idx
-                      }
-                    />
-                  );
-                })}
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-blue-300/80">
+                  Ban ({session.bans.blue.length}/{banSlots})
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {Array.from({ length: banSlots }).map((_, idx) => {
+                    const heroId = session.bans.blue[idx];
+                    const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                    return (
+                      <HeroCard
+                        key={`ctrl-b-ban-${idx}`}
+                        variant="overlay-ban"
+                        hero={hero}
+                        team="blue"
+                        slotIndex={idx}
+                        size="sm"
+                        isActive={
+                          currentStep?.team === "blue" &&
+                          currentStep.action === "ban" &&
+                          currentStep.slotIndex === idx
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-blue-300/80">
+                  Pick ({session.picks.blue.length}/5)
+                </div>
+                <div className="space-y-2">
+                  {Array.from({ length: 5 }).map((_, idx) => {
+                    const heroId = session.picks.blue[idx];
+                    const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                    return (
+                      <div key={`ctrl-b-pick-${idx}`} className="flex items-center gap-2.5">
+                        <span className="font-mono-data text-xs font-semibold text-[var(--ink-muted)] w-6 shrink-0">
+                          P{idx + 1}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <HeroCard
+                            variant="overlay-pick"
+                            hero={hero}
+                            team="blue"
+                            slotIndex={idx}
+                            size="sm"
+                            interactive={swapMode}
+                            isSwapSelected={
+                              swapOrigin?.team === "blue" && swapOrigin.slotIndex === idx
+                            }
+                            onClick={() => handlePickSlotClick("blue", idx)}
+                            isActive={
+                              currentStep?.team === "blue" &&
+                              currentStep.action === "pick" &&
+                              currentStep.slotIndex === idx
+                            }
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            {/* Red Slots */}
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-end gap-1.5">
-                {Array.from({ length: banSlots }).map((_, idx) => {
-                  const heroId = session.bans.red[idx];
-                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
-                  return (
-                    <HeroCard
-                      key={`ctrl-r-ban-${idx}`}
-                      variant="overlay-ban"
-                      hero={hero}
-                      team="red"
-                      slotIndex={idx}
-                      size="sm"
-                      isActive={
-                        currentStep?.team === "red" &&
-                        currentStep.action === "ban" &&
-                        currentStep.slotIndex === idx
-                      }
-                    />
-                  );
-                })}
-                <span className="text-xs font-semibold text-rose-300 ml-1">Ban Merah</span>
+            {/* Red Team Column */}
+            <div className="rounded-xl border border-rose-500/30 bg-[var(--bg-rack)] p-4 space-y-4">
+              <div className="flex items-center justify-between border-b-2 border-rose-500 pb-2">
+                <span className="font-mono-data text-xs font-semibold text-rose-300">
+                  SKOR {session.red_score}
+                </span>
+                <span className="font-display text-lg font-bold uppercase tracking-wide text-rose-100 truncate text-right">
+                  {session.red_team_name}
+                </span>
               </div>
 
               <div className="space-y-1.5">
-                {Array.from({ length: 5 }).map((_, idx) => {
-                  const heroId = session.picks.red[idx];
-                  const hero = heroId ? heroMap.get(heroId) ?? null : null;
-                  return (
-                    <HeroCard
-                      key={`ctrl-r-pick-${idx}`}
-                      variant="overlay-pick"
-                      hero={hero}
-                      team="red"
-                      slotIndex={idx}
-                      size="sm"
-                      interactive={swapMode}
-                      isSwapSelected={
-                        swapOrigin?.team === "red" && swapOrigin.slotIndex === idx
-                      }
-                      onClick={() => handlePickSlotClick("red", idx)}
-                      isActive={
-                        currentStep?.team === "red" &&
-                        currentStep.action === "pick" &&
-                        currentStep.slotIndex === idx
-                      }
-                    />
-                  );
-                })}
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-300/80 text-right">
+                  Ban ({session.bans.red.length}/{banSlots})
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  {Array.from({ length: banSlots }).map((_, idx) => {
+                    const heroId = session.bans.red[idx];
+                    const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                    return (
+                      <HeroCard
+                        key={`ctrl-r-ban-${idx}`}
+                        variant="overlay-ban"
+                        hero={hero}
+                        team="red"
+                        slotIndex={idx}
+                        size="sm"
+                        isActive={
+                          currentStep?.team === "red" &&
+                          currentStep.action === "ban" &&
+                          currentStep.slotIndex === idx
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-300/80 text-right">
+                  Pick ({session.picks.red.length}/5)
+                </div>
+                <div className="space-y-2">
+                  {Array.from({ length: 5 }).map((_, idx) => {
+                    const heroId = session.picks.red[idx];
+                    const hero = heroId ? heroMap.get(heroId) ?? null : null;
+                    return (
+                      <div key={`ctrl-r-pick-${idx}`} className="flex items-center gap-2.5">
+                        <div className="flex-1 min-w-0">
+                          <HeroCard
+                            variant="overlay-pick"
+                            hero={hero}
+                            team="red"
+                            slotIndex={idx}
+                            size="sm"
+                            interactive={swapMode}
+                            isSwapSelected={
+                              swapOrigin?.team === "red" && swapOrigin.slotIndex === idx
+                            }
+                            onClick={() => handlePickSlotClick("red", idx)}
+                            isActive={
+                              currentStep?.team === "red" &&
+                              currentStep.action === "pick" &&
+                              currentStep.slotIndex === idx
+                            }
+                          />
+                        </div>
+                        <span className="font-mono-data text-xs font-semibold text-[var(--ink-muted)] w-6 shrink-0 text-right">
+                          P{idx + 1}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Hero Search & Grid */}
         <div className="rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] p-4 space-y-4">
