@@ -188,79 +188,96 @@ export function LiveDraftPreview() {
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] overflow-hidden">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-rack)] px-4 sm:px-5 py-3">
-        <span className="text-xs sm:text-sm font-semibold text-white">
-          Simulasi Overlay OBS (5v5 Tournament)
-        </span>
+    <div className="deck-panel rounded-lg overflow-hidden">
+      {/* Studio Monitor Top Bezel */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-rack)] bg-[#141923] px-4 py-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span
+            className={`h-2 w-2 shrink-0 rounded-full ${
+              isPaused ? "bg-[var(--tally-amber)]" : "bg-[var(--signal-green)]"
+            }`}
+          />
+          <span className="font-mono-data text-[11px] font-semibold uppercase tracking-wider text-white truncate">
+            LIVE PREVIEW • 1920×1080 • TRANSPARENT CANVAS
+          </span>
+        </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleTogglePause}
             disabled={!currentStep}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white disabled:opacity-35"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-bright)] hover:text-white disabled:opacity-35"
           >
-            {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
             {isPaused ? "Lanjut" : "Jeda"}
           </button>
           <button
             type="button"
             onClick={handleUndo}
             disabled={history.length === 0}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white disabled:opacity-35 disabled:cursor-not-allowed"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-bright)] hover:text-white disabled:opacity-35 disabled:cursor-not-allowed"
           >
-            <Undo2 className="h-3.5 w-3.5" />
+            <Undo2 className="h-3 w-3" />
             Undo
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:text-white"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-md border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] transition hover:border-[var(--border-bright)] hover:text-white"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-3 w-3" />
             Reset
           </button>
         </div>
       </div>
 
-      {/* Overlay Screen Area */}
-      <div className="bg-[var(--bg-obsidian)] p-4 sm:p-6 border-b border-[var(--border-rack)]">
-        {/* Match Scoreboard */}
+      {/* Broadcast Screen Canvas */}
+      <div className="bg-[#07090e] p-4 sm:p-6 border-b border-[var(--border-rack)]">
+        {/* Match Scoreboard HUD */}
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 mb-5">
-          <div className="flex items-center justify-between border-b-2 border-blue-500 pb-2">
-            <span className="font-display text-base sm:text-lg font-bold tracking-wide text-blue-100 truncate">
-              TIM BIRU
-            </span>
-            <span className="font-mono-data text-base sm:text-lg font-bold text-blue-300 ml-2">
+          <div className="flex items-center justify-between rounded-md border border-blue-500/35 bg-blue-950/25 px-3 sm:px-4 py-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-4 w-1 rounded-sm bg-[var(--blue-bright)] shrink-0" />
+              <span className="font-display text-base sm:text-xl font-extrabold tracking-wide text-white truncate">
+                BLUE SIDE
+              </span>
+            </div>
+            <span className="font-mono-data text-lg sm:text-xl font-bold text-[var(--blue-bright)] ml-2">
               1
             </span>
           </div>
 
-          <CountdownTimer
-            variant="compact"
-            timerEndAt={timerEndAt}
-            isPaused={isPaused}
-            remainingSeconds={remainingSeconds}
-            phaseLabel={currentStep ? currentStep.label : "Draft Selesai"}
-            team={currentStep?.team ?? null}
-          />
+          <div className="rounded-md border border-[var(--border-bright)] bg-[var(--bg-rack)] px-3 sm:px-4 py-1.5">
+            <CountdownTimer
+              variant="compact"
+              timerEndAt={timerEndAt}
+              isPaused={isPaused}
+              remainingSeconds={remainingSeconds}
+              phaseLabel={currentStep ? currentStep.label : "SELESAI"}
+              team={currentStep?.team ?? null}
+            />
+          </div>
 
-          <div className="flex items-center justify-between border-b-2 border-rose-500 pb-2">
-            <span className="font-mono-data text-base sm:text-lg font-bold text-rose-300 mr-2">
+          <div className="flex items-center justify-between rounded-md border border-rose-500/35 bg-rose-950/25 px-3 sm:px-4 py-2">
+            <span className="font-mono-data text-lg sm:text-xl font-bold text-[var(--red-bright)] mr-2">
               0
             </span>
-            <span className="font-display text-base sm:text-lg font-bold tracking-wide text-rose-100 truncate text-right">
-              TIM MERAH
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-display text-base sm:text-xl font-extrabold tracking-wide text-white truncate text-right">
+                RED SIDE
+              </span>
+              <span className="h-4 w-1 rounded-sm bg-[var(--red-bright)] shrink-0" />
+            </div>
           </div>
         </div>
 
-        {/* Ban Slots (5 per team) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        {/* Ban Slots Row (5 per team) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-white/[0.06]">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-medium text-blue-300 mr-1">Ban</span>
+            <span className="font-mono-data text-[10px] font-semibold uppercase tracking-wider text-[var(--blue-bright)] mr-1">
+              BAN
+            </span>
             {blueBans.map((hero, idx) => (
               <HeroCard
                 key={`b-ban-${idx}`}
@@ -294,13 +311,15 @@ export function LiveDraftPreview() {
                 }
               />
             ))}
-            <span className="text-xs font-medium text-rose-300 ml-1">Ban</span>
+            <span className="font-mono-data text-[10px] font-semibold uppercase tracking-wider text-[var(--red-bright)] ml-1">
+              BAN
+            </span>
           </div>
         </div>
 
         {/* Pick Slots (5 per team) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {bluePicks.map((hero, idx) => (
               <HeroCard
                 key={`b-pick-${idx}`}
@@ -318,7 +337,7 @@ export function LiveDraftPreview() {
             ))}
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {redPicks.map((hero, idx) => (
               <HeroCard
                 key={`r-pick-${idx}`}
@@ -338,10 +357,10 @@ export function LiveDraftPreview() {
         </div>
       </div>
 
-      {/* Operator Action Strip */}
-      <div className="p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap gap-1">
+      {/* Mini Operator Deck */}
+      <div className="bg-[var(--bg-rack)] p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1 rounded-md border border-[var(--border-rack)] bg-[var(--bg-obsidian)] p-1">
             {ROLES.map((role) => {
               const active = roleFilter === role;
               return (
@@ -349,13 +368,13 @@ export function LiveDraftPreview() {
                   key={role}
                   type="button"
                   onClick={() => setRoleFilter(role)}
-                  className="relative rounded-md px-2.5 py-1.5 text-xs font-semibold capitalize transition-colors"
+                  className="relative rounded px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors"
                 >
                   {active && (
                     <motion.span
-                      layoutId="antislop-role-pill"
+                      layoutId="studio-role-pill"
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 rounded-md bg-[var(--blue-team)]"
+                      className="absolute inset-0 rounded bg-[var(--blue-team)]"
                     />
                   )}
                   <span
@@ -370,16 +389,16 @@ export function LiveDraftPreview() {
             })}
           </div>
 
-          <span className="text-xs font-medium text-[var(--ink-secondary)]">
+          <span className="font-mono-data text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
             {currentStep ? (
               <>
-                Giliran:{" "}
+                GILIRAN:{" "}
                 <span className="font-semibold text-[var(--tally-amber)]">
                   {currentStep.label}
                 </span>
               </>
             ) : (
-              "Draft selesai, klik Reset"
+              "DRAFT SELESAI • KLIK RESET"
             )}
           </span>
         </div>
