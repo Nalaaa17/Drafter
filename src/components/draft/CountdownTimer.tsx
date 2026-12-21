@@ -24,7 +24,7 @@ export function CountdownTimer({
   onTogglePause,
   onReset,
 }: CountdownTimerProps) {
-  const [nowTick, setNowTick] = useState<number>(() => Date.now());
+  const [nowTick, setNowTick] = useState<number>(0);
 
   useEffect(() => {
     if (isPaused || !timerEndAt) return;
@@ -34,7 +34,7 @@ export function CountdownTimer({
   }, [isPaused, timerEndAt]);
 
   const displaySeconds = useMemo(() => {
-    if (isPaused || !timerEndAt) {
+    if (isPaused || !timerEndAt || nowTick === 0) {
       return Math.max(0, remainingSeconds);
     }
     const diff = Math.ceil((new Date(timerEndAt).getTime() - nowTick) / 1000);
