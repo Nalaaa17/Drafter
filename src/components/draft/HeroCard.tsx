@@ -31,6 +31,7 @@ interface HeroCardOverlayPickProps {
   slotIndex: number;
   isActive?: boolean;
   size?: "sm" | "lg";
+  transparentFrame?: boolean;
   interactive?: boolean;
   isSwapSelected?: boolean;
   onClick?: () => void;
@@ -43,6 +44,7 @@ interface HeroCardOverlayBanProps {
   slotIndex: number;
   isActive?: boolean;
   size?: "sm" | "lg";
+  transparentFrame?: boolean;
 }
 
 export type HeroCardProps =
@@ -73,7 +75,7 @@ function HeroAvatar({
         src={hero.image}
         alt={hero.name}
         onError={() => setImgFailed(true)}
-        className={`${sizeClass} shrink-0 rounded-md object-cover ${
+        className={`${sizeClass} shrink-0 rounded-md object-cover object-top ${
           grayscale ? "grayscale brightness-75" : ""
         }`}
       />
@@ -82,13 +84,43 @@ function HeroAvatar({
 
   return (
     <span
-      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-md font-display ${textClass} font-bold ${
-        grayscale ? "bg-slate-800 text-slate-400 grayscale" : "text-slate-950"
+      className={`flex ${sizeClass} shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#161B26] font-jakarta ${textClass} font-bold ${
+        grayscale ? "text-slate-500" : "text-slate-200"
       }`}
-      style={grayscale ? undefined : { backgroundColor: hero.accent }}
     >
       {hero.abbr}
     </span>
+  );
+}
+
+function OverlayPickPortrait({ hero }: { hero: HeroItem }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [hero.id, hero.image]);
+
+  if (hero.image && !imgFailed) {
+    return (
+      <>
+        <img
+          src={hero.image}
+          alt={hero.name}
+          onError={() => setImgFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090B10] via-[#090B10]/70 to-transparent"
+        />
+      </>
+    );
+  }
+
+  return (
+    <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-[#161B26] font-jakarta text-sm font-bold text-slate-200">
+      {hero.abbr}
+    </div>
   );
 }
 
@@ -118,28 +150,47 @@ function RoleBadge({ hero }: { hero: HeroItem }) {
 
 export function HeroCard(props: HeroCardProps) {
   if (props.variant === "overlay-ban") {
-    const { hero, team, slotIndex, isActive = false, size = "lg" } = props;
+    const {
+      hero,
+      team,
+      slotIndex,
+      isActive = false,
+      size = "lg",
+      transparentFrame = false,
+    } = props;
     const dimClass = size === "lg" ? "h-14 w-14" : "h-10 w-10";
-    const avatarSize = size === "lg" ? "h-12 w-12" : "h-8 w-8";
-    const iconClass = size === "lg" ? "h-8 w-8" : "h-5 w-5";
-    const abbrClass = size === "lg" ? "text-base" : "text-xs";
+    const avatarSize = size === "lg" ? "h-full w-full" : "h-8 w-8";
+    const iconClass = size === "lg" ? "h-3.5 w-3.5" : "h-3 w-3";
+    const abbrClass = size === "lg" ? "text-sm" : "text-xs";
 
     const activeBorder =
-      team === "blue"
-        ? "border-[var(--blue-bright)] bg-blue-950/45"
-        : "border-[var(--red-bright)] bg-rose-950/45";
+      size === "lg"
+        ? team === "blue"
+          ? transparentFrame
+            ? "border-[#3B82F6] bg-transparent"
+            : "border-[#3B82F6] bg-[#10131A]/95"
+          : transparentFrame
+            ? "border-[#E11D48] bg-transparent"
+            : "border-[#E11D48] bg-[#10131A]/95"
+        : team === "blue"
+          ? "border-[var(--blue-bright)] bg-blue-950/45"
+          : "border-[var(--red-bright)] bg-rose-950/45";
 
     return (
       <div
         className={`relative flex ${dimClass} items-center justify-center rounded-lg border transition overflow-hidden ${
           isActive
             ? activeBorder
-            : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
+            : size === "lg"
+              ? transparentFrame
+                ? "border-transparent bg-transparent"
+                : "border-white/10 bg-[#10131A]/95"
+              : "border-[var(--border-rack)] bg-[var(--bg-rack)]"
         }`}
       >
         {hero ? (
           <motion.div
-            initial={{ scale: 0.85, opacity: 0 }}
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex h-full w-full items-center justify-center"
@@ -150,7 +201,9 @@ export function HeroCard(props: HeroCardProps) {
               textClass={abbrClass}
               grayscale={true}
             />
-            <X className={`absolute ${iconClass} text-[var(--red-team)] stroke-[2.5]`} />
+            <span className="absolute right-1 bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#090B10]/85 border border-white/15">
+              <X className={`${iconClass} text-[#E11D48] stroke-[2.5]`} aria-hidden="true" />
+            </span>
           </motion.div>
         ) : (
           <span className="font-mono-data text-[11px] text-[var(--ink-muted)]">
@@ -168,6 +221,7 @@ export function HeroCard(props: HeroCardProps) {
       slotIndex,
       isActive = false,
       size = "lg",
+      transparentFrame = false,
       interactive = false,
       isSwapSelected = false,
       onClick,
@@ -185,31 +239,44 @@ export function HeroCard(props: HeroCardProps) {
         : "border-[var(--border-rack)] bg-[var(--bg-rack)]";
 
     if (size === "lg") {
+      const overlayPickBorder =
+        team === "blue"
+          ? "border-[#3B82F6]"
+          : "border-[#E11D48]";
+
       return (
         <div
-          className={`flex h-28 flex-col items-center justify-center rounded-lg border p-2 transition ${
+          className={`relative flex h-28 flex-col items-center overflow-hidden rounded-lg border transition ${
+            transparentFrame ? "bg-transparent" : "bg-[#10131A]/95"
+          } ${
+            hero || isActive ? "justify-end" : "justify-end pb-3"
+          } ${
             isActive
-              ? activeBorder
-              : "border-[var(--border-rack)] bg-[#0a0d12]/90"
+              ? overlayPickBorder
+              : transparentFrame
+                ? "border-transparent"
+                : "border-white/10"
           }`}
         >
           {hero ? (
             <motion.div
-              initial={{ y: 10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
+              key={hero.id}
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col items-center text-center"
+              className="relative flex h-full w-full flex-col items-center justify-end p-2"
             >
-              <div className="mb-1.5">
-                <HeroAvatar hero={hero} sizeClass="h-10 w-10" textClass="text-base" />
+              <OverlayPickPortrait hero={hero} />
+
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <span className="text-sm font-bold leading-tight text-white drop-shadow-sm">
+                  {hero.name}
+                </span>
+                <RoleBadge hero={hero} />
               </div>
-              <span className="text-sm font-bold text-white leading-tight">
-                {hero.name}
-              </span>
-              <RoleBadge hero={hero} />
             </motion.div>
           ) : (
-            <span className="font-mono-data text-xs text-[var(--ink-muted)]">
+            <span className="font-mono-data text-[11px] tracking-wider text-slate-400">
               {isActive ? "MEMILIH..." : `PICK ${slotIndex + 1}`}
             </span>
           )}
@@ -308,9 +375,9 @@ export function HeroCard(props: HeroCardProps) {
       <div className="flex items-center gap-2.5 min-w-0">
         <HeroAvatar
           hero={hero}
-          sizeClass="h-7 w-7"
+          sizeClass="h-9 w-9"
           textClass="text-xs"
-          grayscale={status === "banned"}
+          grayscale={isUsed}
         />
         <div className="min-w-0">
           <div className="truncate text-xs sm:text-sm font-semibold text-white">

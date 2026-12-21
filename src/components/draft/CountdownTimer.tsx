@@ -10,6 +10,7 @@ interface CountdownTimerProps {
   phaseLabel: string;
   team?: "blue" | "red" | null;
   variant?: "overlay" | "control" | "compact";
+  transparentFrame?: boolean;
   onTogglePause?: () => void;
   onReset?: () => void;
 }
@@ -21,6 +22,7 @@ export function CountdownTimer({
   phaseLabel,
   team = null,
   variant = "overlay",
+  transparentFrame = false,
   onTogglePause,
   onReset,
 }: CountdownTimerProps) {
@@ -116,23 +118,29 @@ export function CountdownTimer({
   }
 
   // Overlay variant (1920x1080 OBS)
+  const overlayPhaseColor =
+    team === "blue"
+      ? "text-[#3B82F6]"
+      : team === "red"
+        ? "text-[#E11D48]"
+        : "text-slate-300";
+
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-[var(--border-bright)] bg-[#0a0d12]/95 py-2.5 px-4">
-      <div className="flex items-center gap-1.5 mb-0.5">
-        <img
-          src="/logo.jpg"
-          alt="Drafter"
-          width={16}
-          height={16}
-          className="h-4 w-4 rounded-sm object-cover"
-        />
-        <span className={`font-mono-data text-xs font-bold tracking-widest uppercase ${phaseColor}`}>
-          {phaseLabel}
-        </span>
-      </div>
+    <div
+      className={`flex flex-col items-center justify-center rounded-lg px-4 py-2.5 ${
+        transparentFrame
+          ? "bg-transparent border border-transparent [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
+          : "border border-white/10 bg-[#11141B]/95"
+      }`}
+    >
       <span
-        className={`font-mono-data text-4xl font-bold leading-none ${
-          isWarning ? "text-[var(--red-bright)]" : "text-white"
+        className={`mb-1 font-mono-data text-[11px] font-semibold tracking-widest uppercase ${overlayPhaseColor}`}
+      >
+        {phaseLabel}
+      </span>
+      <span
+        className={`font-mono-data text-4xl font-bold leading-none tabular-nums ${
+          isWarning ? "text-[#E11D48]" : "text-white"
         }`}
       >
         {formatted}

@@ -6,14 +6,14 @@ import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowLeftRight,
-  Check,
-  Copy,
   RotateCcw,
   Search,
   Undo2,
 } from "lucide-react";
 import { CountdownTimer } from "@/components/draft/CountdownTimer";
 import { HeroCard, type HeroItem } from "@/components/draft/HeroCard";
+import { OverlaySelectorCards } from "@/components/control/OverlaySelectorCards";
+import { TournamentSettingsPanel } from "@/components/control/TournamentSettingsPanel";
 import { getDraftOrder, type DraftMode, type GameType } from "@/lib/draftOrder";
 import { getHeroesByGame, getRolesByGame } from "@/lib/heroes";
 import {
@@ -77,9 +77,9 @@ function ControlRoomInner({ room }: { room: string }) {
   const [status, setStatus] = useState<ConnectionStatus>(
     syncMode === "realtime" ? "reconnecting" : "offline"
   );
+  const [activeTab, setActiveTab] = useState<"draft" | "branding">("draft");
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
-  const [copied, setCopied] = useState(false);
 
   const [swapMode, setSwapMode] = useState(false);
   const [swapOrigin, setSwapOrigin] = useState<{
@@ -92,7 +92,31 @@ function ControlRoomInner({ room }: { room: string }) {
     void fetchSessionState(room, syncMode).then((saved) => {
       if (!active) return;
       if (saved) {
-        setSession(saved);
+        const gameChanged = saved.game_type !== game;
+        const modeChanged = saved.draft_mode !== mode;
+        if (gameChanged || modeChanged) {
+          const updated: DraftSessionState = {
+            ...saved,
+            game_type: game,
+            draft_mode: mode,
+            ...(gameChanged
+              ? {
+                  bans: { blue: [], red: [] },
+                  picks: { blue: [], red: [] },
+                  current_phase: 0,
+                  timer_end_at: null,
+                  is_paused: true,
+                  remaining_seconds: 30,
+                }
+              : {}),
+            updated_at: new Date().toISOString(),
+          };
+          setSession(updated);
+          if (gameChanged) setRoleFilter("all");
+          void publishSession(updated, syncMode);
+        } else {
+          setSession(saved);
+        }
       } else {
         const initial = createInitialSession(room, game, mode);
         setSession(initial);
@@ -273,6 +297,8 @@ function ControlRoomInner({ room }: { room: string }) {
       ...session,
       blue_team_name: session.red_team_name,
       red_team_name: session.blue_team_name,
+      blueTeamLogo: session.redTeamLogo,
+      redTeamLogo: session.blueTeamLogo,
       blue_score: session.red_score,
       red_score: session.blue_score,
     });
@@ -317,29 +343,21 @@ function ControlRoomInner({ room }: { room: string }) {
   }
 
   const overlayQuery = `game=${session.game_type}&mode=${session.draft_mode}&sync=${syncMode}`;
-
-  async function handleCopyOverlay() {
-    const url = `${window.location.origin}/overlay/${room}?${overlayQuery}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  }
+  const draftOverlayUrl = `/overlay/${room}?${overlayQuery}`;
+  const nocamOverlayUrl = `/overlay/${room}/nocam?${overlayQuery}`;
+  const ingameOverlayUrl = `/overlay/${room}/ingame?${overlayQuery}`;
 
   return (
     <div className="min-h-screen bg-[var(--bg-obsidian)] text-[var(--ink-primary)] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-5">
         {/* Top Bar */}
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-rack)] bg-[var(--bg-rack)] px-4 py-3">
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#0E131D] px-4 py-3">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-white"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/10 bg-[#090B10] px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-white/25 hover:text-white"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Lobby
             </Link>
             <img
@@ -347,164 +365,213 @@ function ControlRoomInner({ room }: { room: string }) {
               alt="Logo Drafter"
               width={32}
               height={32}
-              className="h-8 w-8 rounded-md object-cover border border-white/10"
+              className="h-8 w-8 rounded-md border border-white/10 object-cover"
             />
-            <h1 className="font-display text-xl font-bold uppercase tracking-wide">
+            <h1 className="font-display text-xl font-bold uppercase tracking-wide text-white">
               Panel Operator:{" "}
               <span className="font-mono-data text-[var(--blue-bright)]">{room}</span>
             </h1>
-            <span className="font-mono-data text-xs uppercase text-[var(--ink-secondary)]">
-              {session.game_type} / {session.draft_mode}
+            <span className="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono-data text-xs uppercase text-slate-300">
+              {session.game_type} · {session.draft_mode}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center">
             <StatusBadge status={status} />
-            <button
-              type="button"
-              onClick={handleCopyOverlay}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-bright)] bg-[var(--bg-panel)] px-3 py-1.5 text-xs font-semibold hover:bg-[#202b3b]"
-            >
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-[var(--signal-green)]" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
-              {copied ? "URL Tersalin" : "Salin URL Overlay"}
-            </button>
-            <a
-              href={`/overlay/${room}?${overlayQuery}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center rounded-lg bg-[var(--blue-team)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500"
-            >
-              Buka Overlay
-            </a>
           </div>
         </header>
 
-        {/* Active Phase & Timer + Team Controls */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* Blue Team */}
-          <div className="rounded-xl border border-blue-500/35 bg-[var(--bg-rack)] p-4 space-y-3">
-            <label className="block text-xs font-semibold text-blue-300">Tim Biru</label>
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                value={session.blue_team_name}
-                onChange={(e) => commit({ ...session, blue_team_name: e.target.value })}
-                className="min-h-[40px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1.5 text-sm font-semibold"
-              />
-              <button
-                type="button"
-                onClick={() =>
-                  commit({ ...session, blue_score: Math.max(0, session.blue_score - 1) })
-                }
-                className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
-              >
-                -
-              </button>
-              <span className="font-mono-data text-lg font-bold w-6 text-center">
-                {session.blue_score}
-              </span>
-              <button
-                type="button"
-                onClick={() => commit({ ...session, blue_score: session.blue_score + 1 })}
-                className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
-              >
-                +
-              </button>
-            </div>
-          </div>
-
-          {/* Synchronized Timer & Draft Actions */}
-          <div className="rounded-xl border border-[var(--border-bright)] bg-[var(--bg-rack)] p-4 flex flex-col items-center justify-center gap-3">
-            <CountdownTimer
-              variant="control"
-              timerEndAt={session.timer_end_at}
-              isPaused={session.is_paused}
-              remainingSeconds={session.remaining_seconds}
-              phaseLabel={currentStep ? currentStep.label : "DRAFT SELESAI / SWAP"}
-              team={currentStep?.team ?? null}
-              onTogglePause={handleToggleTimer}
-              onReset={handleResetTimer}
-            />
-
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-[var(--border-rack)] w-full">
-              <button
-                type="button"
-                onClick={handleUndo}
-                disabled={session.current_phase === 0}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
-              >
-                <Undo2 className="h-3.5 w-3.5" />
-                Undo
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSwapMode((prev) => !prev);
-                  setSwapOrigin(null);
-                }}
-                className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
-                  swapMode
-                    ? "border-[var(--tally-amber)] bg-amber-950/40 text-amber-200"
-                    : "border-[var(--border-rack)] bg-[var(--bg-panel)] text-white"
-                }`}
-              >
-                <ArrowLeftRight className="h-3.5 w-3.5" />
-                {swapMode ? "Selesai Swap" : "Swap Hero"}
-              </button>
-              <button
-                type="button"
-                onClick={handleSwitchSides}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-2.5 py-1 text-xs font-semibold"
-              >
-                Tukar Sisi
-              </button>
-              <button
-                type="button"
-                onClick={handleResetDraft}
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/30 px-2.5 py-1 text-xs font-semibold text-rose-200"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Reset Draft
-              </button>
-            </div>
-          </div>
-
-          {/* Red Team */}
-          <div className="rounded-xl border border-rose-500/35 bg-[var(--bg-rack)] p-4 space-y-3">
-            <label className="block text-xs font-semibold text-rose-300">Tim Merah</label>
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                value={session.red_team_name}
-                onChange={(e) => commit({ ...session, red_team_name: e.target.value })}
-                className="min-h-[40px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1.5 text-sm font-semibold"
-              />
-              <button
-                type="button"
-                onClick={() =>
-                  commit({ ...session, red_score: Math.max(0, session.red_score - 1) })
-                }
-                className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
-              >
-                -
-              </button>
-              <span className="font-mono-data text-lg font-bold w-6 text-center">
-                {session.red_score}
-              </span>
-              <button
-                type="button"
-                onClick={() => commit({ ...session, red_score: session.red_score + 1 })}
-                className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
-              >
-                +
-              </button>
-            </div>
-          </div>
+        {/* Segmented Tab Bar */}
+        <div
+          role="tablist"
+          aria-label="Mode Panel Operator"
+          className="inline-flex rounded-lg border border-white/10 bg-[#0E131D] p-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "draft"}
+            onClick={() => setActiveTab("draft")}
+            className={`min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${
+              activeTab === "draft"
+                ? "bg-[#2563EB] text-white"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            Kontrol Draft
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "branding"}
+            onClick={() => setActiveTab("branding")}
+            className={`min-h-[38px] rounded-md px-4 py-1.5 text-xs font-semibold transition-colors ${
+              activeTab === "branding"
+                ? "bg-[#2563EB] text-white"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            Overlay &amp; Branding
+          </button>
         </div>
+
+        {activeTab === "branding" ? (
+          <div className="space-y-6">
+            <OverlaySelectorCards
+              room={room}
+              draftOverlayUrl={draftOverlayUrl}
+              nocamOverlayUrl={nocamOverlayUrl}
+              ingameOverlayUrl={ingameOverlayUrl}
+            />
+            <TournamentSettingsPanel
+              session={session}
+              onUpdate={(patch) => commit({ ...session, ...patch })}
+            />
+          </div>
+        ) : (
+          <div className="space-y-5">
+            {/* Active Phase & Timer + Team Controls (Sticky on desktop for fast access) */}
+            <div className="grid grid-cols-1 gap-4 lg:sticky lg:top-3 lg:z-30 lg:grid-cols-3">
+              {/* Blue Team */}
+              <div className="rounded-xl border border-blue-500/35 bg-[#0E131D] p-4 space-y-3">
+                <label className="block text-xs font-semibold text-blue-300">
+                  Tim Biru
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={session.blue_team_name}
+                    onChange={(e) =>
+                      commit({ ...session, blue_team_name: e.target.value })
+                    }
+                    className="min-h-[40px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1.5 text-sm font-semibold"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      commit({
+                        ...session,
+                        blue_score: Math.max(0, session.blue_score - 1),
+                      })
+                    }
+                    className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
+                  >
+                    -
+                  </button>
+                  <span className="w-6 text-center font-mono-data text-lg font-bold">
+                    {session.blue_score}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      commit({ ...session, blue_score: session.blue_score + 1 })
+                    }
+                    className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              {/* Synchronized Timer & Draft Actions */}
+              <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-white/15 bg-[#0E131D] p-4">
+                <CountdownTimer
+                  variant="control"
+                  timerEndAt={session.timer_end_at}
+                  isPaused={session.is_paused}
+                  remainingSeconds={session.remaining_seconds}
+                  phaseLabel={
+                    currentStep ? currentStep.label : "DRAFT SELESAI / SWAP"
+                  }
+                  team={currentStep?.team ?? null}
+                  onTogglePause={handleToggleTimer}
+                  onReset={handleResetTimer}
+                />
+
+                <div className="flex w-full flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleUndo}
+                    disabled={session.current_phase === 0}
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
+                  >
+                    <Undo2 className="h-3.5 w-3.5" />
+                    Undo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSwapMode((prev) => !prev);
+                      setSwapOrigin(null);
+                    }}
+                    className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                      swapMode
+                        ? "border-[var(--tally-amber)] bg-amber-950/40 text-amber-200"
+                        : "border-[var(--border-rack)] bg-[var(--bg-panel)] text-white"
+                    }`}
+                  >
+                    <ArrowLeftRight className="h-3.5 w-3.5" />
+                    {swapMode ? "Selesai Swap" : "Swap Hero"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSwitchSides}
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-2.5 py-1 text-xs font-semibold"
+                  >
+                    Tukar Sisi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleResetDraft}
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-950/30 px-2.5 py-1 text-xs font-semibold text-rose-200"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Reset Draft
+                  </button>
+                </div>
+              </div>
+
+              {/* Red Team */}
+              <div className="rounded-xl border border-rose-500/35 bg-[#0E131D] p-4 space-y-3">
+                <label className="block text-xs font-semibold text-rose-300">
+                  Tim Merah
+                </label>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={session.red_team_name}
+                    onChange={(e) =>
+                      commit({ ...session, red_team_name: e.target.value })
+                    }
+                    className="min-h-[40px] w-full rounded-lg border border-[var(--border-rack)] bg-[var(--bg-obsidian)] px-3 py-1.5 text-sm font-semibold"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      commit({
+                        ...session,
+                        red_score: Math.max(0, session.red_score - 1),
+                      })
+                    }
+                    className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
+                  >
+                    -
+                  </button>
+                  <span className="w-6 text-center font-mono-data text-lg font-bold">
+                    {session.red_score}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      commit({ ...session, red_score: session.red_score + 1 })
+                    }
+                    className="min-h-[40px] rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 font-mono-data text-sm"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
 
         {/* Visual Ban & Pick Slots (Supports Swap Hero per FR-06) */}
         <section className="space-y-3">
@@ -728,6 +795,8 @@ function ControlRoomInner({ room }: { room: string }) {
             })}
           </div>
         </div>
+        </div>
+        )}
       </div>
     </div>
   );

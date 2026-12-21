@@ -22,7 +22,7 @@ export function ObsGuideCopy() {
     <button
       type="button"
       onClick={handleCopyConfig}
-      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-white/10 bg-[#111113] px-4 py-2 text-xs font-medium text-white transition hover:border-white/25"
+      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-white/15 bg-[#0E131D] px-4 py-2 text-xs font-medium text-slate-100 transition-colors hover:border-white/25 hover:bg-white/[0.05]"
     >
       {copied ? (
         <>

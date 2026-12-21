@@ -4,224 +4,256 @@
     "name": "Aamon",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "AA"
+    "abbr": "AA",
+    "image": "/heroes/mlbb/aamon.webp"
   },
   {
     "id": "akai",
     "name": "Akai",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "AK"
+    "abbr": "AK",
+    "image": "/heroes/mlbb/akai.webp"
   },
   {
     "id": "aldous",
     "name": "Aldous",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "AL"
+    "abbr": "AL",
+    "image": "/heroes/mlbb/aldous.webp"
   },
   {
     "id": "alice",
     "name": "Alice",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "AL"
+    "abbr": "AL",
+    "image": "/heroes/mlbb/alice.webp"
   },
   {
     "id": "alpha",
     "name": "Alpha",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "AL"
+    "abbr": "AL",
+    "image": "/heroes/mlbb/alpha.webp"
   },
   {
     "id": "alucard",
     "name": "Alucard",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "AL"
+    "abbr": "AL",
+    "image": "/heroes/mlbb/alucard.webp"
   },
   {
     "id": "angela",
     "name": "Angela",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "AN"
+    "abbr": "AN",
+    "image": "/heroes/mlbb/angela.webp"
   },
   {
     "id": "argus",
     "name": "Argus",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "AR"
+    "abbr": "AR",
+    "image": "/heroes/mlbb/argus.webp"
   },
   {
     "id": "arlott",
     "name": "Arlott",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "AR"
+    "abbr": "AR",
+    "image": "/heroes/mlbb/arlott.webp"
   },
   {
     "id": "atlas",
     "name": "Atlas",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "AT"
+    "abbr": "AT",
+    "image": "/heroes/mlbb/atlas.webp"
   },
   {
     "id": "aulus",
     "name": "Aulus",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "AU"
+    "abbr": "AU",
+    "image": "/heroes/mlbb/aulus.webp"
   },
   {
     "id": "aurora",
     "name": "Aurora",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "AU"
+    "abbr": "AU",
+    "image": "/heroes/mlbb/aurora.webp"
   },
   {
     "id": "badang",
     "name": "Badang",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "BA"
+    "abbr": "BA",
+    "image": "/heroes/mlbb/badang.webp"
   },
   {
     "id": "balmond",
     "name": "Balmond",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "BA"
+    "abbr": "BA",
+    "image": "/heroes/mlbb/balmond.webp"
   },
   {
     "id": "bane",
     "name": "Bane",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "BA"
+    "abbr": "BA",
+    "image": "/heroes/mlbb/bane.webp"
   },
   {
     "id": "barats",
     "name": "Barats",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "BA"
+    "abbr": "BA",
+    "image": "/heroes/mlbb/barats.webp"
   },
   {
     "id": "baxia",
     "name": "Baxia",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "BA"
+    "abbr": "BA",
+    "image": "/heroes/mlbb/baxia.webp"
   },
   {
     "id": "beatrix",
     "name": "Beatrix",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "BE"
+    "abbr": "BE",
+    "image": "/heroes/mlbb/beatrix.webp"
   },
   {
     "id": "belerick",
     "name": "Belerick",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "BE"
+    "abbr": "BE",
+    "image": "/heroes/mlbb/belerick.webp"
   },
   {
     "id": "benedetta",
     "name": "Benedetta",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "BE"
+    "abbr": "BE",
+    "image": "/heroes/mlbb/benedetta.webp"
   },
   {
     "id": "brody",
     "name": "Brody",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "BR"
+    "abbr": "BR",
+    "image": "/heroes/mlbb/brody.webp"
   },
   {
     "id": "bruno",
     "name": "Bruno",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "BR"
+    "abbr": "BR",
+    "image": "/heroes/mlbb/bruno.webp"
   },
   {
     "id": "carmilla",
     "name": "Carmilla",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "CA"
+    "abbr": "CA",
+    "image": "/heroes/mlbb/carmilla.webp"
   },
   {
     "id": "cecilion",
     "name": "Cecilion",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "CE"
+    "abbr": "CE",
+    "image": "/heroes/mlbb/cecilion.webp"
   },
   {
     "id": "chang-e",
     "name": "Chang'e",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "CE"
+    "abbr": "CE",
+    "image": "/heroes/mlbb/chang-e.webp"
   },
   {
     "id": "chip",
     "name": "Chip",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "CH"
+    "abbr": "CH",
+    "image": "/heroes/mlbb/chip.webp"
   },
   {
     "id": "chou",
     "name": "Chou",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "CH"
+    "abbr": "CH",
+    "image": "/heroes/mlbb/chou.webp"
   },
   {
     "id": "cici",
     "name": "Cici",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "CI"
+    "abbr": "CI",
+    "image": "/heroes/mlbb/cici.webp"
   },
   {
     "id": "claude",
     "name": "Claude",
     "role": "gold",
     "accent": "#FB923C",
-    "abbr": "CL"
+    "abbr": "CL",
+    "image": "/heroes/mlbb/claude.webp"
   },
   {
     "id": "clint",
     "name": "Clint",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "CL"
+    "abbr": "CL",
+    "image": "/heroes/mlbb/clint.webp"
   },
   {
     "id": "cyclops",
     "name": "Cyclops",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "CY"
+    "abbr": "CY",
+    "image": "/heroes/mlbb/cyclops.webp"
   },
   {
     "id": "diggie",
     "name": "Diggie",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "DI"
+    "abbr": "DI",
+    "image": "/heroes/mlbb/diggie.webp"
   },
   {
     "id": "dori",
@@ -235,553 +267,632 @@
     "name": "Dyrroth",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "DY"
+    "abbr": "DY",
+    "image": "/heroes/mlbb/dyrroth.webp"
   },
   {
     "id": "edith",
     "name": "Edith",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "ED"
+    "abbr": "ED",
+    "image": "/heroes/mlbb/edith.webp"
   },
   {
     "id": "esmeralda",
     "name": "Esmeralda",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "ES"
+    "abbr": "ES",
+    "image": "/heroes/mlbb/esmeralda.webp"
   },
   {
     "id": "estes",
     "name": "Estes",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "ES"
+    "abbr": "ES",
+    "image": "/heroes/mlbb/estes.webp"
   },
   {
     "id": "eudora",
     "name": "Eudora",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "EU"
+    "abbr": "EU",
+    "image": "/heroes/mlbb/eudora.webp"
   },
   {
     "id": "fanny",
     "name": "Fanny",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "FA"
+    "abbr": "FA",
+    "image": "/heroes/mlbb/fanny.webp"
   },
   {
     "id": "faramis",
     "name": "Faramis",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "FA"
+    "abbr": "FA",
+    "image": "/heroes/mlbb/faramis.webp"
   },
   {
     "id": "floryn",
     "name": "Floryn",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "FL"
+    "abbr": "FL",
+    "image": "/heroes/mlbb/floryn.webp"
   },
   {
     "id": "franco",
     "name": "Franco",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "FR"
+    "abbr": "FR",
+    "image": "/heroes/mlbb/franco.webp"
   },
   {
     "id": "fredrinn",
     "name": "Fredrinn",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "FR"
+    "abbr": "FR",
+    "image": "/heroes/mlbb/fredrinn.webp"
   },
   {
     "id": "freya",
     "name": "Freya",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "FR"
+    "abbr": "FR",
+    "image": "/heroes/mlbb/freya.webp"
   },
   {
     "id": "gatotkaca",
     "name": "Gatotkaca",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "GA"
+    "abbr": "GA",
+    "image": "/heroes/mlbb/gatotkaca.webp"
   },
   {
     "id": "gloo",
     "name": "Gloo",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "GL"
+    "abbr": "GL",
+    "image": "/heroes/mlbb/gloo.webp"
   },
   {
     "id": "gord",
     "name": "Gord",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "GO"
+    "abbr": "GO",
+    "image": "/heroes/mlbb/gord.webp"
   },
   {
     "id": "granger",
     "name": "Granger",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "GR"
+    "abbr": "GR",
+    "image": "/heroes/mlbb/granger.webp"
   },
   {
     "id": "grock",
     "name": "Grock",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "GR"
+    "abbr": "GR",
+    "image": "/heroes/mlbb/grock.webp"
   },
   {
     "id": "guinevere",
     "name": "Guinevere",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "GU"
+    "abbr": "GU",
+    "image": "/heroes/mlbb/guinevere.webp"
   },
   {
     "id": "gusion",
     "name": "Gusion",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "GU"
+    "abbr": "GU",
+    "image": "/heroes/mlbb/gusion.webp"
   },
   {
     "id": "hanabi",
     "name": "Hanabi",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "HA"
+    "abbr": "HA",
+    "image": "/heroes/mlbb/hanabi.webp"
   },
   {
     "id": "hanzo",
     "name": "Hanzo",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "HA"
+    "abbr": "HA",
+    "image": "/heroes/mlbb/hanzo.webp"
   },
   {
     "id": "harith",
     "name": "Harith",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "HA"
+    "abbr": "HA",
+    "image": "/heroes/mlbb/harith.webp"
   },
   {
     "id": "harley",
     "name": "Harley",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "HA"
+    "abbr": "HA",
+    "image": "/heroes/mlbb/harley.webp"
   },
   {
     "id": "hayabusa",
     "name": "Hayabusa",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "HA"
+    "abbr": "HA",
+    "image": "/heroes/mlbb/hayabusa.webp"
   },
   {
     "id": "helcurt",
     "name": "Helcurt",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "HE"
+    "abbr": "HE",
+    "image": "/heroes/mlbb/helcurt.webp"
   },
   {
     "id": "hilda",
     "name": "Hilda",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "HI"
+    "abbr": "HI",
+    "image": "/heroes/mlbb/hilda.webp"
   },
   {
     "id": "hirara",
     "name": "Hirara",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "HI"
+    "abbr": "HI",
+    "image": "/heroes/mlbb/hirara.webp"
   },
   {
     "id": "hylos",
     "name": "Hylos",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "HY"
+    "abbr": "HY",
+    "image": "/heroes/mlbb/hylos.webp"
   },
   {
     "id": "irithel",
     "name": "Irithel",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "IR"
+    "abbr": "IR",
+    "image": "/heroes/mlbb/irithel.webp"
   },
   {
     "id": "ixia",
     "name": "Ixia",
     "role": "gold",
     "accent": "#FB923C",
-    "abbr": "IX"
+    "abbr": "IX",
+    "image": "/heroes/mlbb/ixia.webp"
   },
   {
     "id": "jawhead",
     "name": "Jawhead",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "JA"
+    "abbr": "JA",
+    "image": "/heroes/mlbb/jawhead.webp"
   },
   {
     "id": "johnson",
     "name": "Johnson",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "JO"
+    "abbr": "JO",
+    "image": "/heroes/mlbb/johnson.webp"
   },
   {
     "id": "joy",
     "name": "Joy",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "JO"
+    "abbr": "JO",
+    "image": "/heroes/mlbb/joy.webp"
   },
   {
     "id": "julian",
     "name": "Julian",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "JU"
+    "abbr": "JU",
+    "image": "/heroes/mlbb/julian.webp"
   },
   {
     "id": "kadita",
     "name": "Kadita",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/mlbb/kadita.webp"
   },
   {
     "id": "kagura",
     "name": "Kagura",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/mlbb/kagura.webp"
   },
   {
     "id": "kaja",
     "name": "Kaja",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/mlbb/kaja.webp"
   },
   {
     "id": "kalea",
     "name": "Kalea",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/mlbb/kalea.webp"
   },
   {
     "id": "karina",
     "name": "Karina",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/mlbb/karina.webp"
   },
   {
     "id": "karrie",
     "name": "Karrie",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/mlbb/karrie.webp"
   },
   {
     "id": "khaleed",
     "name": "Khaleed",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "KH"
+    "abbr": "KH",
+    "image": "/heroes/mlbb/khaleed.webp"
   },
   {
     "id": "khufra",
     "name": "Khufra",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "KH"
+    "abbr": "KH",
+    "image": "/heroes/mlbb/khufra.webp"
   },
   {
     "id": "kimmy",
     "name": "Kimmy",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "KI"
+    "abbr": "KI",
+    "image": "/heroes/mlbb/kimmy.webp"
   },
   {
     "id": "lancelot",
     "name": "Lancelot",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "LA"
+    "abbr": "LA",
+    "image": "/heroes/mlbb/lancelot.webp"
   },
   {
     "id": "lapu-lapu",
     "name": "Lapu-Lapu",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "LL"
+    "abbr": "LL",
+    "image": "/heroes/mlbb/lapu-lapu.webp"
   },
   {
     "id": "layla",
     "name": "Layla",
     "role": "gold",
     "accent": "#34D399",
-    "abbr": "LA"
+    "abbr": "LA",
+    "image": "/heroes/mlbb/layla.webp"
   },
   {
     "id": "leomord",
     "name": "Leomord",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "LE"
+    "abbr": "LE",
+    "image": "/heroes/mlbb/leomord.webp"
   },
   {
     "id": "lesley",
     "name": "Lesley",
     "role": "gold",
     "accent": "#FB923C",
-    "abbr": "LE"
+    "abbr": "LE",
+    "image": "/heroes/mlbb/lesley.webp"
   },
   {
     "id": "ling",
     "name": "Ling",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "LI"
+    "abbr": "LI",
+    "image": "/heroes/mlbb/ling.webp"
   },
   {
     "id": "lolita",
     "name": "Lolita",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "LO"
+    "abbr": "LO",
+    "image": "/heroes/mlbb/lolita.webp"
   },
   {
     "id": "lukas",
     "name": "Lukas",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "LU"
+    "abbr": "LU",
+    "image": "/heroes/mlbb/lukas.webp"
   },
   {
     "id": "lunox",
     "name": "Lunox",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "LU"
+    "abbr": "LU",
+    "image": "/heroes/mlbb/lunox.webp"
   },
   {
     "id": "luo-yi",
     "name": "Luo Yi",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "LY"
+    "abbr": "LY",
+    "image": "/heroes/mlbb/luo-yi.webp"
   },
   {
     "id": "lylia",
     "name": "Lylia",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "LY"
+    "abbr": "LY",
+    "image": "/heroes/mlbb/lylia.webp"
   },
   {
     "id": "marcel",
     "name": "Marcel",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "MA"
+    "abbr": "MA",
+    "image": "/heroes/mlbb/marcel.webp"
   },
   {
     "id": "martis",
     "name": "Martis",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "MA"
+    "abbr": "MA",
+    "image": "/heroes/mlbb/martis.webp"
   },
   {
     "id": "masha",
     "name": "Masha",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "MA"
+    "abbr": "MA",
+    "image": "/heroes/mlbb/masha.webp"
   },
   {
     "id": "mathilda",
     "name": "Mathilda",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "MA"
+    "abbr": "MA",
+    "image": "/heroes/mlbb/mathilda.webp"
   },
   {
     "id": "melissa",
     "name": "Melissa",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "ME"
+    "abbr": "ME",
+    "image": "/heroes/mlbb/melissa.webp"
   },
   {
     "id": "minotaur",
     "name": "Minotaur",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "MI"
+    "abbr": "MI",
+    "image": "/heroes/mlbb/minotaur.webp"
   },
   {
     "id": "minsitthar",
     "name": "Minsitthar",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "MI"
+    "abbr": "MI",
+    "image": "/heroes/mlbb/minsitthar.webp"
   },
   {
     "id": "miya",
     "name": "Miya",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "MI"
+    "abbr": "MI",
+    "image": "/heroes/mlbb/miya.webp"
   },
   {
     "id": "moskov",
     "name": "Moskov",
     "role": "gold",
     "accent": "#FB923C",
-    "abbr": "MO"
+    "abbr": "MO",
+    "image": "/heroes/mlbb/moskov.webp"
   },
   {
     "id": "nana",
     "name": "Nana",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "NA"
+    "abbr": "NA",
+    "image": "/heroes/mlbb/nana.webp"
   },
   {
     "id": "natalia",
     "name": "Natalia",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "NA"
+    "abbr": "NA",
+    "image": "/heroes/mlbb/natalia.webp"
   },
   {
     "id": "natan",
     "name": "Natan",
     "role": "gold",
     "accent": "#FB923C",
-    "abbr": "NA"
+    "abbr": "NA",
+    "image": "/heroes/mlbb/natan.webp"
   },
   {
     "id": "nolan",
     "name": "Nolan",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "NO"
+    "abbr": "NO",
+    "image": "/heroes/mlbb/nolan.webp"
   },
   {
     "id": "novaria",
     "name": "Novaria",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "NO"
+    "abbr": "NO",
+    "image": "/heroes/mlbb/novaria.webp"
   },
   {
     "id": "obsidia",
     "name": "Obsidia",
     "role": "gold",
     "accent": "#FB923C",
-    "abbr": "OB"
+    "abbr": "OB",
+    "image": "/heroes/mlbb/obsidia.webp"
   },
   {
     "id": "odette",
     "name": "Odette",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "OD"
+    "abbr": "OD",
+    "image": "/heroes/mlbb/odette.webp"
   },
   {
     "id": "paquito",
     "name": "Paquito",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "PA"
+    "abbr": "PA",
+    "image": "/heroes/mlbb/paquito.webp"
   },
   {
     "id": "pharsa",
     "name": "Pharsa",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "PH"
+    "abbr": "PH",
+    "image": "/heroes/mlbb/pharsa.webp"
   },
   {
     "id": "phoveus",
     "name": "Phoveus",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "PH"
+    "abbr": "PH",
+    "image": "/heroes/mlbb/phoveus.webp"
   },
   {
     "id": "popol-and-kupa",
     "name": "Popol and Kupa",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "PA"
+    "abbr": "PA",
+    "image": "/heroes/mlbb/popol-and-kupa.webp"
   },
   {
     "id": "rafaela",
     "name": "Rafaela",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "RA"
+    "abbr": "RA",
+    "image": "/heroes/mlbb/rafaela.webp"
   },
   {
     "id": "roger",
     "name": "Roger",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "RO"
+    "abbr": "RO",
+    "image": "/heroes/mlbb/roger.webp"
   },
   {
     "id": "ruby",
     "name": "Ruby",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "RU"
+    "abbr": "RU",
+    "image": "/heroes/mlbb/ruby.webp"
   },
   {
     "id": "saber",
     "name": "Saber",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "SA"
+    "abbr": "SA",
+    "image": "/heroes/mlbb/saber.webp"
   },
   {
     "id": "selena",
     "name": "Selena",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "SE"
+    "abbr": "SE",
+    "image": "/heroes/mlbb/selena.webp"
   },
   {
     "id": "silvanna",
     "name": "Silvanna",
     "role": "exp",
     "accent": "#F59E0B",
-    "abbr": "SI"
+    "abbr": "SI",
+    "image": "/heroes/mlbb/silvanna.webp"
   },
   {
     "id": "sora",
@@ -795,146 +906,167 @@
     "name": "Sun",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "SU"
+    "abbr": "SU",
+    "image": "/heroes/mlbb/sun.webp"
   },
   {
     "id": "suyou",
     "name": "Suyou",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "SU"
+    "abbr": "SU",
+    "image": "/heroes/mlbb/suyou.webp"
   },
   {
     "id": "terizla",
     "name": "Terizla",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "TE"
+    "abbr": "TE",
+    "image": "/heroes/mlbb/terizla.webp"
   },
   {
     "id": "thamuz",
     "name": "Thamuz",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "TH"
+    "abbr": "TH",
+    "image": "/heroes/mlbb/thamuz.webp"
   },
   {
     "id": "tigreal",
     "name": "Tigreal",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "TI"
+    "abbr": "TI",
+    "image": "/heroes/mlbb/tigreal.webp"
   },
   {
     "id": "uranus",
     "name": "Uranus",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "UR"
+    "abbr": "UR",
+    "image": "/heroes/mlbb/uranus.webp"
   },
   {
     "id": "vale",
     "name": "Vale",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "VA"
+    "abbr": "VA",
+    "image": "/heroes/mlbb/vale.webp"
   },
   {
     "id": "valentina",
     "name": "Valentina",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "VA"
+    "abbr": "VA",
+    "image": "/heroes/mlbb/valentina.webp"
   },
   {
     "id": "valir",
     "name": "Valir",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "VA"
+    "abbr": "VA",
+    "image": "/heroes/mlbb/valir.webp"
   },
   {
     "id": "vexana",
     "name": "Vexana",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "VE"
+    "abbr": "VE",
+    "image": "/heroes/mlbb/vexana.webp"
   },
   {
     "id": "wanwan",
     "name": "Wanwan",
     "role": "gold",
     "accent": "#FBBF24",
-    "abbr": "WA"
+    "abbr": "WA",
+    "image": "/heroes/mlbb/wanwan.webp"
   },
   {
     "id": "x-borg",
     "name": "X.Borg",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "XB"
+    "abbr": "XB",
+    "image": "/heroes/mlbb/x-borg.webp"
   },
   {
     "id": "xavier",
     "name": "Xavier",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "XA"
+    "abbr": "XA",
+    "image": "/heroes/mlbb/xavier.webp"
   },
   {
     "id": "yi-sun-shin",
     "name": "Yi Sun-shin",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "YS"
+    "abbr": "YS",
+    "image": "/heroes/mlbb/yi-sun-shin.webp"
   },
   {
     "id": "yin",
     "name": "Yin",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "YI"
+    "abbr": "YI",
+    "image": "/heroes/mlbb/yin.webp"
   },
   {
     "id": "yu-zhong",
     "name": "Yu Zhong",
     "role": "exp",
     "accent": "#F43F5E",
-    "abbr": "YZ"
+    "abbr": "YZ",
+    "image": "/heroes/mlbb/yu-zhong.webp"
   },
   {
     "id": "yve",
     "name": "Yve",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "YV"
+    "abbr": "YV",
+    "image": "/heroes/mlbb/yve.webp"
   },
   {
     "id": "zetian",
     "name": "Zetian",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "ZE"
+    "abbr": "ZE",
+    "image": "/heroes/mlbb/zetian.webp"
   },
   {
     "id": "zhask",
     "name": "Zhask",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "ZH"
+    "abbr": "ZH",
+    "image": "/heroes/mlbb/zhask.webp"
   },
   {
     "id": "zhuxin",
     "name": "Zhuxin",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "ZH"
+    "abbr": "ZH",
+    "image": "/heroes/mlbb/zhuxin.webp"
   },
   {
     "id": "zilong",
     "name": "Zilong",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "ZI"
+    "abbr": "ZI",
+    "image": "/heroes/mlbb/zilong.webp"
   }
 ]

@@ -50,6 +50,24 @@
     outline: 2px solid var(--blue-bright);
     outline-offset: 2px;
   }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-jakarta {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
 }
 
 .font-display {

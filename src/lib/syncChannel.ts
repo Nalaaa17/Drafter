@@ -16,6 +16,27 @@ export interface DraftSessionState {
   red_team_name: string;
   blue_score: number;
   red_score: number;
+  bestOf: 3 | 5;
+  tournamentName: string;
+  matchStage: string;
+  tournamentLogo: string;
+  blueTeamLogo: string;
+  redTeamLogo: string;
+  sponsorLogo1: string;
+  sponsorLogo2: string;
+  showMinimapFrame: boolean;
+  hudGapHeight: number;
+  draftUseCustomDesign: boolean;
+  draftCustomDesignUrl: string;
+  draftHideDefaultFrame: boolean;
+  nocamUseCustomDesign: boolean;
+  nocamCustomDesignUrl: string;
+  nocamHideDefaultFrame: boolean;
+  ingameUseCustomDesign: boolean;
+  ingameCustomDesignUrl: string;
+  ingameHideDefaultFrame: boolean;
+  customDataOffsetY: number;
+  customDataScale: number;
   bans: {
     blue: string[];
     red: string[];
@@ -46,6 +67,27 @@ export function createInitialSession(
     red_team_name: "RED TEAM",
     blue_score: 0,
     red_score: 0,
+    bestOf: 5,
+    tournamentName: "",
+    matchStage: "",
+    tournamentLogo: "",
+    blueTeamLogo: "",
+    redTeamLogo: "",
+    sponsorLogo1: "",
+    sponsorLogo2: "",
+    showMinimapFrame: true,
+    hudGapHeight: 38,
+    draftUseCustomDesign: false,
+    draftCustomDesignUrl: "",
+    draftHideDefaultFrame: true,
+    nocamUseCustomDesign: false,
+    nocamCustomDesignUrl: "",
+    nocamHideDefaultFrame: true,
+    ingameUseCustomDesign: false,
+    ingameCustomDesignUrl: "",
+    ingameHideDefaultFrame: true,
+    customDataOffsetY: 0,
+    customDataScale: 1,
     bans: { blue: [], red: [] },
     picks: { blue: [], red: [] },
     current_phase: 0,
@@ -73,7 +115,13 @@ export function loadLocalSession(roomCode: string): DraftSessionState | null {
   try {
     const raw = window.localStorage.getItem(`${STORAGE_PREFIX}${roomCode}`);
     if (!raw) return null;
-    return JSON.parse(raw) as DraftSessionState;
+    const parsed = JSON.parse(raw) as Partial<DraftSessionState>;
+    const defaults = createInitialSession(
+      roomCode,
+      parsed.game_type === "hok" ? "hok" : "mlbb",
+      parsed.draft_mode === "ranked" ? "ranked" : "tournament"
+    );
+    return { ...defaults, ...parsed };
   } catch {
     return null;
   }
@@ -116,11 +164,12 @@ export function removeLocalSession(roomCode: string) {
 
 function normalizeRemoteRow(
   row: Record<string, unknown>,
-  fallbackRemaining = 30
+  localFallback?: DraftSessionState | null
 ): DraftSessionState {
   const timerEndAt =
     typeof row.timer_end_at === "string" ? row.timer_end_at : null;
   const isPaused = typeof row.is_paused === "boolean" ? row.is_paused : true;
+  const fallbackRemaining = localFallback?.remaining_seconds ?? 30;
   const computedRemaining =
     !isPaused && timerEndAt
       ? Math.max(
@@ -140,6 +189,82 @@ function normalizeRemoteRow(
     red_team_name: String(row.red_team_name ?? "RED TEAM"),
     blue_score: Number(row.blue_score ?? 0),
     red_score: Number(row.red_score ?? 0),
+    bestOf:
+      row.bestOf === 3 || row.best_of === 3
+        ? 3
+        : localFallback?.bestOf === 3
+          ? 3
+          : 5,
+    tournamentName: String(
+      row.tournamentName ?? row.tournament_name ?? localFallback?.tournamentName ?? ""
+    ),
+    matchStage: String(
+      row.matchStage ?? row.match_stage ?? localFallback?.matchStage ?? ""
+    ),
+    tournamentLogo: String(
+      row.tournamentLogo ?? row.tournament_logo ?? localFallback?.tournamentLogo ?? ""
+    ),
+    blueTeamLogo: String(
+      row.blueTeamLogo ?? row.blue_team_logo ?? localFallback?.blueTeamLogo ?? ""
+    ),
+    redTeamLogo: String(
+      row.redTeamLogo ?? row.red_team_logo ?? localFallback?.redTeamLogo ?? ""
+    ),
+    sponsorLogo1: String(
+      row.sponsorLogo1 ?? row.sponsor_logo_1 ?? localFallback?.sponsorLogo1 ?? ""
+    ),
+    sponsorLogo2: String(
+      row.sponsorLogo2 ?? row.sponsor_logo_2 ?? localFallback?.sponsorLogo2 ?? ""
+    ),
+    showMinimapFrame:
+      typeof row.showMinimapFrame === "boolean"
+        ? row.showMinimapFrame
+        : localFallback?.showMinimapFrame ?? true,
+    hudGapHeight:
+      typeof row.hudGapHeight === "number"
+        ? row.hudGapHeight
+        : localFallback?.hudGapHeight ?? 38,
+    draftUseCustomDesign:
+      typeof row.draftUseCustomDesign === "boolean"
+        ? row.draftUseCustomDesign
+        : localFallback?.draftUseCustomDesign ?? false,
+    draftCustomDesignUrl: String(
+      row.draftCustomDesignUrl ?? localFallback?.draftCustomDesignUrl ?? ""
+    ),
+    draftHideDefaultFrame:
+      typeof row.draftHideDefaultFrame === "boolean"
+        ? row.draftHideDefaultFrame
+        : localFallback?.draftHideDefaultFrame ?? true,
+    nocamUseCustomDesign:
+      typeof row.nocamUseCustomDesign === "boolean"
+        ? row.nocamUseCustomDesign
+        : localFallback?.nocamUseCustomDesign ?? false,
+    nocamCustomDesignUrl: String(
+      row.nocamCustomDesignUrl ?? localFallback?.nocamCustomDesignUrl ?? ""
+    ),
+    nocamHideDefaultFrame:
+      typeof row.nocamHideDefaultFrame === "boolean"
+        ? row.nocamHideDefaultFrame
+        : localFallback?.nocamHideDefaultFrame ?? true,
+    ingameUseCustomDesign:
+      typeof row.ingameUseCustomDesign === "boolean"
+        ? row.ingameUseCustomDesign
+        : localFallback?.ingameUseCustomDesign ?? false,
+    ingameCustomDesignUrl: String(
+      row.ingameCustomDesignUrl ?? localFallback?.ingameCustomDesignUrl ?? ""
+    ),
+    ingameHideDefaultFrame:
+      typeof row.ingameHideDefaultFrame === "boolean"
+        ? row.ingameHideDefaultFrame
+        : localFallback?.ingameHideDefaultFrame ?? true,
+    customDataOffsetY:
+      typeof row.customDataOffsetY === "number"
+        ? row.customDataOffsetY
+        : localFallback?.customDataOffsetY ?? 0,
+    customDataScale:
+      typeof row.customDataScale === "number"
+        ? row.customDataScale
+        : localFallback?.customDataScale ?? 1,
     bans: {
       blue: Array.isArray(bans.blue) ? bans.blue : [],
       red: Array.isArray(bans.red) ? bans.red : [],
@@ -183,7 +308,7 @@ export async function fetchSessionState(
         const local = loadLocalSession(roomCode);
         const normalized = normalizeRemoteRow(
           data as Record<string, unknown>,
-          local?.remaining_seconds ?? 30
+          local
         );
         saveLocalSession(normalized);
         return normalized;
@@ -230,6 +355,14 @@ export async function publishSession(
     if (error) {
       return { ok: false, error: error.message };
     }
+
+    // Broadcast full session (including tournament branding & logos) over Supabase Realtime
+    const rtChannel = supabase.channel(`draft_sessions:${state.room_code}`);
+    void rtChannel.send({
+      type: "broadcast",
+      event: "session_sync",
+      payload: state,
+    });
   }
 
   return { ok: true };
@@ -268,6 +401,13 @@ export function subscribeSession(
 
   const channel = supabase
     .channel(`draft_sessions:${roomCode}`)
+    .on("broadcast", { event: "session_sync" }, (msg) => {
+      const payload = msg.payload as DraftSessionState | undefined;
+      if (payload && payload.room_code === roomCode) {
+        saveLocalSession(payload);
+        onUpdate(payload);
+      }
+    })
     .on(
       "postgres_changes",
       {
@@ -281,7 +421,7 @@ export function subscribeSession(
           const local = loadLocalSession(roomCode);
           const normalized = normalizeRemoteRow(
             payload.new as Record<string, unknown>,
-            local?.remaining_seconds ?? 30
+            local
           );
           saveLocalSession(normalized);
           onUpdate(normalized);

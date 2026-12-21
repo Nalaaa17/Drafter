@@ -4,203 +4,232 @@
     "name": "Agudo",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "AG"
+    "abbr": "AG",
+    "image": "/heroes/hok/agudo.webp"
   },
   {
     "id": "alessio",
     "name": "Alessio",
     "role": "farm",
     "accent": "#FB923C",
-    "abbr": "AL"
+    "abbr": "AL",
+    "image": "/heroes/hok/alessio.webp"
   },
   {
     "id": "allain",
     "name": "Allain",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "AL"
+    "abbr": "AL",
+    "image": "/heroes/hok/allain.webp"
   },
   {
     "id": "angela",
     "name": "Angela",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "AN"
+    "abbr": "AN",
+    "image": "/heroes/hok/angela.webp"
   },
   {
     "id": "arke",
     "name": "Arke",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "AR"
+    "abbr": "AR",
+    "image": "/heroes/hok/arke.webp"
   },
   {
     "id": "arli",
     "name": "Arli",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "AR"
+    "abbr": "AR",
+    "image": "/heroes/hok/arli.webp"
   },
   {
     "id": "arthur",
     "name": "Arthur",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "AR"
+    "abbr": "AR",
+    "image": "/heroes/hok/arthur.webp"
   },
   {
     "id": "ata",
     "name": "Ata",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "AT"
+    "abbr": "AT",
+    "image": "/heroes/hok/ata.webp"
   },
   {
     "id": "athena",
     "name": "Athena",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "AT"
+    "abbr": "AT",
+    "image": "/heroes/hok/athena.webp"
   },
   {
     "id": "augran",
     "name": "Augran",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "AU"
+    "abbr": "AU",
+    "image": "/heroes/hok/augran.webp"
   },
   {
     "id": "bai-qi",
     "name": "Bai Qi",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "BQ"
+    "abbr": "BQ",
+    "image": "/heroes/hok/bai-qi.webp"
   },
   {
     "id": "biron",
     "name": "Biron",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "BI"
+    "abbr": "BI",
+    "image": "/heroes/hok/biron.webp"
   },
   {
     "id": "butterfly",
     "name": "Butterfly",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "BU"
+    "abbr": "BU",
+    "image": "/heroes/hok/butterfly.webp"
   },
   {
     "id": "cai-yan",
     "name": "Cai Yan",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "CY"
+    "abbr": "CY",
+    "image": "/heroes/hok/cai-yan.webp"
   },
   {
     "id": "cao-cao",
     "name": "Cao Cao",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "CC"
+    "abbr": "CC",
+    "image": "/heroes/hok/cao-cao.webp"
   },
   {
     "id": "chano",
     "name": "Chano",
     "role": "farm",
     "accent": "#FBBF24",
-    "abbr": "CH"
+    "abbr": "CH",
+    "image": "/heroes/hok/chano.webp"
   },
   {
     "id": "charlotte",
     "name": "Charlotte",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "CH"
+    "abbr": "CH",
+    "image": "/heroes/hok/charlotte.webp"
   },
   {
     "id": "chicha",
     "name": "Chicha",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "CH"
+    "abbr": "CH",
+    "image": "/heroes/hok/chicha.webp"
   },
   {
     "id": "cirrus",
     "name": "Cirrus",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "CI"
+    "abbr": "CI",
+    "image": "/heroes/hok/cirrus.webp"
   },
   {
     "id": "consort-yu",
     "name": "Consort Yu",
     "role": "farm",
     "accent": "#FB923C",
-    "abbr": "CY"
+    "abbr": "CY",
+    "image": "/heroes/hok/consort-yu.webp"
   },
   {
     "id": "da-qiao",
     "name": "Da Qiao",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "DQ"
+    "abbr": "DQ",
+    "image": "/heroes/hok/da-qiao.webp"
   },
   {
     "id": "daji",
     "name": "Daji",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "DA"
+    "abbr": "DA",
+    "image": "/heroes/hok/daji.webp"
   },
   {
     "id": "devara",
     "name": "Devara",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "DE"
+    "abbr": "DE",
+    "image": "/heroes/hok/devara.webp"
   },
   {
     "id": "dharma",
     "name": "Dharma",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "DH"
+    "abbr": "DH",
+    "image": "/heroes/hok/dharma.webp"
   },
   {
     "id": "di-renjie",
     "name": "Di Renjie",
     "role": "farm",
     "accent": "#FBBF24",
-    "abbr": "DR"
+    "abbr": "DR",
+    "image": "/heroes/hok/di-renjie.webp"
   },
   {
     "id": "dian-wei",
     "name": "Dian Wei",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "DW"
+    "abbr": "DW",
+    "image": "/heroes/hok/dian-wei.webp"
   },
   {
     "id": "diaochan",
     "name": "Diaochan",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "DI"
+    "abbr": "DI",
+    "image": "/heroes/hok/diaochan.webp"
   },
   {
     "id": "dolia",
     "name": "Dolia",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "DO"
+    "abbr": "DO",
+    "image": "/heroes/hok/dolia.webp"
   },
   {
     "id": "donghuang",
     "name": "Donghuang",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "DO"
+    "abbr": "DO",
+    "image": "/heroes/hok/donghuang.webp"
   },
   {
     "id": "dr-bian",
@@ -214,42 +243,48 @@
     "name": "Dun",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "DU"
+    "abbr": "DU",
+    "image": "/heroes/hok/dun.webp"
   },
   {
     "id": "dunshan",
     "name": "Dunshan",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "DU"
+    "abbr": "DU",
+    "image": "/heroes/hok/dunshan.webp"
   },
   {
     "id": "dyadia",
     "name": "Dyadia",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "DY"
+    "abbr": "DY",
+    "image": "/heroes/hok/dyadia.webp"
   },
   {
     "id": "erin",
     "name": "Erin",
     "role": "farm",
     "accent": "#FBBF24",
-    "abbr": "ER"
+    "abbr": "ER",
+    "image": "/heroes/hok/erin.webp"
   },
   {
     "id": "fang",
     "name": "Fang",
     "role": "farm",
     "accent": "#FB923C",
-    "abbr": "FA"
+    "abbr": "FA",
+    "image": "/heroes/hok/fang.webp"
   },
   {
     "id": "feyd",
     "name": "Feyd",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "FE"
+    "abbr": "FE",
+    "image": "/heroes/hok/feyd.webp"
   },
   {
     "id": "flowborn-assassin",
@@ -263,14 +298,16 @@
     "name": "Flowborn (Mage)",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "FM"
+    "abbr": "FM",
+    "image": "/heroes/hok/flowborn-mage.webp"
   },
   {
     "id": "flowborn-marksman",
     "name": "Flowborn (Marksman)",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "FF"
+    "abbr": "FF",
+    "image": "/heroes/hok/flowborn-marksman.webp"
   },
   {
     "id": "flowborn-roamer",
@@ -284,252 +321,288 @@
     "name": "Flowborn (Tank)",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "FT"
+    "abbr": "FT",
+    "image": "/heroes/hok/flowborn-tank.webp"
   },
   {
     "id": "fuzi",
     "name": "Fuzi",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "FU"
+    "abbr": "FU",
+    "image": "/heroes/hok/fuzi.webp"
   },
   {
     "id": "gan-and-mo",
     "name": "Gan & Mo",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "GM"
+    "abbr": "GM",
+    "image": "/heroes/hok/gan-and-mo.webp"
   },
   {
     "id": "gao",
     "name": "Gao",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "GA"
+    "abbr": "GA",
+    "image": "/heroes/hok/gao.webp"
   },
   {
     "id": "garo",
     "name": "Garo",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "GA"
+    "abbr": "GA",
+    "image": "/heroes/hok/garo.webp"
   },
   {
     "id": "garuda",
     "name": "Garuda",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "GA"
+    "abbr": "GA",
+    "image": "/heroes/hok/garuda.webp"
   },
   {
     "id": "guan-yu",
     "name": "Guan Yu",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "GY"
+    "abbr": "GY",
+    "image": "/heroes/hok/guan-yu.webp"
   },
   {
     "id": "guiguzi",
     "name": "Guiguzi",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "GU"
+    "abbr": "GU",
+    "image": "/heroes/hok/guiguzi.webp"
   },
   {
     "id": "han-xin",
     "name": "Han Xin",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "HX"
+    "abbr": "HX",
+    "image": "/heroes/hok/han-xin.webp"
   },
   {
     "id": "haya",
     "name": "Haya",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "HA"
+    "abbr": "HA",
+    "image": "/heroes/hok/haya.webp"
   },
   {
     "id": "heino",
     "name": "Heino",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "HE"
+    "abbr": "HE",
+    "image": "/heroes/hok/heino.webp"
   },
   {
     "id": "hou-yi",
     "name": "Hou Yi",
     "role": "farm",
     "accent": "#FBBF24",
-    "abbr": "HY"
+    "abbr": "HY",
+    "image": "/heroes/hok/hou-yi.webp"
   },
   {
     "id": "huang-zhong",
     "name": "Huang Zhong",
     "role": "farm",
     "accent": "#FB923C",
-    "abbr": "HZ"
+    "abbr": "HZ",
+    "image": "/heroes/hok/huang-zhong.webp"
   },
   {
     "id": "jing",
     "name": "Jing",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "JI"
+    "abbr": "JI",
+    "image": "/heroes/hok/jing.webp"
   },
   {
     "id": "kaizer",
     "name": "Kaizer",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "KA"
+    "abbr": "KA",
+    "image": "/heroes/hok/kaizer.webp"
   },
   {
     "id": "kongming",
     "name": "Kongming",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "KO"
+    "abbr": "KO",
+    "image": "/heroes/hok/kongming.webp"
   },
   {
     "id": "kui",
     "name": "Kui",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "KU"
+    "abbr": "KU",
+    "image": "/heroes/hok/kui.webp"
   },
   {
     "id": "lady-sun",
     "name": "Lady Sun",
     "role": "farm",
     "accent": "#FBBF24",
-    "abbr": "LS"
+    "abbr": "LS",
+    "image": "/heroes/hok/lady-sun.webp"
   },
   {
     "id": "lady-zhen",
     "name": "Lady Zhen",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "LZ"
+    "abbr": "LZ",
+    "image": "/heroes/hok/lady-zhen.webp"
   },
   {
     "id": "lam",
     "name": "Lam",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "LA"
+    "abbr": "LA",
+    "image": "/heroes/hok/lam.webp"
   },
   {
     "id": "lapulapu",
     "name": "Lapulapu",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "LA"
+    "abbr": "LA",
+    "image": "/heroes/hok/lapulapu.webp"
   },
   {
     "id": "li-bai",
     "name": "Li Bai",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "LB"
+    "abbr": "LB",
+    "image": "/heroes/hok/li-bai.webp"
   },
   {
     "id": "li-xin",
     "name": "Li Xin",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "LX"
+    "abbr": "LX",
+    "image": "/heroes/hok/li-xin.webp"
   },
   {
     "id": "lian-po",
     "name": "Lian Po",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "LP"
+    "abbr": "LP",
+    "image": "/heroes/hok/lian-po.webp"
   },
   {
     "id": "liang",
     "name": "Liang",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "LI"
+    "abbr": "LI",
+    "image": "/heroes/hok/liang.webp"
   },
   {
     "id": "liu-bang",
     "name": "Liu Bang",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "LB"
+    "abbr": "LB",
+    "image": "/heroes/hok/liu-bang.webp"
   },
   {
     "id": "liu-bei",
     "name": "Liu Bei",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "LB"
+    "abbr": "LB",
+    "image": "/heroes/hok/liu-bei.webp"
   },
   {
     "id": "liu-shan",
     "name": "Liu Shan",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "LS"
+    "abbr": "LS",
+    "image": "/heroes/hok/liu-shan.webp"
   },
   {
     "id": "loong",
     "name": "Loong",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "LO"
+    "abbr": "LO",
+    "image": "/heroes/hok/loong.webp"
   },
   {
     "id": "lu-bu",
     "name": "Lu Bu",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "LB"
+    "abbr": "LB",
+    "image": "/heroes/hok/lu-bu.webp"
   },
   {
     "id": "luara",
     "name": "Luara",
     "role": "farm",
     "accent": "#FB923C",
-    "abbr": "LU"
+    "abbr": "LU",
+    "image": "/heroes/hok/luara.webp"
   },
   {
     "id": "luban-no-7",
     "name": "Luban No.7",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "LN"
+    "abbr": "LN",
+    "image": "/heroes/hok/luban-no-7.webp"
   },
   {
     "id": "luna",
     "name": "Luna",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "LU"
+    "abbr": "LU",
+    "image": "/heroes/hok/luna.webp"
   },
   {
     "id": "mai-shiranui",
     "name": "Mai Shiranui",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "MS"
+    "abbr": "MS",
+    "image": "/heroes/hok/mai-shiranui.webp"
   },
   {
     "id": "marco-polo",
     "name": "Marco Polo",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "MP"
+    "abbr": "MP",
+    "image": "/heroes/hok/marco-polo.webp"
   },
   {
     "id": "mayene",
     "name": "Mayene",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "MA"
+    "abbr": "MA",
+    "image": "/heroes/hok/mayene.webp"
   },
   {
     "id": "meng-tian",
@@ -543,105 +616,120 @@
     "name": "Meng Ya",
     "role": "farm",
     "accent": "#34D399",
-    "abbr": "MY"
+    "abbr": "MY",
+    "image": "/heroes/hok/meng-ya.webp"
   },
   {
     "id": "menki",
     "name": "Menki",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "ME"
+    "abbr": "ME",
+    "image": "/heroes/hok/menki.webp"
   },
   {
     "id": "mi-yue",
     "name": "Mi Yue",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "MY"
+    "abbr": "MY",
+    "image": "/heroes/hok/mi-yue.webp"
   },
   {
     "id": "milady",
     "name": "Milady",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "MI"
+    "abbr": "MI",
+    "image": "/heroes/hok/milady.webp"
   },
   {
     "id": "ming",
     "name": "Ming",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "MI"
+    "abbr": "MI",
+    "image": "/heroes/hok/ming.webp"
   },
   {
     "id": "mozi",
     "name": "Mozi",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "MO"
+    "abbr": "MO",
+    "image": "/heroes/hok/mozi.webp"
   },
   {
     "id": "mulan",
     "name": "Mulan",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "MU"
+    "abbr": "MU",
+    "image": "/heroes/hok/mulan.webp"
   },
   {
     "id": "musashi",
     "name": "Musashi",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "MU"
+    "abbr": "MU",
+    "image": "/heroes/hok/musashi.webp"
   },
   {
     "id": "nakoruru",
     "name": "Nakoruru",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "NA"
+    "abbr": "NA",
+    "image": "/heroes/hok/nakoruru.webp"
   },
   {
     "id": "nezha",
     "name": "Nezha",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "NE"
+    "abbr": "NE",
+    "image": "/heroes/hok/nezha.webp"
   },
   {
     "id": "nuwa",
     "name": "Nuwa",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "NU"
+    "abbr": "NU",
+    "image": "/heroes/hok/nuwa.webp"
   },
   {
     "id": "pei",
     "name": "Pei",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "PE"
+    "abbr": "PE",
+    "image": "/heroes/hok/pei.webp"
   },
   {
     "id": "prince-of-lanling",
     "name": "Prince of Lanling",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "PO"
+    "abbr": "PO",
+    "image": "/heroes/hok/prince-of-lanling.webp"
   },
   {
     "id": "princess-frost",
     "name": "Princess Frost",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "PF"
+    "abbr": "PF",
+    "image": "/heroes/hok/princess-frost.webp"
   },
   {
     "id": "sakeer",
     "name": "Sakeer",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "SA"
+    "abbr": "SA",
+    "image": "/heroes/hok/sakeer.webp"
   },
   {
     "id": "shadow",
@@ -655,7 +743,8 @@
     "name": "Shangguan",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "SH"
+    "abbr": "SH",
+    "image": "/heroes/hok/shangguan.webp"
   },
   {
     "id": "shen-mengxi",
@@ -669,174 +758,199 @@
     "name": "Shi",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "SH"
+    "abbr": "SH",
+    "image": "/heroes/hok/shi.webp"
   },
   {
     "id": "shouyue",
     "name": "Shouyue",
     "role": "farm",
     "accent": "#FBBF24",
-    "abbr": "SH"
+    "abbr": "SH",
+    "image": "/heroes/hok/shouyue.webp"
   },
   {
     "id": "sima-yi",
     "name": "Sima Yi",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "SY"
+    "abbr": "SY",
+    "image": "/heroes/hok/sima-yi.webp"
   },
   {
     "id": "sun-bin",
     "name": "Sun Bin",
     "role": "roam",
     "accent": "#2DD4BF",
-    "abbr": "SB"
+    "abbr": "SB",
+    "image": "/heroes/hok/sun-bin.webp"
   },
   {
     "id": "sun-ce",
     "name": "Sun Ce",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "SC"
+    "abbr": "SC",
+    "image": "/heroes/hok/sun-ce.webp"
   },
   {
     "id": "sun-wukong",
     "name": "Sun Wukong",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "SW"
+    "abbr": "SW",
+    "image": "/heroes/hok/sun-wukong.webp"
   },
   {
     "id": "ukyo-tachibana",
     "name": "Ukyo Tachibana",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "UT"
+    "abbr": "UT",
+    "image": "/heroes/hok/ukyo-tachibana.webp"
   },
   {
     "id": "umbrosa",
     "name": "Umbrosa",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "UM"
+    "abbr": "UM",
+    "image": "/heroes/hok/umbrosa.webp"
   },
   {
     "id": "wang-wei",
     "name": "Wang Wei",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "WW"
+    "abbr": "WW",
+    "image": "/heroes/hok/wang-wei.webp"
   },
   {
     "id": "wuyan",
     "name": "Wuyan",
     "role": "clash",
     "accent": "#F43F5E",
-    "abbr": "WU"
+    "abbr": "WU",
+    "image": "/heroes/hok/wuyan.webp"
   },
   {
     "id": "xiang-yu",
     "name": "Xiang Yu",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "XY"
+    "abbr": "XY",
+    "image": "/heroes/hok/xiang-yu.webp"
   },
   {
     "id": "xiao-qiao",
     "name": "Xiao Qiao",
     "role": "mid",
     "accent": "#A78BFA",
-    "abbr": "XQ"
+    "abbr": "XQ",
+    "image": "/heroes/hok/xiao-qiao.webp"
   },
   {
     "id": "xuance",
     "name": "Xuance",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "XU"
+    "abbr": "XU",
+    "image": "/heroes/hok/xuance.webp"
   },
   {
     "id": "yang-jian",
     "name": "Yang Jian",
     "role": "clash",
     "accent": "#F59E0B",
-    "abbr": "YJ"
+    "abbr": "YJ",
+    "image": "/heroes/hok/yang-jian.webp"
   },
   {
     "id": "yango",
     "name": "Yango",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "YA"
+    "abbr": "YA",
+    "image": "/heroes/hok/yango.webp"
   },
   {
     "id": "yao",
     "name": "Yao",
     "role": "jungle",
     "accent": "#818CF8",
-    "abbr": "YA"
+    "abbr": "YA",
+    "image": "/heroes/hok/yao.webp"
   },
   {
     "id": "yaria",
     "name": "Yaria",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "YA"
+    "abbr": "YA",
+    "image": "/heroes/hok/yaria.webp"
   },
   {
     "id": "ying",
     "name": "Ying",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "YI"
+    "abbr": "YI",
+    "image": "/heroes/hok/ying.webp"
   },
   {
     "id": "yixing",
     "name": "Yixing",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "YI"
+    "abbr": "YI",
+    "image": "/heroes/hok/yixing.webp"
   },
   {
     "id": "yuhuan",
     "name": "Yuhuan",
     "role": "mid",
     "accent": "#C084FC",
-    "abbr": "YU"
+    "abbr": "YU",
+    "image": "/heroes/hok/yuhuan.webp"
   },
   {
     "id": "zhang-fei",
     "name": "Zhang Fei",
     "role": "roam",
     "accent": "#34D399",
-    "abbr": "ZF"
+    "abbr": "ZF",
+    "image": "/heroes/hok/zhang-fei.webp"
   },
   {
     "id": "zhou-yu",
     "name": "Zhou Yu",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "ZY"
+    "abbr": "ZY",
+    "image": "/heroes/hok/zhou-yu.webp"
   },
   {
     "id": "zhuangzi",
     "name": "Zhuangzi",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "ZH"
+    "abbr": "ZH",
+    "image": "/heroes/hok/zhuangzi.webp"
   },
   {
     "id": "zilong",
     "name": "Zilong",
     "role": "jungle",
     "accent": "#60A5FA",
-    "abbr": "ZI"
+    "abbr": "ZI",
+    "image": "/heroes/hok/zilong.webp"
   },
   {
     "id": "ziya",
     "name": "Ziya",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "ZI"
+    "abbr": "ZI",
+    "image": "/heroes/hok/ziya.webp"
   }
 ]
