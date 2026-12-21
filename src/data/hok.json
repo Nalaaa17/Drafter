@@ -1,22 +1,842 @@
 [
-  { "id": "lam", "name": "Lam", "role": "jungle", "accent": "#38BDF8", "abbr": "LM" },
-  { "id": "jing", "name": "Jing", "role": "jungle", "accent": "#60A5FA", "abbr": "JN" },
-  { "id": "musashi", "name": "Musashi", "role": "jungle", "accent": "#818CF8", "abbr": "MS" },
-  { "id": "luna", "name": "Luna", "role": "jungle", "accent": "#C084FC", "abbr": "LN" },
-  { "id": "biron", "name": "Biron", "role": "clash", "accent": "#F59E0B", "abbr": "BR" },
-  { "id": "allain", "name": "Allain", "role": "clash", "accent": "#FB7185", "abbr": "AL" },
-  { "id": "mayene", "name": "Mayene", "role": "clash", "accent": "#F43F5E", "abbr": "MY" },
-  { "id": "sun-ce", "name": "Sun Ce", "role": "clash", "accent": "#38BDF8", "abbr": "SC" },
-  { "id": "mai-shiranui", "name": "Mai Shiranui", "role": "mid", "accent": "#FB923C", "abbr": "MS" },
-  { "id": "angela", "name": "Angela", "role": "mid", "accent": "#E879F9", "abbr": "AG" },
-  { "id": "princess-frost", "name": "Princess Frost", "role": "mid", "accent": "#60A5FA", "abbr": "PF" },
-  { "id": "xiao-qiao", "name": "Xiao Qiao", "role": "mid", "accent": "#34D399", "abbr": "XQ" },
-  { "id": "marco-polo", "name": "Marco Polo", "role": "farm", "accent": "#FBBF24", "abbr": "MP" },
-  { "id": "lady-sun", "name": "Lady Sun", "role": "farm", "accent": "#FB923C", "abbr": "LS" },
-  { "id": "loong", "name": "Loong", "role": "farm", "accent": "#38BDF8", "abbr": "LG" },
-  { "id": "hou-yi", "name": "Hou Yi", "role": "farm", "accent": "#F59E0B", "abbr": "HY" },
-  { "id": "dolias", "name": "Dolia", "role": "roam", "accent": "#38BDF8", "abbr": "DL" },
-  { "id": "zhang-fei", "name": "Zhang Fei", "role": "roam", "accent": "#F43F5E", "abbr": "ZF" },
-  { "id": "ming", "name": "Ming", "role": "roam", "accent": "#A78BFA", "abbr": "MN" },
-  { "id": "dyadia", "name": "Dyadia", "role": "roam", "accent": "#34D399", "abbr": "DY" }
+  {
+    "id": "agudo",
+    "name": "Agudo",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "AG"
+  },
+  {
+    "id": "alessio",
+    "name": "Alessio",
+    "role": "farm",
+    "accent": "#FB923C",
+    "abbr": "AL"
+  },
+  {
+    "id": "allain",
+    "name": "Allain",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "AL"
+  },
+  {
+    "id": "angela",
+    "name": "Angela",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "AN"
+  },
+  {
+    "id": "arke",
+    "name": "Arke",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "AR"
+  },
+  {
+    "id": "arli",
+    "name": "Arli",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "AR"
+  },
+  {
+    "id": "arthur",
+    "name": "Arthur",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "AR"
+  },
+  {
+    "id": "ata",
+    "name": "Ata",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "AT"
+  },
+  {
+    "id": "athena",
+    "name": "Athena",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "AT"
+  },
+  {
+    "id": "augran",
+    "name": "Augran",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "AU"
+  },
+  {
+    "id": "bai-qi",
+    "name": "Bai Qi",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "BQ"
+  },
+  {
+    "id": "biron",
+    "name": "Biron",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "BI"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "BU"
+  },
+  {
+    "id": "cai-yan",
+    "name": "Cai Yan",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "CY"
+  },
+  {
+    "id": "cao-cao",
+    "name": "Cao Cao",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "CC"
+  },
+  {
+    "id": "chano",
+    "name": "Chano",
+    "role": "farm",
+    "accent": "#FBBF24",
+    "abbr": "CH"
+  },
+  {
+    "id": "charlotte",
+    "name": "Charlotte",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "CH"
+  },
+  {
+    "id": "chicha",
+    "name": "Chicha",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "CH"
+  },
+  {
+    "id": "cirrus",
+    "name": "Cirrus",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "CI"
+  },
+  {
+    "id": "consort-yu",
+    "name": "Consort Yu",
+    "role": "farm",
+    "accent": "#FB923C",
+    "abbr": "CY"
+  },
+  {
+    "id": "da-qiao",
+    "name": "Da Qiao",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "DQ"
+  },
+  {
+    "id": "daji",
+    "name": "Daji",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "DA"
+  },
+  {
+    "id": "devara",
+    "name": "Devara",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "DE"
+  },
+  {
+    "id": "dharma",
+    "name": "Dharma",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "DH"
+  },
+  {
+    "id": "di-renjie",
+    "name": "Di Renjie",
+    "role": "farm",
+    "accent": "#FBBF24",
+    "abbr": "DR"
+  },
+  {
+    "id": "dian-wei",
+    "name": "Dian Wei",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "DW"
+  },
+  {
+    "id": "diaochan",
+    "name": "Diaochan",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "DI"
+  },
+  {
+    "id": "dolia",
+    "name": "Dolia",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "DO"
+  },
+  {
+    "id": "donghuang",
+    "name": "Donghuang",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "DO"
+  },
+  {
+    "id": "dr-bian",
+    "name": "Dr. Bian",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "DB"
+  },
+  {
+    "id": "dun",
+    "name": "Dun",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "DU"
+  },
+  {
+    "id": "dunshan",
+    "name": "Dunshan",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "DU"
+  },
+  {
+    "id": "dyadia",
+    "name": "Dyadia",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "DY"
+  },
+  {
+    "id": "erin",
+    "name": "Erin",
+    "role": "farm",
+    "accent": "#FBBF24",
+    "abbr": "ER"
+  },
+  {
+    "id": "fang",
+    "name": "Fang",
+    "role": "farm",
+    "accent": "#FB923C",
+    "abbr": "FA"
+  },
+  {
+    "id": "feyd",
+    "name": "Feyd",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "FE"
+  },
+  {
+    "id": "flowborn-assassin",
+    "name": "Flowborn (Assassin)",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "FA"
+  },
+  {
+    "id": "flowborn-mage",
+    "name": "Flowborn (Mage)",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "FM"
+  },
+  {
+    "id": "flowborn-marksman",
+    "name": "Flowborn (Marksman)",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "FF"
+  },
+  {
+    "id": "flowborn-roamer",
+    "name": "Flowborn (Roamer)",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "FR"
+  },
+  {
+    "id": "flowborn-tank",
+    "name": "Flowborn (Tank)",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "FT"
+  },
+  {
+    "id": "fuzi",
+    "name": "Fuzi",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "FU"
+  },
+  {
+    "id": "gan-and-mo",
+    "name": "Gan & Mo",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "GM"
+  },
+  {
+    "id": "gao",
+    "name": "Gao",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "GA"
+  },
+  {
+    "id": "garo",
+    "name": "Garo",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "GA"
+  },
+  {
+    "id": "garuda",
+    "name": "Garuda",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "GA"
+  },
+  {
+    "id": "guan-yu",
+    "name": "Guan Yu",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "GY"
+  },
+  {
+    "id": "guiguzi",
+    "name": "Guiguzi",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "GU"
+  },
+  {
+    "id": "han-xin",
+    "name": "Han Xin",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "HX"
+  },
+  {
+    "id": "haya",
+    "name": "Haya",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "HA"
+  },
+  {
+    "id": "heino",
+    "name": "Heino",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "HE"
+  },
+  {
+    "id": "hou-yi",
+    "name": "Hou Yi",
+    "role": "farm",
+    "accent": "#FBBF24",
+    "abbr": "HY"
+  },
+  {
+    "id": "huang-zhong",
+    "name": "Huang Zhong",
+    "role": "farm",
+    "accent": "#FB923C",
+    "abbr": "HZ"
+  },
+  {
+    "id": "jing",
+    "name": "Jing",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "JI"
+  },
+  {
+    "id": "kaizer",
+    "name": "Kaizer",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "KA"
+  },
+  {
+    "id": "kongming",
+    "name": "Kongming",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "KO"
+  },
+  {
+    "id": "kui",
+    "name": "Kui",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "KU"
+  },
+  {
+    "id": "lady-sun",
+    "name": "Lady Sun",
+    "role": "farm",
+    "accent": "#FBBF24",
+    "abbr": "LS"
+  },
+  {
+    "id": "lady-zhen",
+    "name": "Lady Zhen",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "LZ"
+  },
+  {
+    "id": "lam",
+    "name": "Lam",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "LA"
+  },
+  {
+    "id": "lapulapu",
+    "name": "Lapulapu",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "LA"
+  },
+  {
+    "id": "li-bai",
+    "name": "Li Bai",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "LB"
+  },
+  {
+    "id": "li-xin",
+    "name": "Li Xin",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "LX"
+  },
+  {
+    "id": "lian-po",
+    "name": "Lian Po",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "LP"
+  },
+  {
+    "id": "liang",
+    "name": "Liang",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "LI"
+  },
+  {
+    "id": "liu-bang",
+    "name": "Liu Bang",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "LB"
+  },
+  {
+    "id": "liu-bei",
+    "name": "Liu Bei",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "LB"
+  },
+  {
+    "id": "liu-shan",
+    "name": "Liu Shan",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "LS"
+  },
+  {
+    "id": "loong",
+    "name": "Loong",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "LO"
+  },
+  {
+    "id": "lu-bu",
+    "name": "Lu Bu",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "LB"
+  },
+  {
+    "id": "luara",
+    "name": "Luara",
+    "role": "farm",
+    "accent": "#FB923C",
+    "abbr": "LU"
+  },
+  {
+    "id": "luban-no-7",
+    "name": "Luban No.7",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "LN"
+  },
+  {
+    "id": "luna",
+    "name": "Luna",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "LU"
+  },
+  {
+    "id": "mai-shiranui",
+    "name": "Mai Shiranui",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "MS"
+  },
+  {
+    "id": "marco-polo",
+    "name": "Marco Polo",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "MP"
+  },
+  {
+    "id": "mayene",
+    "name": "Mayene",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "MA"
+  },
+  {
+    "id": "meng-tian",
+    "name": "Meng Tian",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "MT"
+  },
+  {
+    "id": "meng-ya",
+    "name": "Meng Ya",
+    "role": "farm",
+    "accent": "#34D399",
+    "abbr": "MY"
+  },
+  {
+    "id": "menki",
+    "name": "Menki",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "ME"
+  },
+  {
+    "id": "mi-yue",
+    "name": "Mi Yue",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "MY"
+  },
+  {
+    "id": "milady",
+    "name": "Milady",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "MI"
+  },
+  {
+    "id": "ming",
+    "name": "Ming",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "MI"
+  },
+  {
+    "id": "mozi",
+    "name": "Mozi",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "MO"
+  },
+  {
+    "id": "mulan",
+    "name": "Mulan",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "MU"
+  },
+  {
+    "id": "musashi",
+    "name": "Musashi",
+    "role": "jungle",
+    "accent": "#38BDF8",
+    "abbr": "MU"
+  },
+  {
+    "id": "nakoruru",
+    "name": "Nakoruru",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "NA"
+  },
+  {
+    "id": "nezha",
+    "name": "Nezha",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "NE"
+  },
+  {
+    "id": "nuwa",
+    "name": "Nuwa",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "NU"
+  },
+  {
+    "id": "pei",
+    "name": "Pei",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "PE"
+  },
+  {
+    "id": "prince-of-lanling",
+    "name": "Prince of Lanling",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "PO"
+  },
+  {
+    "id": "princess-frost",
+    "name": "Princess Frost",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "PF"
+  },
+  {
+    "id": "sakeer",
+    "name": "Sakeer",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "SA"
+  },
+  {
+    "id": "shadow",
+    "name": "Shadow",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "SH"
+  },
+  {
+    "id": "shangguan",
+    "name": "Shangguan",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "SH"
+  },
+  {
+    "id": "shen-mengxi",
+    "name": "Shen Mengxi",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "SM"
+  },
+  {
+    "id": "shi",
+    "name": "Shi",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "SH"
+  },
+  {
+    "id": "shouyue",
+    "name": "Shouyue",
+    "role": "farm",
+    "accent": "#FBBF24",
+    "abbr": "SH"
+  },
+  {
+    "id": "sima-yi",
+    "name": "Sima Yi",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "SY"
+  },
+  {
+    "id": "sun-bin",
+    "name": "Sun Bin",
+    "role": "roam",
+    "accent": "#2DD4BF",
+    "abbr": "SB"
+  },
+  {
+    "id": "sun-ce",
+    "name": "Sun Ce",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "SC"
+  },
+  {
+    "id": "sun-wukong",
+    "name": "Sun Wukong",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "SW"
+  },
+  {
+    "id": "ukyo-tachibana",
+    "name": "Ukyo Tachibana",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "UT"
+  },
+  {
+    "id": "umbrosa",
+    "name": "Umbrosa",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "UM"
+  },
+  {
+    "id": "wang-wei",
+    "name": "Wang Wei",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "WW"
+  },
+  {
+    "id": "wuyan",
+    "name": "Wuyan",
+    "role": "clash",
+    "accent": "#F43F5E",
+    "abbr": "WU"
+  },
+  {
+    "id": "xiang-yu",
+    "name": "Xiang Yu",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "XY"
+  },
+  {
+    "id": "xiao-qiao",
+    "name": "Xiao Qiao",
+    "role": "mid",
+    "accent": "#A78BFA",
+    "abbr": "XQ"
+  },
+  {
+    "id": "xuance",
+    "name": "Xuance",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "XU"
+  },
+  {
+    "id": "yang-jian",
+    "name": "Yang Jian",
+    "role": "clash",
+    "accent": "#F59E0B",
+    "abbr": "YJ"
+  },
+  {
+    "id": "yango",
+    "name": "Yango",
+    "role": "clash",
+    "accent": "#FB7185",
+    "abbr": "YA"
+  },
+  {
+    "id": "yao",
+    "name": "Yao",
+    "role": "jungle",
+    "accent": "#818CF8",
+    "abbr": "YA"
+  },
+  {
+    "id": "yaria",
+    "name": "Yaria",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "YA"
+  },
+  {
+    "id": "ying",
+    "name": "Ying",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "YI"
+  },
+  {
+    "id": "yixing",
+    "name": "Yixing",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "YI"
+  },
+  {
+    "id": "yuhuan",
+    "name": "Yuhuan",
+    "role": "mid",
+    "accent": "#C084FC",
+    "abbr": "YU"
+  },
+  {
+    "id": "zhang-fei",
+    "name": "Zhang Fei",
+    "role": "roam",
+    "accent": "#34D399",
+    "abbr": "ZF"
+  },
+  {
+    "id": "zhou-yu",
+    "name": "Zhou Yu",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "ZY"
+  },
+  {
+    "id": "zhuangzi",
+    "name": "Zhuangzi",
+    "role": "roam",
+    "accent": "#3B82F6",
+    "abbr": "ZH"
+  },
+  {
+    "id": "zilong",
+    "name": "Zilong",
+    "role": "jungle",
+    "accent": "#60A5FA",
+    "abbr": "ZI"
+  },
+  {
+    "id": "ziya",
+    "name": "Ziya",
+    "role": "mid",
+    "accent": "#E879F9",
+    "abbr": "ZI"
+  }
 ]
