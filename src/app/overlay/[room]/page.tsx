@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CountdownTimer } from "@/components/draft/CountdownTimer";
 import { CustomDesignBackdrop } from "@/components/draft/CustomDesignBackdrop";
 import { HeroCard } from "@/components/draft/HeroCard";
+import { OverlayPreviewBackBar } from "@/components/draft/OverlayPreviewBackBar";
 import { getDraftOrder, type DraftMode, type GameType } from "@/lib/draftOrder";
 import { getHeroMapByGame } from "@/lib/heroes";
 import {
@@ -193,6 +194,12 @@ function OverlayRoomInner({ room }: { room: string }) {
       <CustomDesignBackdrop
         enabled={session.draftUseCustomDesign}
         url={session.draftCustomDesignUrl}
+      />
+
+      <OverlayPreviewBackBar
+        room={room}
+        query={`game=${session.game_type}&mode=${session.draft_mode}&sync=${syncMode}`}
+        position="top-right"
       />
 
       <div

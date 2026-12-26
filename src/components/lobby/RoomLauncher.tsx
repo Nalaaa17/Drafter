@@ -8,9 +8,25 @@ import {
   Copy,
   Dices,
   ExternalLink,
-  Monitor,
 } from "lucide-react";
+import { toast } from "sonner";
 import type { DraftMode, GameType } from "@/lib/draftOrder";
+import { loadOrCreateDraftRoom } from "@/lib/draft-sync";
+import { StreamingCompatBar } from "@/components/lobby/StreamingCompatBar";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const GAME_LABELS: Record<GameType, string> = {
   mlbb: "Mobile Legends (MLBB)",
@@ -57,6 +73,12 @@ export function RoomLauncher() {
         : target === "nocam"
           ? nocamOverlayPath
           : ingameOverlayPath;
+    const label =
+      target === "draft"
+        ? "URL Overlay Draft Pick tersalin"
+        : target === "nocam"
+          ? "URL Overlay Tanpa Caster tersalin"
+          : "URL Overlay In-Game tersalin";
     const fullUrl =
       typeof window !== "undefined"
         ? `${window.location.origin}${path}`
@@ -64,16 +86,36 @@ export function RoomLauncher() {
     try {
       await navigator.clipboard.writeText(fullUrl);
       setCopiedTarget(target);
+      toast.success(label);
       setTimeout(() => setCopiedTarget(null), 2000);
     } catch {
       setCopiedTarget(null);
     }
   }
 
-  function handleOpenControl(e: React.FormEvent) {
+  async function handleOpenControl(e: React.FormEvent) {
     e.preventDefault();
+    await loadOrCreateDraftRoom(sanitizedRoom, gameType, draftMode, syncMode);
     router.push(controlPath);
   }
+
+  const obsLinks = [
+    {
+      key: "draft" as const,
+      label: "Overlay Draft Pick (Dengan Caster)",
+      path: overlayPath,
+    },
+    {
+      key: "nocam" as const,
+      label: "Overlay Draft Pick (Tanpa Caster)",
+      path: nocamOverlayPath,
+    },
+    {
+      key: "ingame" as const,
+      label: "Overlay In-Game",
+      path: ingameOverlayPath,
+    },
+  ];
 
   return (
     <form
@@ -81,163 +123,183 @@ export function RoomLauncher() {
       className="grid grid-cols-1 gap-6 lg:grid-cols-12"
     >
       {/* Left Column: Room Configuration */}
-      <div className="rounded-xl border border-white/10 bg-[#0E131D] p-6 lg:col-span-7 space-y-6">
-        <h2 className="text-base font-semibold text-white">
-          Konfigurasi Room
-        </h2>
+      <Card className="border-white/10 bg-[#0F131C] py-6 lg:col-span-7">
+        <CardHeader className="px-6 pb-2">
+          <CardTitle className="text-base font-semibold text-white">
+            Konfigurasi Room
+          </CardTitle>
+        </CardHeader>
 
-        {/* Room Code */}
-        <div>
-          <label
-            htmlFor="room-code-input"
-            className="mb-2 block text-xs font-medium text-slate-300"
-          >
-            Kode Room
-          </label>
-          <div className="flex gap-2.5">
-            <input
-              id="room-code-input"
-              type="text"
-              value={roomCode}
-              onChange={(e) => setRoomCode(e.target.value)}
-              placeholder="mis. mpl-match-01"
-              className="min-h-[44px] w-full rounded-md border border-white/10 bg-[#090B10] px-3.5 py-2.5 font-mono-data text-sm text-white placeholder:text-slate-500 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={handleRandomRoom}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-            >
-              <Dices className="h-4 w-4" aria-hidden="true" />
-              Acak
-            </button>
-          </div>
-          <p className="mt-1.5 text-xs text-slate-400">
-            Gunakan huruf kecil, angka, dan tanda hubung.
-          </p>
-        </div>
-
-        {/* Game MOBA & Draft Mode */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <CardContent className="space-y-6 px-6">
+          {/* Room Code */}
           <div>
-            <label
-              htmlFor="game-select"
+            <Label
+              htmlFor="room-code-input"
               className="mb-2 block text-xs font-medium text-slate-300"
             >
-              Game MOBA
-            </label>
-            <select
-              id="game-select"
-              value={gameType}
-              onChange={(e) => setGameType(e.target.value as GameType)}
-              className="min-h-[44px] w-full rounded-md border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm text-white focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
-            >
-              <option value="mlbb">Mobile Legends (MLBB)</option>
-              <option value="hok">Honor of Kings (HoK)</option>
-            </select>
+              Kode Room
+            </Label>
+            <div className="flex gap-2.5">
+              <Input
+                id="room-code-input"
+                type="text"
+                value={roomCode}
+                onChange={(e) => setRoomCode(e.target.value)}
+                placeholder="mis. mpl-match-01"
+                className="min-h-[44px] border-white/10 bg-[#090B10] font-mono-data text-sm text-white placeholder:text-slate-500"
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleRandomRoom}
+                className="min-h-[44px] shrink-0 border-white/15 bg-[#090B10] px-4 text-xs font-semibold text-slate-200 hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
+              >
+                <Dices className="h-4 w-4" aria-hidden="true" />
+                Acak
+              </Button>
+            </div>
+            <p className="mt-1.5 text-xs text-slate-400">
+              Gunakan huruf kecil, angka, dan tanda hubung.
+            </p>
           </div>
 
-          <div>
-            <label
-              htmlFor="mode-select"
-              className="mb-2 block text-xs font-medium text-slate-300"
-            >
-              Mode Draft
-            </label>
-            <select
-              id="mode-select"
-              value={draftMode}
-              onChange={(e) => setDraftMode(e.target.value as DraftMode)}
-              className="min-h-[44px] w-full rounded-md border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm text-white focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 focus:outline-none"
-            >
-              <option value="tournament">Tournament (10-Ban)</option>
-              <option value="ranked">Ranked (6-Ban)</option>
-            </select>
-          </div>
-        </div>
+          {/* Game MOBA (Tabs) & Draft Mode (Select) */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label className="mb-2 block text-xs font-medium text-slate-300">
+                Game MOBA
+              </Label>
+              <Tabs
+                value={gameType}
+                onValueChange={(v) => setGameType(v as GameType)}
+              >
+                <TabsList className="grid h-11 w-full grid-cols-2 border border-white/10 bg-[#090B10] p-1">
+                  <TabsTrigger
+                    value="mlbb"
+                    className="text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+                  >
+                    MLBB
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="hok"
+                    className="text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+                  >
+                    Honor of Kings
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </div>
 
-        {/* Sync Mode Radio Cards */}
-        <fieldset>
-          <legend className="mb-2.5 block text-xs font-medium text-slate-300">
-            Mode Sinkronisasi
-          </legend>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              role="radio"
-              aria-checked={syncMode === "offline"}
-              onClick={() => setSyncMode("offline")}
-              className={`flex min-h-[44px] items-start gap-3 rounded-lg border p-3.5 text-left transition-colors ${
-                syncMode === "offline"
-                  ? "border-[#2563EB] bg-[#2563EB]/10"
-                  : "border-white/10 bg-[#090B10] hover:border-white/20"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+            <div>
+              <Label
+                htmlFor="mode-select"
+                className="mb-2 block text-xs font-medium text-slate-300"
+              >
+                Mode Draft
+              </Label>
+              <Select
+                value={draftMode}
+                onValueChange={(v) => setDraftMode(v as DraftMode)}
+              >
+                <SelectTrigger
+                  id="mode-select"
+                  className="min-h-[44px] w-full border-white/10 bg-[#090B10] text-sm text-white"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="border-white/10 bg-[#11151E] text-white">
+                  <SelectItem value="tournament">Tournament (10-Ban)</SelectItem>
+                  <SelectItem value="ranked">Ranked (6-Ban)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Sync Mode Radio Cards */}
+          <fieldset>
+            <legend className="mb-2.5 block text-xs font-medium text-slate-300">
+              Mode Sinkronisasi
+            </legend>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={syncMode === "offline"}
+                onClick={() => setSyncMode("offline")}
+                className={`flex min-h-[44px] items-start gap-3 rounded-lg border p-3.5 text-left transition-colors ${
                   syncMode === "offline"
-                    ? "border-[#2563EB] bg-[#2563EB]"
-                    : "border-slate-500"
+                    ? "border-[#2563EB] bg-[#2563EB]/10"
+                    : "border-white/10 bg-[#090B10] hover:border-white/20"
                 }`}
               >
-                {syncMode === "offline" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                )}
-              </span>
-              <span className="space-y-1">
-                <span className="block text-sm font-semibold text-white">
-                  Mode 1 PC
+                <span
+                  aria-hidden="true"
+                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                    syncMode === "offline"
+                      ? "border-[#2563EB] bg-[#2563EB]"
+                      : "border-slate-500"
+                  }`}
+                >
+                  {syncMode === "offline" && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                  )}
                 </span>
-                <span className="block text-xs leading-relaxed text-slate-400">
-                  Sinkronisasi lokal di browser yang sama (tanpa koneksi server luar).
+                <span className="space-y-1">
+                  <span className="block text-sm font-semibold text-white">
+                    Mode 1 PC
+                  </span>
+                  <span className="block text-xs leading-relaxed text-slate-400">
+                    Sinkronisasi lokal di browser yang sama (tanpa koneksi server luar).
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
 
-            <button
-              type="button"
-              role="radio"
-              aria-checked={syncMode === "realtime"}
-              onClick={() => setSyncMode("realtime")}
-              className={`flex min-h-[44px] items-start gap-3 rounded-lg border p-3.5 text-left transition-colors ${
-                syncMode === "realtime"
-                  ? "border-[#2563EB] bg-[#2563EB]/10"
-                  : "border-white/10 bg-[#090B10] hover:border-white/20"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+              <button
+                type="button"
+                role="radio"
+                aria-checked={syncMode === "realtime"}
+                onClick={() => setSyncMode("realtime")}
+                className={`flex min-h-[44px] items-start gap-3 rounded-lg border p-3.5 text-left transition-colors ${
                   syncMode === "realtime"
-                    ? "border-[#2563EB] bg-[#2563EB]"
-                    : "border-slate-500"
+                    ? "border-[#2563EB] bg-[#2563EB]/10"
+                    : "border-white/10 bg-[#090B10] hover:border-white/20"
                 }`}
               >
-                {syncMode === "realtime" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                )}
-              </span>
-              <span className="space-y-1">
-                <span className="block text-sm font-semibold text-white">
-                  Realtime Cloud
+                <span
+                  aria-hidden="true"
+                  className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                    syncMode === "realtime"
+                      ? "border-[#2563EB] bg-[#2563EB]"
+                      : "border-slate-500"
+                  }`}
+                >
+                  {syncMode === "realtime" && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                  )}
                 </span>
-                <span className="block text-xs leading-relaxed text-slate-400">
-                  Sinkronisasi lintas perangkat/PC lewat internet secara instan.
+                <span className="space-y-1">
+                  <span className="block text-sm font-semibold text-white">
+                    Realtime Cloud
+                  </span>
+                  <span className="block text-xs leading-relaxed text-slate-400">
+                    Sinkronisasi lintas perangkat/PC lewat internet secara instan.
+                  </span>
                 </span>
-              </span>
-            </button>
-          </div>
-        </fieldset>
-      </div>
+              </button>
+            </div>
+          </fieldset>
+        </CardContent>
+      </Card>
 
       {/* Right Column: Match Summary & OBS Output */}
-      <div className="flex flex-col justify-between gap-6 rounded-xl border border-white/10 bg-[#0E131D] p-6 lg:col-span-5">
-        <div>
-          <h2 className="mb-4 text-base font-semibold text-white">
+      <Card className="flex flex-col justify-between border-white/10 bg-[#0F131C] py-6 lg:col-span-5">
+        <CardHeader className="px-6 pb-2">
+          <CardTitle className="text-base font-semibold text-white">
             Ringkasan &amp; Output OBS
-          </h2>
+          </CardTitle>
+        </CardHeader>
 
+        <CardContent className="flex flex-1 flex-col justify-between gap-6 px-6">
           <dl className="divide-y divide-white/10 text-sm">
             <div className="flex items-center justify-between gap-4 py-2.5">
               <dt className="text-slate-400">Kode Room</dt>
@@ -264,151 +326,73 @@ export function RoomLauncher() {
               </dd>
             </div>
           </dl>
-        </div>
 
-        <div className="space-y-4">
-          <button
-            type="submit"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
-          >
-            Buka Panel Operator
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="space-y-4">
+            <Button
+              type="submit"
+              size="lg"
+              className="min-h-[44px] w-full bg-[#2563EB] text-sm font-semibold text-white hover:bg-blue-500"
+            >
+              Buka Panel Operator
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
 
-          <div className="space-y-3">
-            {/* 1. Overlay Draft Pick (Dengan Caster) */}
-            <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-slate-300">
-                Overlay Draft Pick (Dengan Caster)
-              </span>
-              <div className="rounded-md border border-white/10 bg-[#090B10] px-3 py-2 font-mono-data text-xs text-slate-300">
-                <p className="truncate">{overlayPath}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleCopyOverlay("draft")}
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-                >
-                  {copiedTarget === "draft" ? (
-                    <>
-                      <Check
-                        className="h-3.5 w-3.5 text-emerald-400"
-                        aria-hidden="true"
-                      />
-                      <span>Tersalin ✓</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Salin URL</span>
-                    </>
-                  )}
-                </button>
+            <Separator className="bg-white/10" />
 
-                <a
-                  href={overlayPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-                >
-                  <span>Pratinjau</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+            <div className="space-y-3">
+              {obsLinks.map((item) => (
+                <div key={item.key} className="space-y-1.5">
+                  <span className="block text-xs font-medium text-slate-300">
+                    {item.label}
+                  </span>
+                  <div className="rounded-md border border-white/10 bg-[#090B10] px-3 py-2 font-mono-data text-xs text-slate-300">
+                    <p className="truncate">{item.path}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleCopyOverlay(item.key)}
+                      className="min-h-[38px] flex-1 border-white/15 bg-[#090B10] text-xs font-medium text-slate-200 hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
+                    >
+                      {copiedTarget === item.key ? (
+                        <>
+                          <Check
+                            className="h-3.5 w-3.5 text-emerald-400"
+                            aria-hidden="true"
+                          />
+                          <span>Tersalin ✓</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Salin URL</span>
+                        </>
+                      )}
+                    </Button>
+
+                    <a
+                      href={`${item.path}&preview=1`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "sm" }),
+                        "min-h-[38px] border-white/15 bg-[#090B10] text-xs font-medium text-slate-200 hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
+                      )}
+                    >
+                      <span>Pratinjau</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* 2. Overlay Draft Pick (Tanpa Caster) */}
-            <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-slate-300">
-                Overlay Draft Pick (Tanpa Caster)
-              </span>
-              <div className="rounded-md border border-white/10 bg-[#090B10] px-3 py-2 font-mono-data text-xs text-slate-300">
-                <p className="truncate">{nocamOverlayPath}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleCopyOverlay("nocam")}
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-                >
-                  {copiedTarget === "nocam" ? (
-                    <>
-                      <Check
-                        className="h-3.5 w-3.5 text-emerald-400"
-                        aria-hidden="true"
-                      />
-                      <span>Tersalin ✓</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Salin URL</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={nocamOverlayPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-                >
-                  <span>Pratinjau</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            {/* 3. Overlay In-Game */}
-            <div className="space-y-1.5">
-              <span className="block text-xs font-medium text-slate-300">
-                Overlay In-Game
-              </span>
-              <div className="rounded-md border border-white/10 bg-[#090B10] px-3 py-2 font-mono-data text-xs text-slate-300">
-                <p className="truncate">{ingameOverlayPath}</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleCopyOverlay("ingame")}
-                  className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-                >
-                  {copiedTarget === "ingame" ? (
-                    <>
-                      <Check
-                        className="h-3.5 w-3.5 text-emerald-400"
-                        aria-hidden="true"
-                      />
-                      <span>Tersalin ✓</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Salin URL</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={ingameOverlayPath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md border border-white/15 bg-[#090B10] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
-                >
-                  <span>Pratinjau</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+            <StreamingCompatBar label="Siap Pakai di OBS, TikTok Live Studio & lainnya (1920×1080 · FPS 60)" />
           </div>
-
-          <div className="flex items-center gap-2 rounded-md border border-white/10 bg-[#090B10]/70 px-3 py-2 text-xs text-slate-400">
-            <Monitor className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-            <span>Browser Source · 1920 × 1080 · FPS 60</span>
-          </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </form>
   );
 }

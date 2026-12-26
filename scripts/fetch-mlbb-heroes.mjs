@@ -15,6 +15,23 @@ function normalizeKey(str) {
 }
 
 async function fetchFandomPortrait(heroName) {
+  try {
+    const pageUrl = `https://mobile-legends.fandom.com/api.php?action=query&prop=pageimages&pithumbsize=512&redirects=1&titles=${encodeURIComponent(
+      heroName
+    )}&format=json`;
+    const pageRes = await fetch(pageUrl, { signal: AbortSignal.timeout(8000) });
+    if (pageRes.ok) {
+      const pageJson = await pageRes.json();
+      const pages = pageJson?.query?.pages || {};
+      for (const page of Object.values(pages)) {
+        const thumb = page?.thumbnail?.source;
+        if (thumb) return thumb;
+      }
+    }
+  } catch {
+    // fallback to file title lookup
+  }
+
   const candidates = [
     `${heroName.replace(/\s+/g, "_")}_Portrait.png`,
     `${heroName.replace(/\s+/g, "_")}_Icon.png`,

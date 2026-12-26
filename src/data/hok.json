@@ -236,7 +236,8 @@
     "name": "Dr. Bian",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "DB"
+    "abbr": "DB",
+    "image": "/heroes/hok/dr-bian.webp"
   },
   {
     "id": "dun",
@@ -291,7 +292,8 @@
     "name": "Flowborn (Assassin)",
     "role": "jungle",
     "accent": "#38BDF8",
-    "abbr": "FA"
+    "abbr": "FA",
+    "image": "/heroes/hok/flowborn-assassin.webp"
   },
   {
     "id": "flowborn-mage",
@@ -314,7 +316,8 @@
     "name": "Flowborn (Roamer)",
     "role": "roam",
     "accent": "#3B82F6",
-    "abbr": "FR"
+    "abbr": "FR",
+    "image": "/heroes/hok/flowborn-roamer.webp"
   },
   {
     "id": "flowborn-tank",
@@ -609,7 +612,8 @@
     "name": "Meng Tian",
     "role": "clash",
     "accent": "#FB7185",
-    "abbr": "MT"
+    "abbr": "MT",
+    "image": "/heroes/hok/meng-tian.webp"
   },
   {
     "id": "meng-ya",

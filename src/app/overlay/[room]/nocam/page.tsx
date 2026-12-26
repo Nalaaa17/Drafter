@@ -4,6 +4,7 @@ import { Suspense, use, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { CustomDesignBackdrop } from "@/components/draft/CustomDesignBackdrop";
+import { OverlayPreviewBackBar } from "@/components/draft/OverlayPreviewBackBar";
 import { getDraftOrder, type DraftMode, type GameType } from "@/lib/draftOrder";
 import { getTeamInitials } from "@/lib/imageUtils";
 import {
@@ -206,7 +207,13 @@ function NoCamOverlayInner({ room }: { room: string }) {
         url={session.nocamCustomDesignUrl}
       />
 
-      {/* Top Symmetrical Draft Header Ribbon (Compact Width so In-Game Ban Slots Stay Visible) */}
+      <OverlayPreviewBackBar
+        room={room}
+        query={`game=${session.game_type}&mode=${session.draft_mode}&sync=${syncMode}`}
+        position="bottom-right"
+      />
+
+      {/* Top Symmetrical Draft Header Ribbon (Adjustable Width + Multi-line Wrap for Long Team Names) */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-6"
         style={
@@ -218,7 +225,10 @@ function NoCamOverlayInner({ room }: { room: string }) {
             : undefined
         }
       >
-        <div className="flex w-full max-w-[740px] items-start">
+        <div
+          className="flex w-full items-start"
+          style={{ maxWidth: `${session.nocamRibbonWidth}px` }}
+        >
           {/* Left Square Team Logo */}
           <div
             className={`overflow-hidden rounded-bl-xl ${
@@ -235,13 +245,13 @@ function NoCamOverlayInner({ room }: { room: string }) {
 
           {/* Left Team Bar + BO3/BO5 Pips */}
           <div
-            className={`flex h-12 min-w-0 flex-1 items-center justify-between gap-3 px-4 ${
+            className={`flex min-h-12 min-w-0 flex-1 items-center justify-between gap-2.5 px-3.5 py-1.5 ${
               hideFrame
                 ? "bg-transparent border-transparent [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
                 : "border-b-2 border-b-[#3B82F6] border-l border-white/10 bg-[#0F131C]/95"
             }`}
           >
-            <span className="truncate text-sm font-bold tracking-wide text-white uppercase xl:text-base">
+            <span className="break-words text-xs font-bold leading-tight tracking-wide text-white uppercase sm:text-sm xl:text-base">
               {session.blue_team_name}
             </span>
 
@@ -274,7 +284,7 @@ function NoCamOverlayInner({ room }: { room: string }) {
 
           {/* Right Team Bar + BO3/BO5 Pips */}
           <div
-            className={`flex h-12 min-w-0 flex-1 items-center justify-between gap-3 px-4 ${
+            className={`flex min-h-12 min-w-0 flex-1 items-center justify-between gap-2.5 px-3.5 py-1.5 ${
               hideFrame
                 ? "bg-transparent border-transparent [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]"
                 : "border-r border-b-2 border-white/10 border-b-[#E11D48] bg-[#0F131C]/95"
@@ -294,7 +304,7 @@ function NoCamOverlayInner({ room }: { room: string }) {
               })}
             </div>
 
-            <span className="truncate text-right text-sm font-bold tracking-wide text-white uppercase xl:text-base">
+            <span className="break-words text-right text-xs font-bold leading-tight tracking-wide text-white uppercase sm:text-sm xl:text-base">
               {session.red_team_name}
             </span>
           </div>

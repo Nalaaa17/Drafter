@@ -4,6 +4,7 @@ import { Suspense, use, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { CustomDesignBackdrop } from "@/components/draft/CustomDesignBackdrop";
+import { OverlayPreviewBackBar } from "@/components/draft/OverlayPreviewBackBar";
 import type { DraftMode, GameType } from "@/lib/draftOrder";
 import { getTeamInitials } from "@/lib/imageUtils";
 import {
@@ -164,6 +165,12 @@ function InGameOverlayInner({ room }: { room: string }) {
       <CustomDesignBackdrop
         enabled={session.ingameUseCustomDesign}
         url={session.ingameCustomDesignUrl}
+      />
+
+      <OverlayPreviewBackBar
+        room={room}
+        query={`game=${session.game_type}&mode=${session.draft_mode}&sync=${syncMode}`}
+        position="bottom-right"
       />
 
       {/* Unified Edge-to-Edge Top Broadcast Strip */}

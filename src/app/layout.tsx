@@ -1,7 +1,18 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, JetBrains_Mono, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Barlow_Condensed,
+  Geist,
+  JetBrains_Mono,
+  Manrope,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 import "./globals.css";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -48,10 +59,21 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${barlowCondensed.variable} ${manrope.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={cn(
+        "dark",
+        barlowCondensed.variable,
+        manrope.variable,
+        plusJakartaSans.variable,
+        jetbrainsMono.variable,
+        "font-sans",
+        geist.variable
+      )}
     >
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        <TooltipProvider>
+          <MotionProvider>{children}</MotionProvider>
+          <Toaster theme="dark" position="bottom-right" />
+        </TooltipProvider>
       </body>
     </html>
   );

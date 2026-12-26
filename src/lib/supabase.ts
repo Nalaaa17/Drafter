@@ -3,19 +3,23 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 let cachedClient: SupabaseClient | null = null;
 
 export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? "";
+
+  if (!url || !anonKey) return false;
+  if (url.includes("your-project-id.supabase.co")) return false;
+  if (anonKey === "your-supabase-anon-key") return false;
+
+  return url.startsWith("http://") || url.startsWith("https://");
 }
 
 export function getSupabaseClient(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!url || !anonKey) {
+  if (!isSupabaseConfigured()) {
     return null;
   }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.trim();
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!.trim();
 
   if (!cachedClient) {
     cachedClient = createClient(url, anonKey);

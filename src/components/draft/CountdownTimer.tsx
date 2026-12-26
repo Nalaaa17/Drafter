@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface CountdownTimerProps {
   timerEndAt: string | null;
@@ -92,24 +93,27 @@ export function CountdownTimer({
         {(onTogglePause || onReset) && (
           <div className="flex items-center gap-2">
             {onTogglePause && (
-              <button
+              <Button
                 type="button"
+                size="sm"
                 onClick={onTogglePause}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--blue-team)] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500"
+                className="min-h-[36px] bg-[#2563EB] text-xs font-semibold text-white hover:bg-blue-500"
               >
                 {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                 {isPaused ? "Start" : "Pause"}
-              </button>
+              </Button>
             )}
             {onReset && (
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={onReset}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-rack)] bg-[var(--bg-panel)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition hover:text-white"
+                className="min-h-[36px] border border-white/10 text-xs font-semibold"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset Timer
-              </button>
+              </Button>
             )}
           </div>
         )}

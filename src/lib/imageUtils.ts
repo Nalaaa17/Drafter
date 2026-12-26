@@ -121,3 +121,60 @@ export function compressOverlayDesignToDataUrl(file: File): Promise<string> {
     reader.readAsDataURL(file);
   });
 }
+
+/**
+ * Compresses an image File to a WebP Blob (maxWidth x maxHeight) for upload
+ * to Supabase Storage while preserving alpha transparency.
+ */
+export function compressImageToWebpBlob(
+  file: File,
+  maxWidth = 256,
+  maxHeight = 256
+): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    if (!ALLOWED_IMAGE_MIME_TYPES.has(file.type)) {
+      reject(new Error("Format harus PNG, JPG, atau WEBP."));
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      reject(new Error("Ukuran file maksimal 10 MB."));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("File bukan gambar yang valid."));
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width, maxHeight / img.height);
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Browser tidak mendukung pemrosesan kanvas."));
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              reject(new Error("Gagal mengonversi gambar ke WebP."));
+              return;
+            }
+            resolve(blob);
+          },
+          "image/webp",
+          0.86
+        );
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}

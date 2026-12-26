@@ -1,13 +1,22 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Check,
   Image as ImageIcon,
   LayoutPanelLeft,
   Monitor,
   RefreshCw,
 } from "lucide-react";
-import { ObsGuideCopy } from "@/components/lobby/ObsGuideCopy";
+import { STREAMING_APPS } from "@/lib/streamingApps";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 const OVERLAY_MODES = [
   {
@@ -44,7 +53,7 @@ const FEATURES = [
     icon: Monitor,
     title: "3 Kanvas 1920×1080 Transparan",
     description:
-      "Langsung masukkan ke Browser Source OBS Studio tanpa green screen, mulai dari fase draft hingga siaran in-game.",
+      "Langsung masukkan ke Browser Source atau Link Source tanpa green screen, mulai dari fase draft hingga siaran in-game.",
   },
   {
     icon: LayoutPanelLeft,
@@ -71,13 +80,13 @@ const WORKFLOW_STEPS = [
     step: "01",
     title: "Buat Room di Studio",
     description:
-      "Tentukan kode room, pilih game (MLBB / HoK) dan format draft, lalu salin link overlay yang dibutuhkan.",
+      "Tentukan kode room, pilih game (MLBB / HoK) dan format draft, lalu salin tautan overlay yang dibutuhkan.",
   },
   {
     step: "02",
-    title: "Pasang di OBS Studio",
+    title: "Pasang di Aplikasi Live",
     description:
-      "Tambahkan URL Draft Pick, Tanpa Cam, atau In-Game ke Browser Source 1920×1080 dengan latar transparan.",
+      "Tambahkan URL overlay ke Browser Source, Link Source, atau Web Input (1920×1080 transparan) di aplikasi streaming Anda.",
   },
   {
     step: "03",
@@ -85,6 +94,38 @@ const WORKFLOW_STEPS = [
     description:
       "Atur ban, pick, swap hero, timer, skor seri, serta logo turnamen secara real-time dari Panel Operator.",
   },
+];
+
+const HERO_BLUE_BANS = [
+  { name: "Valentina", img: "/heroes/mlbb/valentina.webp" },
+  { name: "Zhuxin", img: "/heroes/mlbb/zhuxin.webp" },
+  { name: "Joy", img: "/heroes/mlbb/joy.webp" },
+  { name: "Harith", img: "/heroes/mlbb/harith.webp" },
+  { name: "Mathilda", img: "/heroes/mlbb/mathilda.webp" },
+];
+
+const HERO_RED_BANS = [
+  { name: "Suyou", img: "/heroes/mlbb/suyou.webp" },
+  { name: "Lukas", img: "/heroes/mlbb/lukas.webp" },
+  { name: "Kalea", img: "/heroes/mlbb/kalea.webp" },
+  { name: "Nolan", img: "/heroes/mlbb/nolan.webp" },
+  { name: "Chip", img: "/heroes/mlbb/chip.webp" },
+];
+
+const HERO_BLUE_PICKS = [
+  { name: "Tigreal", img: "/heroes/mlbb/tigreal.webp" },
+  { name: "Kagura", img: "/heroes/mlbb/kagura.webp" },
+  { name: "Fanny", img: "/heroes/mlbb/fanny.webp" },
+  { name: "Beatrix", img: "/heroes/mlbb/beatrix.webp" },
+  { name: "Chou", img: "/heroes/mlbb/chou.webp" },
+];
+
+const HERO_RED_PICKS = [
+  { name: "Khufra", img: "/heroes/mlbb/khufra.webp" },
+  { name: "Ling", img: "/heroes/mlbb/ling.webp" },
+  { name: "Lunox", img: "/heroes/mlbb/lunox.webp" },
+  { name: "Claude", img: "/heroes/mlbb/claude.webp" },
+  { name: "Arlott", img: "/heroes/mlbb/arlott.webp" },
 ];
 
 function OverlayMiniPreview({ type }: { type: "draft" | "nocam" | "ingame" }) {
@@ -228,16 +269,25 @@ export default function HomePage() {
               Fitur
             </a>
             <a
-              href="#obs-setup"
+              href="#kompatibilitas"
               className="inline-flex min-h-[44px] items-center transition-colors hover:text-white"
             >
-              Cara Kerja OBS
+              Kompatibilitas
+            </a>
+            <a
+              href="#cara-kerja"
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-white"
+            >
+              Cara Kerja
             </a>
           </nav>
 
           <Link
             href="/studio"
-            className="inline-flex min-h-[40px] shrink-0 items-center rounded-md bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-slate-200 sm:px-4 sm:text-sm"
+            className={cn(
+              buttonVariants(),
+              "min-h-[40px] shrink-0 bg-white text-zinc-950 hover:bg-slate-200"
+            )}
           >
             Buka Studio
           </Link>
@@ -245,58 +295,187 @@ export default function HomePage() {
       </header>
 
       <main>
-        {/* Hero Section (Centered) */}
-        <section className="mx-auto max-w-4xl px-4 pt-20 pb-20 text-center sm:px-6 sm:pt-28 sm:pb-24">
-          <p className="mb-5 text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase sm:text-xs">
-            DRAFTER FOR OBS STUDIO
-          </p>
+        {/* Hero Section (Centered Editorial + Full-Width Broadcast Frame) */}
+        <section
+          className="relative overflow-hidden px-4 pt-14 pb-16 sm:px-6 sm:pt-20 sm:pb-24"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 75% 45% at 50% 0%, rgba(37, 99, 235, 0.13), transparent 70%)",
+          }}
+        >
+          <div className="mx-auto max-w-3xl text-center">
+            <h1 className="mx-auto mb-5 text-3xl font-bold tracking-tight text-white leading-[1.1] sm:text-5xl md:text-[54px]">
+              Overlay Turnamen MOBA
+              <br />
+              untuk <span className="text-[#3B82F6]">Siaran Live.</span>
+            </h1>
 
-          <h1 className="mx-auto mb-6 max-w-3xl text-3xl font-bold tracking-tight text-white leading-[1.12] sm:text-5xl md:text-[56px]">
-            Draft Pick &amp; In-Game Overlay Turnamen MOBA untuk{" "}
-            <span className="text-[#2563EB]">OBS Studio.</span>
-          </h1>
+            <p className="mx-auto mb-8 max-w-[58ch] text-base leading-relaxed text-slate-400 sm:text-lg">
+              Kendalikan Draft Pick, skor seri, timer, dan In-Game HUD transparan 1920×1080 secara real-time di OBS, TikTok Live Studio, Streamlabs, PRISM Live, dan vMix.
+            </p>
 
-          <p className="mx-auto mb-10 max-w-[58ch] text-base leading-relaxed text-slate-400 sm:text-lg">
-            Satu panel operator untuk mengendalikan 3 layar siaran 1920×1080 transparan: Draft Pick penuh, Draft Tanpa Cam, hingga pita atas In-Game tanpa bocor klik ke live stream.
-          </p>
-
-          <div className="flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <Link
-              href="/studio"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500 sm:w-auto"
-            >
-              Mulai Buat Room
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href="#obs-setup"
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-white/15 bg-[#0E131D] px-6 py-3 text-sm font-medium text-slate-100 transition-colors hover:border-white/25 hover:bg-white/[0.05] sm:w-auto"
-            >
-              Lihat Dokumentasi OBS
-            </a>
+            <div className="flex items-center justify-center">
+              <Link
+                href="/studio"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "min-h-[44px] bg-[#2563EB] px-7 text-sm font-semibold text-white hover:bg-blue-500"
+                )}
+              >
+                Mulai Buat Room
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          {/* Minimalist Checklist */}
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400 sm:text-sm">
-            <li className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              <span>3 Mode Overlay 1920×1080</span>
-            </li>
-            <li aria-hidden="true" className="hidden text-slate-600 sm:inline">
-              ·
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              <span>Branding Logo &amp; Sponsor</span>
-            </li>
-            <li aria-hidden="true" className="hidden text-slate-600 sm:inline">
-              ·
-            </li>
-            <li className="inline-flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              <span>Sinkronisasi Instan</span>
-            </li>
-          </ul>
+          {/* Wide Broadcast Showcase Frame */}
+          <div className="mx-auto mt-12 max-w-5xl">
+            <div className="rounded-2xl border border-white/10 bg-[#0D111A] p-2.5 sm:p-3.5">
+              {/* Top Window Status Bar */}
+              <div className="mb-2.5 flex items-center justify-between px-2 text-[11px] text-slate-400">
+                <span className="font-mono-data tracking-wide">
+                  1920×1080 · TRANSPARENT OVERLAY
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono-data text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  LIVE SYNC
+                </span>
+              </div>
+
+              {/* Simulated 16:9 Broadcast Draft Overlay */}
+              <div className="rounded-xl border border-white/10 bg-[#090B10] p-3 sm:p-5 space-y-3">
+                {/* Team Bars & Ban Slots Row */}
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-6">
+                  {/* Blue Team + Bans */}
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-md border border-white/10 border-l-2 border-l-[#3B82F6] bg-[#11151E] px-3 py-2">
+                      <span className="truncate text-xs font-bold tracking-wide text-white uppercase sm:text-sm">
+                        BLUE TEAM
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono-data text-[10px] text-slate-400">
+                          BO5
+                        </span>
+                        <span className="flex gap-1">
+                          <span className="h-3.5 w-1.5 rounded-[2px] bg-[#3B82F6]" />
+                          <span className="h-3.5 w-1.5 rounded-[2px] bg-white/15" />
+                          <span className="h-3.5 w-1.5 rounded-[2px] bg-white/15" />
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="hidden items-center gap-1 sm:flex">
+                      {HERO_BLUE_BANS.map((hero) => (
+                        <div
+                          key={`hero-b-ban-${hero.name}`}
+                          className="relative h-8 w-8 overflow-hidden rounded border border-white/10 bg-[#10131A]"
+                        >
+                          <img
+                            src={hero.img}
+                            alt={hero.name}
+                            className="h-full w-full object-cover object-top grayscale brightness-75"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Red Bans + Red Team */}
+                  <div className="flex items-center justify-between gap-2.5">
+                    <div className="hidden items-center gap-1 sm:flex">
+                      {HERO_RED_BANS.map((hero) => (
+                        <div
+                          key={`hero-r-ban-${hero.name}`}
+                          className="relative h-8 w-8 overflow-hidden rounded border border-white/10 bg-[#10131A]"
+                        >
+                          <img
+                            src={hero.img}
+                            alt={hero.name}
+                            className="h-full w-full object-cover object-top grayscale brightness-75"
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-md border border-white/10 border-r-2 border-r-[#E11D48] bg-[#11151E] px-3 py-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="flex gap-1">
+                          <span className="h-3.5 w-1.5 rounded-[2px] bg-white/15" />
+                          <span className="h-3.5 w-1.5 rounded-[2px] bg-white/15" />
+                          <span className="h-3.5 w-1.5 rounded-[2px] bg-white/15" />
+                        </span>
+                        <span className="font-mono-data text-[10px] text-slate-400">
+                          BO5
+                        </span>
+                      </div>
+                      <span className="truncate text-right text-xs font-bold tracking-wide text-white uppercase sm:text-sm">
+                        RED TEAM
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5v5 Hero Portraits + Center Timer */}
+                <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[1fr_116px_1fr]">
+                  {/* Blue 5 Picks */}
+                  <div className="grid grid-cols-5 gap-2">
+                    {HERO_BLUE_PICKS.map((hero) => (
+                      <div
+                        key={`hero-b-pick-${hero.name}`}
+                        className="relative flex h-24 items-end justify-center overflow-hidden rounded-lg border border-white/10 bg-[#10131A] sm:h-28"
+                      >
+                        <img
+                          src={hero.img}
+                          alt={hero.name}
+                          className="absolute inset-0 h-full w-full object-cover object-top"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#090B10] via-[#090B10]/70 to-transparent"
+                        />
+                        <span className="relative z-10 pb-1.5 text-[10px] font-semibold text-white sm:text-xs">
+                          {hero.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Center Timer Block */}
+                  <div className="flex flex-row items-center justify-center gap-3 rounded-lg border border-white/10 bg-[#11151E] px-3 py-2 lg:flex-col lg:gap-1.5">
+                    <span className="font-mono-data text-2xl font-bold leading-none text-white sm:text-3xl">
+                      24
+                    </span>
+                    <span className="rounded bg-[#2563EB] px-2 py-0.5 font-mono-data text-[10px] font-semibold tracking-wider text-white uppercase">
+                      BLUE PICK 3
+                    </span>
+                  </div>
+
+                  {/* Red 5 Picks */}
+                  <div className="grid grid-cols-5 gap-2">
+                    {HERO_RED_PICKS.map((hero) => (
+                      <div
+                        key={`hero-r-pick-${hero.name}`}
+                        className="relative flex h-24 items-end justify-center overflow-hidden rounded-lg border border-white/10 bg-[#10131A] sm:h-28"
+                      >
+                        <img
+                          src={hero.img}
+                          alt={hero.name}
+                          className="absolute inset-0 h-full w-full object-cover object-top"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#090B10] via-[#090B10]/70 to-transparent"
+                        />
+                        <span className="relative z-10 pb-1.5 text-[10px] font-semibold text-white sm:text-xs">
+                          {hero.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* 3 MODE OVERLAY */}
@@ -308,7 +487,7 @@ export default function HomePage() {
                   3 MODE OVERLAY SIARAN
                 </h2>
                 <p className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-                  Satu Room, Tiga Layar Siap Pakai di OBS
+                  Satu Room, Tiga Layar Siap Pakai di Aplikasi Live
                 </p>
               </div>
               <Link
@@ -322,34 +501,38 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {OVERLAY_MODES.map((item) => (
-                <div
+                <Card
                   key={item.number}
-                  className="flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-[#0E131D] p-5"
+                  className="border-white/10 bg-[#0F131C] py-5"
                 >
-                  <div className="space-y-4">
+                  <CardHeader className="px-5 pb-0">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-mono-data text-xs font-semibold ${item.accent}`}
                       >
                         {item.number}
                       </span>
-                      <span className="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono-data text-[10px] font-medium text-slate-300 uppercase">
+                      <Badge
+                        variant="outline"
+                        className="border-white/10 bg-[#090B10] font-mono-data text-[10px] font-medium text-slate-300 uppercase"
+                      >
                         {item.tag}
-                      </span>
+                      </Badge>
                     </div>
+                  </CardHeader>
 
+                  <CardContent className="space-y-4 px-5">
                     <OverlayMiniPreview type={item.preview} />
-
                     <div className="space-y-1.5">
-                      <h3 className="text-base font-semibold text-white">
+                      <CardTitle className="text-base font-semibold text-white">
                         {item.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-slate-400">
+                      </CardTitle>
+                      <CardDescription className="text-sm leading-relaxed text-slate-400">
                         {item.description}
-                      </p>
+                      </CardDescription>
                     </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </div>
@@ -366,56 +549,107 @@ export default function HomePage() {
               {FEATURES.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <div
+                  <Card
                     key={feature.title}
-                    className="rounded-xl border border-white/10 bg-[#0E131D] p-6"
+                    className="border-white/10 bg-[#0F131C] py-6"
                   >
-                    <Icon
-                      className="mb-4 h-5 w-5 text-blue-400"
-                      aria-hidden="true"
-                    />
-                    <h3 className="mb-2 text-base font-semibold text-white">
-                      {feature.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-400">
-                      {feature.description}
-                    </p>
-                  </div>
+                    <CardContent className="px-6">
+                      <Icon
+                        className="mb-4 h-5 w-5 text-blue-400"
+                        aria-hidden="true"
+                      />
+                      <CardTitle className="mb-2 text-base font-semibold text-white">
+                        {feature.title}
+                      </CardTitle>
+                      <CardDescription className="text-sm leading-relaxed text-slate-400">
+                        {feature.description}
+                      </CardDescription>
+                    </CardContent>
+                  </Card>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* CARA KERJA */}
-        <section id="obs-setup" className="border-t border-white/10">
+        {/* KOMPATIBEL DI MANA SAJA */}
+        <section id="kompatibilitas" className="border-t border-white/10">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="mb-8 max-w-2xl space-y-2">
               <h2 className="text-xs font-semibold tracking-[0.16em] text-slate-400 uppercase">
-                CARA KERJA
+                KOMPATIBEL DI MANA SAJA
               </h2>
-              <ObsGuideCopy />
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                Satu URL overlay transparan (<span className="font-mono-data text-white">1920×1080</span>), langsung jalan di berbagai software streaming tanpa plugin tambahan.
+              </p>
             </div>
+
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+              {STREAMING_APPS.map((app) => (
+                <Card
+                  key={app.name}
+                  className="group border-white/10 bg-[#0F131C] py-5 transition-colors hover:border-white/25"
+                >
+                  <CardContent className="flex flex-col items-center justify-center gap-3 px-4 text-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-[#090B10] p-2">
+                      <img
+                        src={app.icon}
+                        alt={app.name}
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 object-contain opacity-85 transition-opacity group-hover:opacity-100"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-sm font-semibold text-white">
+                        {app.name}
+                      </h3>
+                      <Badge
+                        variant="outline"
+                        className="border-white/10 bg-[#090B10] font-mono-data text-[10px] font-medium text-slate-300"
+                      >
+                        {app.sourceType}
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <p className="mt-5 text-xs text-slate-400">
+              Atur ukuran source ke 1920×1080 dan letakkan di atas layer Game Capture.
+            </p>
+          </div>
+        </section>
+
+        {/* CARA KERJA */}
+        <section id="cara-kerja" className="border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+            <h2 className="mb-8 text-xs font-semibold tracking-[0.16em] text-slate-400 uppercase">
+              CARA KERJA
+            </h2>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
               {WORKFLOW_STEPS.map((item) => (
-                <div
+                <Card
                   key={item.step}
-                  className="rounded-xl border border-white/10 bg-[#0E131D] p-6"
+                  className="border-white/10 bg-[#0F131C] py-6"
                 >
-                  <div className="mb-3 flex items-center gap-2 text-base font-semibold text-white">
-                    <span className="font-mono-data text-sm font-semibold text-[#2563EB]">
-                      {item.step}
-                    </span>
-                    <span className="text-slate-600" aria-hidden="true">
-                      /
-                    </span>
-                    <h3>{item.title}</h3>
-                  </div>
-                  <p className="text-sm leading-relaxed text-slate-400">
-                    {item.description}
-                  </p>
-                </div>
+                  <CardContent className="px-6">
+                    <div className="mb-3 flex items-center gap-2 text-base font-semibold text-white">
+                      <span className="font-mono-data text-sm font-semibold text-[#2563EB]">
+                        {item.step}
+                      </span>
+                      <span className="text-slate-600" aria-hidden="true">
+                        /
+                      </span>
+                      <h3>{item.title}</h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-slate-400">
+                      {item.description}
+                    </p>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </div>

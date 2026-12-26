@@ -13,6 +13,15 @@ const TITLE_ALIASES = {
   dolya: ["Dolia", "Dolya"],
   "shi-zhen": ["Shi"],
   "gao-changgong": ["Prince of Lanling"],
+  "dr-bian": ["Dr Bian", "Dr. Bian"],
+  "flowborn-roamer": ["Flowborn"],
+  "flowborn-assassin": ["Flowborn"],
+};
+
+const DIRECT_PORTRAIT_URLS = {
+  "meng-tian": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/527/527.jpg",
+  "shen-mengxi": "https://game.gtimg.cn/images/yxzj/img201606/heroimg/312/312.jpg",
+  shadow: "https://game.gtimg.cn/images/yxzj/img201606/heroimg/582/582.jpg",
 };
 
 function getCandidateTitles(hero) {
@@ -116,12 +125,14 @@ async function main() {
         const outFile = path.join(OUT_DIR, `${hero.id}.webp`);
         const publicPath = `/heroes/hok/${hero.id}.webp`;
 
-        let imgUrl = "";
-        for (const t of getCandidateTitles(hero)) {
-          const found = thumbByTitle.get(t.toLowerCase());
-          if (found) {
-            imgUrl = found;
-            break;
+        let imgUrl = DIRECT_PORTRAIT_URLS[hero.id] || "";
+        if (!imgUrl) {
+          for (const t of getCandidateTitles(hero)) {
+            const found = thumbByTitle.get(t.toLowerCase());
+            if (found) {
+              imgUrl = found;
+              break;
+            }
           }
         }
 

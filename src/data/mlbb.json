@@ -260,7 +260,8 @@
     "name": "Dori",
     "role": "mid",
     "accent": "#E879F9",
-    "abbr": "DO"
+    "abbr": "DO",
+    "image": "/heroes/mlbb/dori.webp"
   },
   {
     "id": "dyrroth",
@@ -899,7 +900,8 @@
     "name": "Sora",
     "role": "exp",
     "accent": "#FB7185",
-    "abbr": "SO"
+    "abbr": "SO",
+    "image": "/heroes/mlbb/sora.webp"
   },
   {
     "id": "sun",

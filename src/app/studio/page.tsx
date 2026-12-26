@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { RecentRooms } from "@/components/lobby/RecentRooms";
 import { RoomLauncher } from "@/components/lobby/RoomLauncher";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function StudioPage() {
   return (
@@ -24,7 +26,10 @@ export default function StudioPage() {
 
           <Link
             href="/"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-white/15 bg-[#0E131D] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.05]"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "min-h-[40px] border-white/15 bg-[#0F131C] text-xs font-medium text-slate-200 hover:border-white/25 hover:bg-white/[0.05]"
+            )}
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Kembali ke Beranda
