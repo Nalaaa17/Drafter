@@ -43,7 +43,8 @@ export function RecentRooms() {
 
       <ul className="divide-y divide-white/10">
         {rooms.map((room) => {
-          const query = `game=${room.game_type}&mode=${room.draft_mode}`;
+          const syncParam = room.sync_mode === "realtime" ? "realtime" : "offline";
+          const query = `game=${room.game_type}&mode=${room.draft_mode}&sync=${syncParam}`;
           return (
             <li
               key={room.room_code}
@@ -58,7 +59,8 @@ export function RecentRooms() {
                     variant="outline"
                     className="border-white/10 bg-[#090B10] font-mono-data text-[10px] text-slate-400 uppercase"
                   >
-                    {room.game_type} · {room.draft_mode}
+                    {room.game_type} · {room.draft_mode} ·{" "}
+                    {syncParam === "realtime" ? "cloud" : "1-pc"}
                   </Badge>
                 </div>
                 <div className="mt-0.5 truncate text-xs text-slate-400">
@@ -77,7 +79,7 @@ export function RecentRooms() {
                   Operator
                 </Link>
                 <a
-                  href={`/overlay/${room.room_code}?${query}`}
+                  href={`/overlay/${room.room_code}?${query}&preview=1`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(

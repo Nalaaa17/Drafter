@@ -254,7 +254,7 @@ export default function HomePage() {
 
           <nav
             aria-label="Navigasi utama"
-            className="flex items-center gap-5 text-xs font-medium text-slate-400 sm:gap-8 sm:text-sm"
+            className="hidden items-center gap-6 text-sm font-medium text-slate-400 md:flex lg:gap-8"
           >
             <a
               href="#overlay-modes"

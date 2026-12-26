@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, use, useEffect, useMemo, useState } from "react";
+import { Suspense, use, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -17,6 +17,15 @@ import { TournamentSettingsPanel } from "@/components/control/TournamentSettings
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -86,8 +95,10 @@ function ControlRoomInner({ room }: { room: string }) {
     syncMode === "realtime" ? "reconnecting" : "offline"
   );
   const [activeTab, setActiveTab] = useState<"draft" | "branding">("draft");
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const [swapMode, setSwapMode] = useState(false);
   const [swapOrigin, setSwapOrigin] = useState<{
@@ -103,20 +114,17 @@ function ControlRoomInner({ room }: { room: string }) {
         const gameChanged = saved.game_type !== game;
         const modeChanged = saved.draft_mode !== mode;
         if (gameChanged || modeChanged) {
+          const nextOrder = getDraftOrder(mode);
           const updated: DraftSessionState = {
             ...saved,
             game_type: game,
             draft_mode: mode,
-            ...(gameChanged
-              ? {
-                  bans: { blue: [], red: [] },
-                  picks: { blue: [], red: [] },
-                  current_phase: 0,
-                  timer_end_at: null,
-                  is_paused: true,
-                  remaining_seconds: 30,
-                }
-              : {}),
+            bans: { blue: [], red: [] },
+            picks: { blue: [], red: [] },
+            current_phase: 0,
+            timer_end_at: null,
+            is_paused: true,
+            remaining_seconds: nextOrder[0]?.durationSec ?? 30,
             updated_at: new Date().toISOString(),
           };
           setSession(updated);
@@ -168,6 +176,7 @@ function ControlRoomInner({ room }: { room: string }) {
       : null;
 
   const banSlots = session.draft_mode === "tournament" ? 5 : 3;
+  const maxScore = session.bestOf === 3 ? 2 : 3;
 
   const bannedSet = useMemo(
     () => new Set([...session.bans.blue, ...session.bans.red]),
@@ -197,6 +206,7 @@ function ControlRoomInner({ room }: { room: string }) {
     if (!currentStep || bannedSet.has(hero.id) || pickedSet.has(hero.id)) return;
     setSwapMode(false);
     setSwapOrigin(null);
+    setSearch("");
 
     const nextBans = {
       blue: [...session.bans.blue],
@@ -222,6 +232,7 @@ function ControlRoomInner({ room }: { room: string }) {
       picks: nextPicks,
       current_phase: nextPhase,
       remaining_seconds: nextStep ? nextStep.durationSec : 0,
+      is_paused: nextStep ? session.is_paused : true,
       timer_end_at:
         !session.is_paused && nextStep
           ? new Date(Date.now() + nextStep.durationSec * 1000).toISOString()
@@ -266,6 +277,7 @@ function ControlRoomInner({ room }: { room: string }) {
 
     const prevPhase = session.current_phase - 1;
     const prevStep = draftOrder[prevPhase];
+    if (!prevStep) return;
     const nextBans = { blue: [...session.bans.blue], red: [...session.bans.red] };
     const nextPicks = { blue: [...session.picks.blue], red: [...session.picks.red] };
 
@@ -355,6 +367,59 @@ function ControlRoomInner({ room }: { room: string }) {
   const nocamOverlayUrl = `/overlay/${room}/nocam?${overlayQuery}`;
   const ingameOverlayUrl = `/overlay/${room}/ingame?${overlayQuery}`;
 
+  // Operator keyboard shortcuts (Space: Start/Pause, /: Focus Search, Ctrl+Z: Undo, Esc: Clear/Exit)
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (activeTab !== "draft" || resetDialogOpen) return;
+
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+
+      if (e.key === "Escape") {
+        if (swapMode) {
+          setSwapMode(false);
+          setSwapOrigin(null);
+          return;
+        }
+        if (document.activeElement === searchInputRef.current || search) {
+          setSearch("");
+          searchInputRef.current?.blur();
+          return;
+        }
+      }
+
+      const isTyping =
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
+        Boolean(target?.isContentEditable);
+
+      if (isTyping) return;
+
+      if (e.code === "Space") {
+        if (tag === "button" || tag === "a") return;
+        e.preventDefault();
+        handleToggleTimer();
+        return;
+      }
+
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        handleUndo();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
+
   return (
     <div className="min-h-screen bg-[var(--bg-obsidian)] text-[var(--ink-primary)] p-4 sm:p-6">
       <div className="mx-auto max-w-6xl space-y-5">
@@ -404,13 +469,13 @@ function ControlRoomInner({ room }: { room: string }) {
           <TabsList className="border border-white/10 bg-[#0F131C] p-1">
             <TabsTrigger
               value="draft"
-              className="min-h-[36px] px-4 text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+              className="min-h-[36px] px-4 text-xs font-semibold data-active:bg-[#2563EB] data-active:text-white dark:data-active:bg-[#2563EB] dark:data-active:text-white"
             >
               Kontrol Draft
             </TabsTrigger>
             <TabsTrigger
               value="branding"
-              className="min-h-[36px] px-4 text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+              className="min-h-[36px] px-4 text-xs font-semibold data-active:bg-[#2563EB] data-active:text-white dark:data-active:bg-[#2563EB] dark:data-active:text-white"
             >
               Overlay &amp; Branding
             </TabsTrigger>
@@ -457,6 +522,7 @@ function ControlRoomInner({ room }: { room: string }) {
                       type="button"
                       variant="secondary"
                       size="sm"
+                      disabled={session.blue_score <= 0}
                       onClick={() =>
                         commit({
                           ...session,
@@ -474,8 +540,12 @@ function ControlRoomInner({ room }: { room: string }) {
                       type="button"
                       variant="secondary"
                       size="sm"
+                      disabled={session.blue_score >= maxScore}
                       onClick={() =>
-                        commit({ ...session, blue_score: session.blue_score + 1 })
+                        commit({
+                          ...session,
+                          blue_score: Math.min(maxScore, session.blue_score + 1),
+                        })
                       }
                       className="min-h-[40px] border border-white/10 font-mono-data text-sm"
                     >
@@ -539,16 +609,53 @@ function ControlRoomInner({ room }: { room: string }) {
                     >
                       Tukar Sisi
                     </Button>
-                    <Button
-                      type="button"
-                      variant="destructive"
-                      size="sm"
-                      onClick={handleResetDraft}
-                      className="min-h-[36px] text-xs font-semibold"
+                    <Dialog
+                      open={resetDialogOpen}
+                      onOpenChange={setResetDialogOpen}
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      Reset Draft
-                    </Button>
+                      <DialogTrigger
+                        render={
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            size="sm"
+                            className="min-h-[36px] text-xs font-semibold"
+                          >
+                            <RotateCcw className="h-3.5 w-3.5" />
+                            Reset Draft
+                          </Button>
+                        }
+                      />
+                      <DialogContent className="border-white/10 bg-[#0F131C] text-white">
+                        <DialogHeader>
+                          <DialogTitle>Reset Semua Ban &amp; Pick?</DialogTitle>
+                          <DialogDescription className="text-slate-400">
+                            Seluruh pilihan hero Ban &amp; Pick pada draft saat ini akan dikosongkan dan timer kembali ke awal. Nama tim, skor seri, dan logo tetap tersimpan.
+                          </DialogDescription>
+                        </DialogHeader>
+                        <DialogFooter className="gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setResetDialogOpen(false)}
+                            className="border-white/15 bg-[#090B10] text-xs"
+                          >
+                            Batal
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            onClick={() => {
+                              handleResetDraft();
+                              setResetDialogOpen(false);
+                            }}
+                            className="text-xs font-semibold"
+                          >
+                            Ya, Reset Draft
+                          </Button>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </CardContent>
               </Card>
@@ -575,6 +682,7 @@ function ControlRoomInner({ room }: { room: string }) {
                       type="button"
                       variant="secondary"
                       size="sm"
+                      disabled={session.red_score <= 0}
                       onClick={() =>
                         commit({
                           ...session,
@@ -592,8 +700,12 @@ function ControlRoomInner({ room }: { room: string }) {
                       type="button"
                       variant="secondary"
                       size="sm"
+                      disabled={session.red_score >= maxScore}
                       onClick={() =>
-                        commit({ ...session, red_score: session.red_score + 1 })
+                        commit({
+                          ...session,
+                          red_score: Math.min(maxScore, session.red_score + 1),
+                        })
                       }
                       className="min-h-[40px] border border-white/10 font-mono-data text-sm"
                     >
@@ -781,10 +893,11 @@ function ControlRoomInner({ room }: { room: string }) {
               <div className="relative min-w-[220px] flex-1">
                 <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <Input
+                  ref={searchInputRef}
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Cari hero..."
+                  placeholder="Cari hero... (tekan / untuk fokus)"
                   className="min-h-[44px] border-white/10 bg-[#090B10] pl-9 text-sm text-white placeholder:text-slate-500"
                 />
               </div>
@@ -809,25 +922,45 @@ function ControlRoomInner({ room }: { room: string }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
-              {filteredHeroes.map((hero) => {
-                const statusVal = bannedSet.has(hero.id)
-                  ? "banned"
-                  : pickedSet.has(hero.id)
-                    ? "picked"
-                    : "available";
-                return (
-                  <HeroCard
-                    key={hero.id}
-                    variant="control"
-                    hero={hero}
-                    status={statusVal}
-                    disabled={!currentStep}
-                    onSelect={handleSelectHero}
-                  />
-                );
-              })}
-            </div>
+            {filteredHeroes.length === 0 ? (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-white/10 bg-[#090B10] py-10 text-center">
+                <p className="text-sm text-slate-400">
+                  Hero tidak ditemukan untuk pencarian saat ini.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSearch("");
+                    setRoleFilter("all");
+                  }}
+                  className="border-white/15 bg-[#0F131C] text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white"
+                >
+                  Reset Filter
+                </Button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:grid-cols-5">
+                {filteredHeroes.map((hero) => {
+                  const statusVal = bannedSet.has(hero.id)
+                    ? "banned"
+                    : pickedSet.has(hero.id)
+                      ? "picked"
+                      : "available";
+                  return (
+                    <HeroCard
+                      key={hero.id}
+                      variant="control"
+                      hero={hero}
+                      status={statusVal}
+                      disabled={!currentStep}
+                      onSelect={handleSelectHero}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </CardContent>
         </Card>
           </TabsContent>

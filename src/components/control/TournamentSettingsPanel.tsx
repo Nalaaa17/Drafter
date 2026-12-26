@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Trash2, Upload } from "lucide-react";
+import { BookmarkPlus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { CustomDesignPanel } from "@/components/control/CustomDesignPanel";
 import {
@@ -16,6 +16,13 @@ import {
   uploadRoomAsset,
   type RoomAssetType,
 } from "@/lib/supabaseStorage";
+import {
+  deleteTeamPreset,
+  isLogoUsedInPresets,
+  listTeamPresets,
+  saveTeamPreset,
+  type TeamPreset,
+} from "@/lib/teamPresets";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -83,7 +90,7 @@ function LogoField({
         file,
         syncMode === "realtime"
       );
-      if (value.trim()) {
+      if (value.trim() && !isLogoUsedInPresets(value.trim())) {
         void deleteStorageFileByUrl(value.trim());
       }
       setErrorMsg("");
@@ -102,7 +109,7 @@ function LogoField({
   }
 
   function handleClear() {
-    if (value.trim()) {
+    if (value.trim() && !isLogoUsedInPresets(value.trim())) {
       void deleteStorageFileByUrl(value.trim());
     }
     onChange("");
@@ -187,6 +194,38 @@ function LogoField({
   );
 }
 
+function PresetLogoThumb({
+  logoUrl,
+  name,
+}: {
+  logoUrl: string;
+  name: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [logoUrl]);
+
+  const trimmed = logoUrl.trim();
+  if (trimmed && !failed) {
+    return (
+      <img
+        src={trimmed}
+        alt={name}
+        onError={() => setFailed(true)}
+        className="h-7 w-7 object-contain"
+      />
+    );
+  }
+
+  return (
+    <span className="text-[10px] font-bold text-slate-400">
+      {getTeamInitials(name, "TM")}
+    </span>
+  );
+}
+
 interface TournamentSettingsPanelProps {
   session: DraftSessionState;
   syncMode: SyncMode;
@@ -201,6 +240,46 @@ export function TournamentSettingsPanel({
   const router = useRouter();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [presets, setPresets] = useState<TeamPreset[]>([]);
+
+  useEffect(() => {
+    setPresets(listTeamPresets());
+  }, []);
+
+  function handleSavePreset(team: "blue" | "red") {
+    const name =
+      team === "blue" ? session.blue_team_name : session.red_team_name;
+    const logo = team === "blue" ? session.blueTeamLogo : session.redTeamLogo;
+    if (!name.trim()) {
+      toast.error("Nama tim tidak boleh kosong.");
+      return;
+    }
+    const next = saveTeamPreset(name, logo);
+    setPresets(next);
+    toast.success(`Preset "${name.trim()}" tersimpan`);
+  }
+
+  function handleApplyPreset(preset: TeamPreset, team: "blue" | "red") {
+    if (team === "blue") {
+      onUpdate({
+        blue_team_name: preset.name,
+        blueTeamLogo: preset.logoUrl,
+      });
+    } else {
+      onUpdate({
+        red_team_name: preset.name,
+        redTeamLogo: preset.logoUrl,
+      });
+    }
+    toast.success(
+      `Preset "${preset.name}" dipasang ke ${team === "blue" ? "Tim Biru" : "Tim Merah"}`
+    );
+  }
+
+  function handleDeletePreset(preset: TeamPreset) {
+    setPresets(deleteTeamPreset(preset.id));
+    toast.success(`Preset "${preset.name}" dihapus`);
+  }
 
   async function handleDeleteRoom() {
     setDeleting(true);
@@ -276,15 +355,25 @@ export function TournamentSettingsPanel({
               </Label>
               <Select
                 value={String(session.bestOf)}
-                onValueChange={(v) =>
-                  onUpdate({ bestOf: Number(v) === 3 ? 3 : 5 })
-                }
+                onValueChange={(v) => {
+                  const nextBestOf = Number(v) === 3 ? 3 : 5;
+                  const maxScore = nextBestOf === 3 ? 2 : 3;
+                  onUpdate({
+                    bestOf: nextBestOf,
+                    blue_score: Math.min(session.blue_score, maxScore),
+                    red_score: Math.min(session.red_score, maxScore),
+                  });
+                }}
               >
                 <SelectTrigger
                   id="best-of-select"
                   className="min-h-[40px] w-full border-white/10 bg-[#090B10] text-sm text-white"
                 >
-                  <SelectValue />
+                  <SelectValue>
+                    {session.bestOf === 3
+                      ? "BO3 (2 Strip Kemenangan)"
+                      : "BO5 (3 Strip Kemenangan)"}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent className="border-white/10 bg-[#11151E] text-white">
                   <SelectItem value="3">BO3 (2 Strip Kemenangan)</SelectItem>
@@ -325,6 +414,102 @@ export function TournamentSettingsPanel({
               fallbackText={session.tournamentName || "TR"}
               onChange={(val) => onUpdate({ tournamentLogo: val })}
             />
+          </div>
+
+          {/* Preset Tim Tersimpan */}
+          <div className="rounded-lg border border-white/10 bg-[#090B10] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-xs font-semibold text-white">
+                  Preset Tim Tersimpan
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  Simpan nama &amp; logo tim agar cepat dipakai lagi saat ganti match atau room.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  onClick={() => handleSavePreset("blue")}
+                  className="border-blue-500/30 bg-[#0F131C] text-xs text-blue-300 hover:border-blue-500/60 hover:text-white"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  Simpan Tim Biru
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="xs"
+                  onClick={() => handleSavePreset("red")}
+                  className="border-rose-500/30 bg-[#0F131C] text-xs text-rose-300 hover:border-rose-500/60 hover:text-white"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  Simpan Tim Merah
+                </Button>
+              </div>
+            </div>
+
+            {presets.length === 0 ? (
+              <p className="text-xs text-slate-500">
+                Belum ada preset tim tersimpan. Klik tombol simpan di atas untuk menyimpan tim saat ini.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {presets.map((preset) => (
+                  <div
+                    key={preset.id}
+                    className="flex items-center justify-between gap-2 rounded-md border border-white/10 bg-[#0F131C] px-3 py-2"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded border border-white/10 bg-[#090B10]">
+                        <PresetLogoThumb
+                          logoUrl={preset.logoUrl}
+                          name={preset.name}
+                        />
+                      </div>
+                      <span className="truncate text-xs font-semibold text-white">
+                        {preset.name}
+                      </span>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="xs"
+                        onClick={() => handleApplyPreset(preset, "blue")}
+                        title="Pasang ke Tim Biru"
+                        className="border-blue-500/30 bg-[#090B10] px-2 text-[10px] font-semibold text-blue-300 hover:bg-blue-950/60"
+                      >
+                        Biru
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="xs"
+                        onClick={() => handleApplyPreset(preset, "red")}
+                        title="Pasang ke Tim Merah"
+                        className="border-rose-500/30 bg-[#090B10] px-2 text-[10px] font-semibold text-rose-300 hover:bg-rose-950/60"
+                      >
+                        Merah
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => handleDeletePreset(preset)}
+                        aria-label={`Hapus preset ${preset.name}`}
+                        className="text-slate-400 hover:text-rose-400"
+                      >
+                        <Trash2 className="h-3 w-3" aria-hidden="true" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
@@ -447,14 +632,9 @@ export function TournamentSettingsPanel({
       {/* Bagian E — Selesai & Hapus Room (Hemat Storage) */}
       <Card className="border-rose-500/20 bg-[#0F131C] py-5">
         <CardContent className="flex flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center">
-          <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-white">
-              Selesai &amp; Hapus Room
-            </h3>
-            <p className="text-xs text-slate-400">
-              Menghapus seluruh file logo/desain room di Supabase Storage, data room di database, dan riwayat lokal.
-            </p>
-          </div>
+          <h3 className="text-sm font-semibold text-white">
+            Selesai &amp; Hapus Room
+          </h3>
 
           <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
             <DialogTrigger

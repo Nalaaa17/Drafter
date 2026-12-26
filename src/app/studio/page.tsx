@@ -43,7 +43,7 @@ export default function StudioPage() {
             Buat atau Buka Room Draft
           </h1>
           <p className="max-w-2xl text-sm text-slate-400 sm:text-base">
-            Atur kode room, pilih game MOBA dan mode draft, lalu buka Panel Operator atau salin tautan Overlay OBS.
+            Atur kode room, pilih game MOBA dan mode draft, lalu buka Panel Operator atau salin tautan Overlay Live Streaming.
           </p>
         </div>
 

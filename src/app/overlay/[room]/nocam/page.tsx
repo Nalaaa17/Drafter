@@ -101,7 +101,7 @@ function CenterTimerShield({
     return Math.max(0, diff);
   }, [isPaused, timerEndAt, remainingSeconds, nowTick]);
 
-  const isWarning = !isPaused && displaySeconds > 0 && displaySeconds <= 5;
+  const isWarning = !isPaused && displaySeconds <= 5;
   const formatted = String(displaySeconds).padStart(2, "0");
   const trimmedLogo = tournamentLogo.trim();
 
@@ -155,6 +155,8 @@ function CenterTimerShield({
 
 function NoCamOverlayInner({ room }: { room: string }) {
   const searchParams = useSearchParams();
+  const hasExplicitGame = searchParams.get("game") !== null;
+  const hasExplicitMode = searchParams.get("mode") !== null;
   const game: GameType = searchParams.get("game") === "hok" ? "hok" : "mlbb";
   const mode: DraftMode =
     searchParams.get("mode") === "ranked" ? "ranked" : "tournament";
@@ -169,7 +171,11 @@ function NoCamOverlayInner({ room }: { room: string }) {
     let active = true;
     void fetchSessionState(room, syncMode).then((saved) => {
       if (active && saved) {
-        setSession(saved);
+        setSession({
+          ...saved,
+          game_type: hasExplicitGame ? game : saved.game_type,
+          draft_mode: hasExplicitMode ? mode : saved.draft_mode,
+        });
       }
     });
 
@@ -180,7 +186,7 @@ function NoCamOverlayInner({ room }: { room: string }) {
       active = false;
       unsub();
     };
-  }, [room, syncMode]);
+  }, [room, syncMode, game, mode, hasExplicitGame, hasExplicitMode]);
 
   const draftOrder = useMemo(
     () => getDraftOrder(session.draft_mode),

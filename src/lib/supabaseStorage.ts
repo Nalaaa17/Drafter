@@ -17,6 +17,16 @@ export type RoomAssetType =
   | "custom-nocam"
   | "custom-ingame";
 
+function sanitizeStorageRoomId(roomId: string): string {
+  const cleaned = roomId
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+  return cleaned || "room";
+}
+
 function extractStoragePath(publicUrl: string): string | null {
   const marker = `/storage/v1/object/public/${DRAFTER_ASSETS_BUCKET}/`;
   const idx = publicUrl.indexOf(marker);
@@ -40,11 +50,12 @@ export async function uploadRoomAsset(
   const maxW = isCustomOverlay ? 1920 : 256;
   const maxH = isCustomOverlay ? 1080 : 256;
 
+  const safeRoomId = sanitizeStorageRoomId(roomId);
   if (preferCloud && isSupabaseConfigured()) {
     const supabase = getSupabaseClient();
     if (supabase) {
       const blob = await compressImageToWebpBlob(file, maxW, maxH);
-      const objectPath = `${roomId}/${assetType}-${Date.now()}.webp`;
+      const objectPath = `${safeRoomId}/${assetType}-${Date.now()}.webp`;
 
       const { error } = await supabase.storage
         .from(DRAFTER_ASSETS_BUCKET)
@@ -96,15 +107,16 @@ export async function deleteRoomAssetsFolder(roomId: string): Promise<void> {
   const supabase = getSupabaseClient();
   if (!supabase) return;
 
+  const safeRoomId = sanitizeStorageRoomId(roomId);
   const { data: files, error } = await supabase.storage
     .from(DRAFTER_ASSETS_BUCKET)
-    .list(roomId, { limit: 100 });
+    .list(safeRoomId, { limit: 100 });
 
   if (error || !files || files.length === 0) return;
 
   const paths = files
     .filter((f) => f.name && f.name !== ".emptyFolderPlaceholder")
-    .map((f) => `${roomId}/${f.name}`);
+    .map((f) => `${safeRoomId}/${f.name}`);
 
   if (paths.length > 0) {
     await supabase.storage.from(DRAFTER_ASSETS_BUCKET).remove(paths);

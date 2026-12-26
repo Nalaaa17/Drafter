@@ -143,7 +143,7 @@ export function CustomDesignPanel({
                 <TabsTrigger
                   key={tab.id}
                   value={tab.id}
-                  className="text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+                  className="text-xs font-semibold data-active:bg-[#2563EB] data-active:text-white dark:data-active:bg-[#2563EB] dark:data-active:text-white"
                 >
                   {tab.label}
                 </TabsTrigger>

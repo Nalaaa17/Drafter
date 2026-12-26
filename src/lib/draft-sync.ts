@@ -13,6 +13,7 @@ export interface DraftSessionState {
   room_code: string;
   game_type: GameType;
   draft_mode: DraftMode;
+  sync_mode?: SyncMode;
   blue_team_name: string;
   red_team_name: string;
   blue_score: number;
@@ -55,7 +56,9 @@ export interface DraftSessionState {
 }
 
 const STORAGE_PREFIX = "drafter:";
+const LOCAL_MAX_AGE_MS = 72 * 60 * 60 * 1000;
 const debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();
+let hasRunRemoteCleanup = false;
 
 export function createInitialSession(
   roomCode: string,
@@ -134,16 +137,27 @@ export function loadLocalSession(roomCode: string): DraftSessionState | null {
 export function listRecentLocalSessions(limit = 5): DraftSessionState[] {
   if (typeof window === "undefined") return [];
   const items: DraftSessionState[] = [];
+  const staleKeys: string[] = [];
+  const now = Date.now();
   try {
     for (let i = 0; i < window.localStorage.length; i += 1) {
       const key = window.localStorage.key(i);
       if (!key || !key.startsWith(STORAGE_PREFIX)) continue;
+      if (key === "drafter:team-presets") continue;
       const raw = window.localStorage.getItem(key);
       if (!raw) continue;
       const parsed = JSON.parse(raw) as DraftSessionState;
       if (parsed && typeof parsed.room_code === "string") {
-        items.push(parsed);
+        const updatedMs = new Date(parsed.updated_at || 0).getTime();
+        if (updatedMs > 0 && now - updatedMs > LOCAL_MAX_AGE_MS) {
+          staleKeys.push(key);
+        } else {
+          items.push(parsed);
+        }
       }
+    }
+    for (const staleKey of staleKeys) {
+      window.localStorage.removeItem(staleKey);
     }
   } catch {
     return [];
@@ -248,12 +262,58 @@ export async function fetchSessionState(
   return loadLocalSession(roomId);
 }
 
+export async function cleanupExpiredRooms(
+  maxAgeHours = 48
+): Promise<number> {
+  if (hasRunRemoteCleanup || !isSupabaseConfigured()) return 0;
+  hasRunRemoteCleanup = true;
+
+  const supabase = getSupabaseClient();
+  if (!supabase) return 0;
+
+  try {
+    const cutoffIso = new Date(
+      Date.now() - maxAgeHours * 60 * 60 * 1000
+    ).toISOString();
+
+    const { data, error } = await supabase
+      .from("draft_sessions")
+      .select("room_id")
+      .lt("updated_at", cutoffIso)
+      .limit(10);
+
+    if (error || !data || data.length === 0) return 0;
+
+    let deletedCount = 0;
+    for (const row of data) {
+      const roomId = String((row as { room_id?: unknown }).room_id ?? "");
+      if (!roomId) continue;
+      await deleteRoomAssetsFolder(roomId);
+      const { error: delError } = await supabase
+        .from("draft_sessions")
+        .delete()
+        .eq("room_id", roomId);
+      if (!delError) {
+        removeLocalSession(roomId);
+        deletedCount += 1;
+      }
+    }
+    return deletedCount;
+  } catch {
+    return 0;
+  }
+}
+
 export async function loadOrCreateDraftRoom(
   roomId: string,
   gameType: GameType,
   draftMode: DraftMode,
   syncMode: SyncMode
 ): Promise<DraftSessionState> {
+  if (syncMode === "realtime") {
+    void cleanupExpiredRooms(48);
+  }
+
   const existing = await fetchSessionState(roomId, syncMode);
   if (existing) {
     return existing;
@@ -294,10 +354,17 @@ export async function publishSession(
   state: DraftSessionState,
   syncMode: SyncMode
 ): Promise<{ ok: boolean; error?: string }> {
-  broadcastLocalSession(state);
+  const existingTimer = debounceTimers.get(state.room_code);
+  if (existingTimer) {
+    clearTimeout(existingTimer);
+    debounceTimers.delete(state.room_code);
+  }
+
+  const withSync: DraftSessionState = { ...state, sync_mode: syncMode };
+  broadcastLocalSession(withSync);
 
   if (syncMode === "realtime") {
-    return upsertRemoteSession(state);
+    return upsertRemoteSession(withSync);
   }
 
   return { ok: true };
@@ -312,13 +379,14 @@ export function saveDraftRoomState(
   syncMode: SyncMode,
   options?: { immediate?: boolean }
 ) {
-  broadcastLocalSession(state);
+  const withSync: DraftSessionState = { ...state, sync_mode: syncMode };
+  broadcastLocalSession(withSync);
 
   if (syncMode !== "realtime" || !isSupabaseConfigured()) {
     return;
   }
 
-  const key = state.room_code;
+  const key = withSync.room_code;
   const existingTimer = debounceTimers.get(key);
   if (existingTimer) {
     clearTimeout(existingTimer);
@@ -326,13 +394,13 @@ export function saveDraftRoomState(
   }
 
   if (options?.immediate) {
-    void upsertRemoteSession(state);
+    void upsertRemoteSession(withSync);
     return;
   }
 
   const timer = setTimeout(() => {
     debounceTimers.delete(key);
-    void upsertRemoteSession(state);
+    void upsertRemoteSession(withSync);
   }, 180);
   debounceTimers.set(key, timer);
 }

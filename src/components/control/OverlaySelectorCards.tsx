@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { StreamingCompatBar } from "@/components/lobby/StreamingCompatBar";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -56,34 +55,25 @@ export function OverlaySelectorCards({
       <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <h2
           id="bagian-a-heading"
-          className="text-xs font-semibold tracking-[0.16em] text-slate-400 uppercase"
+          className="text-xs font-semibold tracking-[0.14em] text-slate-400 uppercase"
         >
-          Bagian A · Pilih &amp; Salin Link Overlay OBS
+          Bagian A · Pilih &amp; Salin Link Overlay
         </h2>
         <StreamingCompatBar label="Siap Pakai di OBS, TikTok Live Studio & lainnya" />
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {/* Card 1: Draft Pick (Dengan Cam Caster) */}
+        {/* Card 1: Draft Pick + Cam Caster */}
         <Card className="border-white/10 bg-[#0F131C] py-5">
           <CardContent className="flex h-full flex-col justify-between gap-4 px-5">
             <div className="space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-sm font-bold text-white">
-                    Draft Pick (Dengan Cam Caster)
-                  </h3>
-                </div>
-                <Badge
-                  variant="outline"
-                  className="border-[#3B82F6]/30 bg-[#3B82F6]/10 font-mono-data text-[10px] font-semibold text-blue-300 uppercase"
-                >
-                  BAN &amp; PICK PENUH
-                </Badge>
+              <div className="space-y-1">
+                <p className="text-[11px] font-medium tracking-wide text-blue-400">
+                  Ban &amp; Pick Penuh
+                </p>
+                <h3 className="text-base font-semibold tracking-tight text-white">
+                  Draft Pick + Cam Caster
+                </h3>
               </div>
 
               <div
@@ -135,8 +125,8 @@ export function OverlaySelectorCards({
                 </div>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-400">
-                Menampilkan header turnamen, bar tim, timer, slot ban 1–5, dan kartu pick hero di bagian bawah layar.
+              <p className="text-[13px] leading-relaxed text-slate-400">
+                Tampilan siaran lengkap dengan bar tim, timer, slot ban 1–5, dan kartu pick hero.
               </p>
             </div>
 
@@ -152,12 +142,12 @@ export function OverlaySelectorCards({
                   {copiedTarget === "draft" ? (
                     <>
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Tersalin ✓</span>
+                      <span>Tersalin</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Salin URL OBS</span>
+                      <span>Salin URL</span>
                     </>
                   )}
                 </Button>
@@ -170,37 +160,28 @@ export function OverlaySelectorCards({
                     "min-h-[38px] border-white/15 bg-[#090B10] text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white"
                   )}
                 >
-                  <span>Buka Pratinjau</span>
+                  <span>Pratinjau</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-              <p className="truncate font-mono-data text-[11px] text-slate-400">
+              <p className="truncate font-mono text-[11px] text-slate-500">
                 /overlay/{room}
               </p>
             </div>
           </CardContent>
         </Card>
 
-        {/* Card 2: Draft Pick (Tanpa Cam Caster) */}
+        {/* Card 2: Draft Pick Tanpa Cam */}
         <Card className="border-white/10 bg-[#0F131C] py-5">
           <CardContent className="flex h-full flex-col justify-between gap-4 px-5">
             <div className="space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-emerald-400"
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-sm font-bold text-white">
-                    Draft Pick (Tanpa Cam Caster)
-                  </h3>
-                </div>
-                <Badge
-                  variant="outline"
-                  className="border-emerald-500/30 bg-emerald-500/10 font-mono-data text-[10px] font-semibold text-emerald-300 uppercase"
-                >
-                  PITA ATAS SAJA
-                </Badge>
+              <div className="space-y-1">
+                <p className="text-[11px] font-medium tracking-wide text-blue-400">
+                  Pita Atas Ringkas
+                </p>
+                <h3 className="text-base font-semibold tracking-tight text-white">
+                  Draft Pick Tanpa Cam
+                </h3>
               </div>
 
               <div
@@ -216,8 +197,8 @@ export function OverlaySelectorCards({
                 </div>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-400">
-                Hanya pita atas simetris (logo tim, nama, skor seri, timer &amp; fase) tanpa kotak ban sehingga draft bawaan game terlihat penuh.
+              <p className="text-[13px] leading-relaxed text-slate-400">
+                Pita atas simetris berisi logo, skor seri, dan timer agar draft bawaan game tetap penuh.
               </p>
             </div>
 
@@ -228,17 +209,17 @@ export function OverlaySelectorCards({
                   type="button"
                   size="sm"
                   onClick={() => handleCopy("nocam")}
-                  className="min-h-[38px] flex-1 bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-500"
+                  className="min-h-[38px] flex-1 bg-[#2563EB] text-xs font-semibold text-white hover:bg-blue-500"
                 >
                   {copiedTarget === "nocam" ? (
                     <>
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Tersalin ✓</span>
+                      <span>Tersalin</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Salin URL OBS</span>
+                      <span>Salin URL</span>
                     </>
                   )}
                 </Button>
@@ -251,11 +232,11 @@ export function OverlaySelectorCards({
                     "min-h-[38px] border-white/15 bg-[#090B10] text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white"
                   )}
                 >
-                  <span>Buka Pratinjau</span>
+                  <span>Pratinjau</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-              <p className="truncate font-mono-data text-[11px] text-slate-400">
+              <p className="truncate font-mono text-[11px] text-slate-500">
                 /overlay/{room}/nocam
               </p>
             </div>
@@ -266,22 +247,13 @@ export function OverlaySelectorCards({
         <Card className="border-white/10 bg-[#0F131C] py-5">
           <CardContent className="flex h-full flex-col justify-between gap-4 px-5">
             <div className="space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full bg-[#6366F1]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-sm font-bold text-white">
-                    Overlay In-Game
-                  </h3>
-                </div>
-                <Badge
-                  variant="outline"
-                  className="border-[#6366F1]/35 bg-[#6366F1]/10 font-mono-data text-[10px] font-semibold text-indigo-300 uppercase"
-                >
-                  LIVE GAMEPLAY
-                </Badge>
+              <div className="space-y-1">
+                <p className="text-[11px] font-medium tracking-wide text-blue-400">
+                  Live Gameplay
+                </p>
+                <h3 className="text-base font-semibold tracking-tight text-white">
+                  Overlay In-Game
+                </h3>
               </div>
 
               <div
@@ -290,7 +262,7 @@ export function OverlaySelectorCards({
               >
                 <div className="flex items-start justify-between">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-br-md border-r border-b border-white/20">
-                    <span className="font-mono-data text-[6px] text-slate-400">
+                    <span className="font-mono text-[6px] text-slate-400">
                       MINIMAP
                     </span>
                   </div>
@@ -307,15 +279,15 @@ export function OverlaySelectorCards({
                     <div className="h-4 w-4 shrink-0 rounded-bl-md border-b border-l border-white/15 bg-[#11151E]" />
                   </div>
                   <div className="flex h-6 w-11 shrink-0 items-center justify-center rounded-bl-md border-b border-l border-white/15 bg-[#0F131C]">
-                    <span className="font-mono-data text-[6px] text-slate-400">
+                    <span className="font-mono text-[6px] text-slate-400">
                       SPONSOR
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-400">
-                Bingkai minimap, celah HUD game transparan, pita nama tim + skor seri BO3/BO5, dan panel sponsor kanan atas.
+              <p className="text-[13px] leading-relaxed text-slate-400">
+                Bingkai minimap, celah HUD transparan, skor seri BO3/BO5, dan slot sponsor kanan atas.
               </p>
             </div>
 
@@ -326,17 +298,17 @@ export function OverlaySelectorCards({
                   type="button"
                   size="sm"
                   onClick={() => handleCopy("ingame")}
-                  className="min-h-[38px] flex-1 bg-[#4F46E5] text-xs font-semibold text-white hover:bg-indigo-500"
+                  className="min-h-[38px] flex-1 bg-[#2563EB] text-xs font-semibold text-white hover:bg-blue-500"
                 >
                   {copiedTarget === "ingame" ? (
                     <>
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Tersalin ✓</span>
+                      <span>Tersalin</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Salin URL OBS</span>
+                      <span>Salin URL</span>
                     </>
                   )}
                 </Button>
@@ -349,11 +321,11 @@ export function OverlaySelectorCards({
                     "min-h-[38px] border-white/15 bg-[#090B10] text-xs font-medium text-slate-200 hover:border-white/25 hover:text-white"
                   )}
                 >
-                  <span>Buka Pratinjau</span>
+                  <span>Pratinjau</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-              <p className="truncate font-mono-data text-[11px] text-slate-400">
+              <p className="truncate font-mono text-[11px] text-slate-500">
                 /overlay/{room}/ingame
               </p>
             </div>

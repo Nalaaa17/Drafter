@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -38,15 +38,38 @@ const MODE_LABELS: Record<DraftMode, string> = {
   ranked: "Ranked (6-Ban)",
 };
 
+const ROOM_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
+
+function generateUniqueRoomCode(): string {
+  let suffix = "";
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    const bytes = new Uint8Array(6);
+    crypto.getRandomValues(bytes);
+    for (let i = 0; i < bytes.length; i += 1) {
+      suffix += ROOM_ALPHABET[bytes[i] % ROOM_ALPHABET.length];
+    }
+  } else {
+    for (let i = 0; i < 6; i += 1) {
+      suffix += ROOM_ALPHABET[Math.floor(Math.random() * ROOM_ALPHABET.length)];
+    }
+  }
+  return `room-${suffix}`;
+}
+
 export function RoomLauncher() {
   const router = useRouter();
-  const [roomCode, setRoomCode] = useState("mpl-match-01");
+  const [roomCode, setRoomCode] = useState("");
   const [gameType, setGameType] = useState<GameType>("mlbb");
   const [draftMode, setDraftMode] = useState<DraftMode>("tournament");
   const [syncMode, setSyncMode] = useState<"realtime" | "offline">("offline");
   const [copiedTarget, setCopiedTarget] = useState<
     "draft" | "nocam" | "ingame" | null
   >(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setRoomCode(generateUniqueRoomCode());
+  }, []);
 
   const sanitizedRoom =
     roomCode
@@ -62,8 +85,7 @@ export function RoomLauncher() {
   const ingameOverlayPath = `/overlay/${sanitizedRoom}/ingame?${queryParams}`;
 
   function handleRandomRoom() {
-    const suffix = Math.floor(100 + Math.random() * 900);
-    setRoomCode(`arena-${suffix}`);
+    setRoomCode(generateUniqueRoomCode());
   }
 
   async function handleCopyOverlay(target: "draft" | "nocam" | "ingame") {
@@ -95,8 +117,15 @@ export function RoomLauncher() {
 
   async function handleOpenControl(e: React.FormEvent) {
     e.preventDefault();
-    await loadOrCreateDraftRoom(sanitizedRoom, gameType, draftMode, syncMode);
-    router.push(controlPath);
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await loadOrCreateDraftRoom(sanitizedRoom, gameType, draftMode, syncMode);
+      router.push(controlPath);
+    } catch {
+      toast.error("Gagal membuka room. Periksa koneksi atau coba lagi.");
+      setSubmitting(false);
+    }
   }
 
   const obsLinks = [
@@ -145,7 +174,7 @@ export function RoomLauncher() {
                 type="text"
                 value={roomCode}
                 onChange={(e) => setRoomCode(e.target.value)}
-                placeholder="mis. mpl-match-01"
+                placeholder="mis. room-7x9k2m"
                 className="min-h-[44px] border-white/10 bg-[#090B10] font-mono-data text-sm text-white placeholder:text-slate-500"
               />
               <Button
@@ -176,13 +205,13 @@ export function RoomLauncher() {
                 <TabsList className="grid h-11 w-full grid-cols-2 border border-white/10 bg-[#090B10] p-1">
                   <TabsTrigger
                     value="mlbb"
-                    className="text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+                    className="text-xs font-semibold data-active:bg-[#2563EB] data-active:text-white dark:data-active:bg-[#2563EB] dark:data-active:text-white"
                   >
                     MLBB
                   </TabsTrigger>
                   <TabsTrigger
                     value="hok"
-                    className="text-xs font-semibold data-[state=active]:bg-[#2563EB] data-[state=active]:text-white"
+                    className="text-xs font-semibold data-active:bg-[#2563EB] data-active:text-white dark:data-active:bg-[#2563EB] dark:data-active:text-white"
                   >
                     Honor of Kings
                   </TabsTrigger>
@@ -205,7 +234,7 @@ export function RoomLauncher() {
                   id="mode-select"
                   className="min-h-[44px] w-full border-white/10 bg-[#090B10] text-sm text-white"
                 >
-                  <SelectValue />
+                  <SelectValue>{MODE_LABELS[draftMode]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent className="border-white/10 bg-[#11151E] text-white">
                   <SelectItem value="tournament">Tournament (10-Ban)</SelectItem>
@@ -287,6 +316,9 @@ export function RoomLauncher() {
                 </span>
               </button>
             </div>
+            <p className="mt-2 text-xs text-slate-500">
+              Room Realtime Cloud yang tidak aktif lebih dari 48 jam akan dibersihkan otomatis.
+            </p>
           </fieldset>
         </CardContent>
       </Card>
@@ -295,7 +327,7 @@ export function RoomLauncher() {
       <Card className="flex flex-col justify-between border-white/10 bg-[#0F131C] py-6 lg:col-span-5">
         <CardHeader className="px-6 pb-2">
           <CardTitle className="text-base font-semibold text-white">
-            Ringkasan &amp; Output OBS
+            Ringkasan &amp; Link Overlay
           </CardTitle>
         </CardHeader>
 
@@ -331,9 +363,10 @@ export function RoomLauncher() {
             <Button
               type="submit"
               size="lg"
+              disabled={submitting}
               className="min-h-[44px] w-full bg-[#2563EB] text-sm font-semibold text-white hover:bg-blue-500"
             >
-              Buka Panel Operator
+              {submitting ? "Membuka Panel..." : "Buka Panel Operator"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
 

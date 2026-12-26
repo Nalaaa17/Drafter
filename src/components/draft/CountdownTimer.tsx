@@ -44,7 +44,8 @@ export function CountdownTimer({
     return Math.max(0, diff);
   }, [isPaused, timerEndAt, remainingSeconds, nowTick]);
 
-  const isWarning = !isPaused && displaySeconds > 0 && displaySeconds <= 5;
+  const isTimeUp = !isPaused && displaySeconds === 0;
+  const isWarning = !isPaused && displaySeconds <= 5;
   const formatted = String(displaySeconds).padStart(2, "0");
 
   const phaseColor =
@@ -85,8 +86,12 @@ export function CountdownTimer({
           >
             00:{formatted}
           </span>
-          <span className="font-mono-data text-[11px] uppercase text-[var(--ink-muted)]">
-            {isPaused ? "PAUSED" : "LIVE"}
+          <span
+            className={`font-mono-data text-[11px] uppercase ${
+              isTimeUp ? "font-semibold text-[var(--red-bright)]" : "text-[var(--ink-muted)]"
+            }`}
+          >
+            {isPaused ? "PAUSED" : isTimeUp ? "TIME UP" : "LIVE"}
           </span>
         </div>
 

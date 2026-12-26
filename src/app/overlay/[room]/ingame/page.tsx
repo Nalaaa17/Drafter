@@ -94,16 +94,14 @@ function ShieldBadge({
 function SponsorLogoSlot({
   logoUrl,
   label,
+  failed,
+  onError,
 }: {
   logoUrl: string;
   label: string;
+  failed: boolean;
+  onError: () => void;
 }) {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [logoUrl]);
-
   const trimmed = logoUrl.trim();
   if (!trimmed || failed) return null;
 
@@ -112,7 +110,7 @@ function SponsorLogoSlot({
       <img
         src={trimmed}
         alt={label}
-        onError={() => setFailed(true)}
+        onError={onError}
         className="max-h-7 max-w-full object-contain"
       />
     </div>
@@ -121,6 +119,8 @@ function SponsorLogoSlot({
 
 function InGameOverlayInner({ room }: { room: string }) {
   const searchParams = useSearchParams();
+  const hasExplicitGame = searchParams.get("game") !== null;
+  const hasExplicitMode = searchParams.get("mode") !== null;
   const game: GameType = searchParams.get("game") === "hok" ? "hok" : "mlbb";
   const mode: DraftMode =
     searchParams.get("mode") === "ranked" ? "ranked" : "tournament";
@@ -130,12 +130,26 @@ function InGameOverlayInner({ room }: { room: string }) {
   const [session, setSession] = useState<DraftSessionState>(() =>
     createInitialSession(room, game, mode)
   );
+  const [sponsor1Failed, setSponsor1Failed] = useState(false);
+  const [sponsor2Failed, setSponsor2Failed] = useState(false);
+
+  useEffect(() => {
+    setSponsor1Failed(false);
+  }, [session.sponsorLogo1]);
+
+  useEffect(() => {
+    setSponsor2Failed(false);
+  }, [session.sponsorLogo2]);
 
   useEffect(() => {
     let active = true;
     void fetchSessionState(room, syncMode).then((saved) => {
       if (active && saved) {
-        setSession(saved);
+        setSession({
+          ...saved,
+          game_type: hasExplicitGame ? game : saved.game_type,
+          draft_mode: hasExplicitMode ? mode : saved.draft_mode,
+        });
       }
     });
 
@@ -146,12 +160,12 @@ function InGameOverlayInner({ room }: { room: string }) {
       active = false;
       unsub();
     };
-  }, [room, syncMode]);
+  }, [room, syncMode, game, mode, hasExplicitGame, hasExplicitMode]);
 
   const pipCount = session.bestOf === 3 ? 2 : 3;
   const hasSponsor =
-    session.sponsorLogo1.trim().length > 0 ||
-    session.sponsorLogo2.trim().length > 0;
+    (session.sponsorLogo1.trim().length > 0 && !sponsor1Failed) ||
+    (session.sponsorLogo2.trim().length > 0 && !sponsor2Failed);
   const isCustomActive =
     session.ingameUseCustomDesign &&
     session.ingameCustomDesignUrl.trim().length > 0;
@@ -311,8 +325,18 @@ function InGameOverlayInner({ room }: { room: string }) {
               SPONSOR
             </span>
             <div className="flex items-center gap-2">
-              <SponsorLogoSlot logoUrl={session.sponsorLogo1} label="Sponsor 1" />
-              <SponsorLogoSlot logoUrl={session.sponsorLogo2} label="Sponsor 2" />
+              <SponsorLogoSlot
+                logoUrl={session.sponsorLogo1}
+                label="Sponsor 1"
+                failed={sponsor1Failed}
+                onError={() => setSponsor1Failed(true)}
+              />
+              <SponsorLogoSlot
+                logoUrl={session.sponsorLogo2}
+                label="Sponsor 2"
+                failed={sponsor2Failed}
+                onError={() => setSponsor2Failed(true)}
+              />
             </div>
           </div>
         )}
